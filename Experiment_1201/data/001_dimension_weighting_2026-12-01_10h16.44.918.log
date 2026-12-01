@@ -1,0 +1,177 @@
+0.8848 	ERROR 	Plugin `psychopy-cedrus` entry point requires module `psychopy_cedrus`, but it cannot be imported.
+6.2573 	WARNING 	User requested fullscreen with size [1920 1200], but screen is actually [1920, 1080]. Using actual size
+6.3668 	EXP 	Created window1 = Window(allowGUI=False, allowStencil=False, autoLog=True, backendConf=UNKNOWN, backgroundFit=<method-wrapper '__getattribute__' of attributeSetter object at 0x30ad19890>, backgroundImage=<method-wrapper '__getattribute__' of attributeSetter object at 0x30ad19650>, bitsMode=UNKNOWN, blendMode='avg', bpc=(8, 8, 8), color=array([0, 0, 0]), colorSpace='rgb', depthBits=8, fullscr=True, gamma=None, gammaErrorPolicy='raise', infoMsg=UNKNOWN, lms=UNKNOWN, monitor=<psychopy.monitors.calibTools.Monitor object at 0x30c23a110>, multiSample=False, name='window1', numSamples=2, pos=[np.float64(0.0), np.float64(0.0)], screen=0, size=array([3840, 2160]), stencilBits=0, stereo=False, title='PsychoPy', units='deg', useFBO=True, useRetina=True, viewOri=0.0, viewPos=None, viewScale=None, waitBlanking=True, winType='pyglet')
+6.3668 	EXP 	window1: backgroundImage = ''
+6.3668 	EXP 	window1: backgroundFit = 'none'
+6.5045 	EXP 	window1: Attempting to measure frame rate of screen (0) ...
+6.5045 	EXP 	window1: recordFrameIntervals = False
+6.6836 	EXP 	window1: recordFrameIntervals = True
+7.3332 	EXP 	window1: recordFrameIntervals = False
+7.3332 	EXP 	Screen (0) actual frame rate measured at 158.46Hz
+25.3880 	EXP 	dimension_weighting: status = STARTED
+31.3945 	EXP 	window1: recordFrameIntervals = True
+31.4146 	EXP 	Created instructions_keeper = TextStim(__class__=<class 'psychopy.visual.text.TextStim'>, alignHoriz=method-wrapper(...), alignText='center', alignVert=method-wrapper(...), anchorHoriz='center', anchorVert='center', antialias=True, autoDraw=False, autoLog=True, bold=False, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=-1.0, draggable=False, flipHoriz=False, flipVert=False, font='Arial', fontFiles=[], height=np.float64(1.0000000000000004), italic=False, languageStyle='LTR', name='instructions_keeper', opacity=1, ori=0.0, pos=array([0., 0.]), rgb=UNKNOWN, text='', units='deg', win=Window(...), wrapWidth=15.0)
+31.4149 	EXP 	Created orientation_trial_keeper = TextStim(__class__=<class 'psychopy.visual.text.TextStim'>, alignHoriz=method-wrapper(...), alignText='center', alignVert=method-wrapper(...), anchorHoriz='center', anchorVert='center', antialias=True, autoDraw=False, autoLog=True, bold=False, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=-1.0, draggable=False, flipHoriz=False, flipVert=False, font='Arial', fontFiles=[], height=np.float64(1.0000000000000004), italic=False, languageStyle='LTR', name='orientation_trial_keeper', opacity=1, ori=0.0, pos=array([0., 0.]), rgb=UNKNOWN, text='', units='deg', win=Window(...), wrapWidth=15.0)
+31.4152 	EXP 	Created completion_keeper = TextStim(__class__=<class 'psychopy.visual.text.TextStim'>, alignHoriz=method-wrapper(...), alignText='center', alignVert=method-wrapper(...), anchorHoriz='center', anchorVert='center', antialias=True, autoDraw=False, autoLog=True, bold=False, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=-1.0, draggable=False, flipHoriz=False, flipVert=False, font='Arial', fontFiles=[], height=np.float64(1.0000000000000004), italic=False, languageStyle='LTR', name='completion_keeper', opacity=1, ori=0.0, pos=array([0., 0.]), rgb=UNKNOWN, text='', units='deg', win=Window(...), wrapWidth=15.0)
+0.0185 	EXP 	window1: backgroundImage = ''
+0.0185 	EXP 	window1: backgroundFit = 'none'
+0.0256 	EXP 	instructions_keeper: autoDraw = True
+2.1333 	DATA 	Keypress: space
+2.1538 	EXP 	Device response: <KeyPress from None: t=2.124861291667912, value=space, duration=None>
+2.1542 	EXP 	window1: backgroundImage = ''
+2.1542 	EXP 	window1: backgroundFit = 'none'
+2.1542 	EXP 	window1: units = 'deg'
+2.1570 	EXP 	New trial (rep=0, index=0): <Trial 0 (0 in rep 0) data={'thisN': 0, 'thisTrialN': 0, 'thisRepN': 0}>
+2.1572 	EXP 	window1: backgroundImage = ''
+2.1572 	EXP 	window1: backgroundFit = 'none'
+2.1679 	WARNING 	t of last frame was 31.33ms (=1/31)
+2.1679 	EXP 	instructions_keeper: autoDraw = False
+2.1679 	EXP 	orientation_trial_keeper: autoDraw = True
+2.2189 	EXP 	Device response: <KeyPress from None: t=2.124861291667912, value=space, duration=0.08999087499978486>
+3.0398 	WARNING 	t of last frame was 83.58ms (=1/11)
+5.3429 	WARNING 	t of last frame was 66.26ms (=1/15)
+7.5441 	EXP 	window1: backgroundImage = ''
+7.5441 	EXP 	window1: backgroundFit = 'none'
+7.5441 	EXP 	window1: units = 'deg'
+7.5444 	EXP 	New trial (rep=1, index=0): <Trial 1 (0 in rep 1) data={'thisN': 1, 'thisTrialN': 0, 'thisRepN': 1}>
+7.5445 	EXP 	window1: backgroundImage = ''
+7.5445 	EXP 	window1: backgroundFit = 'none'
+7.5518 	EXP 	orientation_trial_keeper: autoDraw = False
+7.5518 	EXP 	orientation_trial_keeper: autoDraw = True
+10.6543 	DATA 	Mouse: Left button down, pos=(646,607)
+10.6566 	EXP 	window1: backgroundImage = ''
+10.6566 	EXP 	window1: backgroundFit = 'none'
+10.6566 	EXP 	window1: units = 'deg'
+10.6569 	EXP 	New trial (rep=2, index=0): <Trial 2 (0 in rep 2) data={'thisN': 2, 'thisTrialN': 0, 'thisRepN': 2}>
+10.6570 	EXP 	window1: backgroundImage = ''
+10.6570 	EXP 	window1: backgroundFit = 'none'
+10.6686 	EXP 	orientation_trial_keeper: autoDraw = False
+10.6686 	EXP 	orientation_trial_keeper: autoDraw = True
+10.7334 	DATA 	Mouse:  Left button up, pos=(646,607)
+14.5568 	DATA 	Mouse: Left button down, pos=(883,642)
+14.5572 	EXP 	window1: backgroundImage = ''
+14.5572 	EXP 	window1: backgroundFit = 'none'
+14.5572 	EXP 	window1: units = 'deg'
+14.5575 	EXP 	New trial (rep=3, index=0): <Trial 3 (0 in rep 3) data={'thisN': 3, 'thisTrialN': 0, 'thisRepN': 3}>
+14.5576 	EXP 	window1: backgroundImage = ''
+14.5576 	EXP 	window1: backgroundFit = 'none'
+14.5632 	EXP 	orientation_trial_keeper: autoDraw = False
+14.5632 	EXP 	orientation_trial_keeper: autoDraw = True
+14.6361 	DATA 	Mouse:  Left button up, pos=(883,642)
+17.8252 	DATA 	Mouse: Left button down, pos=(808,504)
+17.8279 	EXP 	window1: backgroundImage = ''
+17.8279 	EXP 	window1: backgroundFit = 'none'
+17.8279 	EXP 	window1: units = 'deg'
+17.8283 	EXP 	New trial (rep=4, index=0): <Trial 4 (0 in rep 4) data={'thisN': 4, 'thisTrialN': 0, 'thisRepN': 4}>
+17.8285 	EXP 	window1: backgroundImage = ''
+17.8285 	EXP 	window1: backgroundFit = 'none'
+17.8342 	EXP 	orientation_trial_keeper: autoDraw = False
+17.8342 	EXP 	orientation_trial_keeper: autoDraw = True
+17.9375 	DATA 	Mouse:  Left button up, pos=(808,504)
+21.3461 	DATA 	Mouse: Left button down, pos=(987,631)
+21.3484 	EXP 	window1: backgroundImage = ''
+21.3484 	EXP 	window1: backgroundFit = 'none'
+21.3484 	EXP 	window1: units = 'deg'
+21.3487 	EXP 	New trial (rep=5, index=0): <Trial 5 (0 in rep 5) data={'thisN': 5, 'thisTrialN': 0, 'thisRepN': 5}>
+21.3488 	EXP 	window1: backgroundImage = ''
+21.3488 	EXP 	window1: backgroundFit = 'none'
+21.3603 	EXP 	orientation_trial_keeper: autoDraw = False
+21.3603 	EXP 	orientation_trial_keeper: autoDraw = True
+21.4501 	DATA 	Mouse:  Left button up, pos=(987,631)
+24.3462 	DATA 	Mouse: Left button down, pos=(968,623)
+24.3485 	EXP 	window1: backgroundImage = ''
+24.3485 	EXP 	window1: backgroundFit = 'none'
+24.3485 	EXP 	window1: units = 'deg'
+24.3488 	EXP 	New trial (rep=6, index=0): <Trial 6 (0 in rep 6) data={'thisN': 6, 'thisTrialN': 0, 'thisRepN': 6}>
+24.3489 	EXP 	window1: backgroundImage = ''
+24.3489 	EXP 	window1: backgroundFit = 'none'
+24.3554 	EXP 	orientation_trial_keeper: autoDraw = False
+24.3554 	EXP 	orientation_trial_keeper: autoDraw = True
+24.4375 	DATA 	Mouse:  Left button up, pos=(968,623)
+26.8712 	DATA 	Mouse: Left button down, pos=(970,623)
+26.8742 	EXP 	window1: backgroundImage = ''
+26.8742 	EXP 	window1: backgroundFit = 'none'
+26.8742 	EXP 	window1: units = 'deg'
+26.8745 	EXP 	New trial (rep=7, index=0): <Trial 7 (0 in rep 7) data={'thisN': 7, 'thisTrialN': 0, 'thisRepN': 7}>
+26.8746 	EXP 	window1: backgroundImage = ''
+26.8746 	EXP 	window1: backgroundFit = 'none'
+26.8804 	EXP 	orientation_trial_keeper: autoDraw = False
+26.8804 	EXP 	orientation_trial_keeper: autoDraw = True
+26.9584 	DATA 	Mouse:  Left button up, pos=(970,623)
+31.0907 	DATA 	Mouse: Left button down, pos=(1312,358)
+31.1020 	EXP 	window1: backgroundImage = ''
+31.1020 	EXP 	window1: backgroundFit = 'none'
+31.1020 	EXP 	window1: units = 'deg'
+31.1021 	EXP 	New trial (rep=8, index=0): <Trial 8 (0 in rep 8) data={'thisN': 8, 'thisTrialN': 0, 'thisRepN': 8}>
+31.1021 	EXP 	window1: backgroundImage = ''
+31.1021 	EXP 	window1: backgroundFit = 'none'
+31.1102 	EXP 	orientation_trial_keeper: autoDraw = False
+31.1102 	EXP 	orientation_trial_keeper: autoDraw = True
+31.2078 	DATA 	Mouse:  Left button up, pos=(1310,358)
+35.5245 	DATA 	Mouse: Left button down, pos=(1136,390)
+35.6286 	DATA 	Mouse:  Left button up, pos=(1136,390)
+36.0240 	EXP 	window1: backgroundImage = ''
+36.0241 	EXP 	window1: backgroundFit = 'none'
+36.0241 	EXP 	window1: units = 'deg'
+36.0242 	EXP 	New trial (rep=9, index=0): <Trial 9 (0 in rep 9) data={'thisN': 9, 'thisTrialN': 0, 'thisRepN': 9}>
+36.0243 	EXP 	window1: backgroundImage = ''
+36.0243 	EXP 	window1: backgroundFit = 'none'
+36.0302 	EXP 	orientation_trial_keeper: autoDraw = False
+36.0302 	EXP 	orientation_trial_keeper: autoDraw = True
+39.9578 	DATA 	Mouse: Left button down, pos=(1207,107)
+39.9606 	EXP 	window1: backgroundImage = ''
+39.9606 	EXP 	window1: backgroundFit = 'none'
+39.9606 	EXP 	window1: units = 'deg'
+39.9608 	EXP 	New trial (rep=10, index=0): <Trial 10 (0 in rep 10) data={'thisN': 10, 'thisTrialN': 0, 'thisRepN': 10}>
+39.9608 	EXP 	window1: backgroundImage = ''
+39.9608 	EXP 	window1: backgroundFit = 'none'
+39.9652 	EXP 	orientation_trial_keeper: autoDraw = False
+39.9652 	EXP 	orientation_trial_keeper: autoDraw = True
+40.0620 	DATA 	Mouse:  Left button up, pos=(1242,98)
+43.0785 	DATA 	Mouse: Left button down, pos=(613,115)
+43.0815 	EXP 	window1: backgroundImage = ''
+43.0815 	EXP 	window1: backgroundFit = 'none'
+43.0815 	EXP 	window1: units = 'deg'
+43.0816 	EXP 	New trial (rep=11, index=0): <Trial 11 (0 in rep 11) data={'thisN': 11, 'thisTrialN': 0, 'thisRepN': 11}>
+43.0817 	EXP 	window1: backgroundImage = ''
+43.0817 	EXP 	window1: backgroundFit = 'none'
+43.0862 	EXP 	orientation_trial_keeper: autoDraw = False
+43.0862 	EXP 	orientation_trial_keeper: autoDraw = True
+43.1702 	DATA 	Mouse:  Left button up, pos=(613,115)
+45.6651 	DATA 	Mouse: Left button down, pos=(650,120)
+45.6695 	EXP 	window1: backgroundImage = ''
+45.6695 	EXP 	window1: backgroundFit = 'none'
+45.6695 	EXP 	window1: units = 'deg'
+45.6696 	EXP 	New trial (rep=12, index=0): <Trial 12 (0 in rep 12) data={'thisN': 12, 'thisTrialN': 0, 'thisRepN': 12}>
+45.6697 	EXP 	window1: backgroundImage = ''
+45.6697 	EXP 	window1: backgroundFit = 'none'
+45.6737 	EXP 	orientation_trial_keeper: autoDraw = False
+45.6737 	EXP 	orientation_trial_keeper: autoDraw = True
+45.7687 	DATA 	Mouse:  Left button up, pos=(650,120)
+49.6834 	DATA 	Mouse: Left button down, pos=(676,985)
+49.6859 	EXP 	window1: backgroundImage = ''
+49.6859 	EXP 	window1: backgroundFit = 'none'
+49.6859 	EXP 	window1: units = 'deg'
+49.6864 	EXP 	New trial (rep=13, index=0): <Trial 13 (0 in rep 13) data={'thisN': 13, 'thisTrialN': 0, 'thisRepN': 13}>
+49.6866 	EXP 	window1: backgroundImage = ''
+49.6866 	EXP 	window1: backgroundFit = 'none'
+49.6925 	EXP 	orientation_trial_keeper: autoDraw = False
+49.6925 	EXP 	orientation_trial_keeper: autoDraw = True
+49.7918 	DATA 	Mouse:  Left button up, pos=(676,985)
+52.7819 	DATA 	Mouse: Left button down, pos=(1529,1017)
+52.7821 	EXP 	window1: backgroundImage = ''
+52.7821 	EXP 	window1: backgroundFit = 'none'
+52.7821 	EXP 	window1: units = 'deg'
+52.7823 	EXP 	New trial (rep=14, index=0): <Trial 14 (0 in rep 14) data={'thisN': 14, 'thisTrialN': 0, 'thisRepN': 14}>
+52.7825 	EXP 	window1: backgroundImage = ''
+52.7825 	EXP 	window1: backgroundFit = 'none'
+52.7881 	EXP 	orientation_trial_keeper: autoDraw = False
+52.7881 	EXP 	orientation_trial_keeper: autoDraw = True
+52.8792 	DATA 	Mouse:  Left button up, pos=(1529,1017)
+53.7758 	DATA 	Keypress: escape
+53.7779 	WARNING 	t of last frame was 21.85ms (=1/45)
+53.7786 	EXP 	Device response: <KeyPress from None: t=53.756884999995236, value=escape, duration=None>
+53.8470 	EXP 	Device response: <KeyPress from None: t=53.756884999995236, value=escape, duration=0.08799862500745803>
+53.8470 	EXP 	dimension_weighting: status = STOPPED
+53.8519 	EXP 	orientation_trial_keeper: autoDraw = False
+53.8519 	EXP 	dimension_weighting: status = STOPPED

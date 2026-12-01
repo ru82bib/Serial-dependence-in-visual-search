@@ -1,0 +1,41 @@
+{
+  "bar_white.png": {
+    "canvas_px": [
+      128,
+      1024
+    ],
+    "opaque_rectangle_edges_px": [
+      32,
+      32,
+      96,
+      992
+    ],
+    "opaque_width_fraction": 0.5,
+    "opaque_length_fraction": 0.9375,
+    "image_stim_width_multiplier": 2.0,
+    "image_stim_length_multiplier": 1.0666666666666667,
+    "sizing": "ImageStim size=(desired_bar_width*2, desired_bar_length*16/15); units must agree for both dimensions.",
+    "alpha": "Transparent padding; solid rectangular bar; interpolation during rotation supplies edge antialiasing."
+  },
+  "circle_white.png": {
+    "canvas_px": [
+      1024,
+      1024
+    ],
+    "center_pixel_edge_coordinates": [
+      512,
+      512
+    ],
+    "outer_radius_px": 480.0,
+    "inner_radius_px": 440.0,
+    "stroke_px_in_texture": 40.0,
+    "outer_diameter_fraction": 0.9375,
+    "image_stim_diameter_multiplier": 1.0666666666666667,
+    "screen_stroke_as_fraction_of_outer_diameter": 0.041666666666666664,
+    "requested_screen_diameter_px": null,
+    "requested_screen_stroke_px": null,
+    "sizing": "ImageStim size=(desired_outer_diameter*16/15, desired_outer_diameter*16/15). A fixed texture fixes the stroke/diameter ratio.",
+    "alpha": "Analytically closed antialiased annulus; white RGB everywhere; transparent center and background."
+  },
+  "tinting": "Use ImageStim color with colorSpace='rgb'; do not supply an additional mask. Preserve the PNG alpha channel."
+}
