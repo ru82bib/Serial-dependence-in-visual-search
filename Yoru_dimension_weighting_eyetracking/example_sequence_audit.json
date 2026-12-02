@@ -1,0 +1,1663 @@
+{
+  "participant": "001",
+  "seed": 123,
+  "experiment_revision": "2026-12-01-target-shape-counterbalance-eyelink",
+  "initial_response_min_separation_deg": 20.0,
+  "outline_height_deg": 2.0,
+  "rotate_item_outlines": false,
+  "outline_rotation_grid_deg": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80,
+    85,
+    90,
+    95,
+    100,
+    105,
+    110,
+    115,
+    120,
+    125,
+    130,
+    135,
+    140,
+    145,
+    150,
+    155,
+    160,
+    165,
+    170,
+    175,
+    180,
+    185,
+    190,
+    195,
+    200,
+    205,
+    210,
+    215,
+    220,
+    225,
+    230,
+    235,
+    240,
+    245,
+    250,
+    255,
+    260,
+    265,
+    270,
+    275,
+    280,
+    285,
+    290,
+    295,
+    300,
+    305,
+    310,
+    315,
+    320,
+    325,
+    330,
+    335,
+    340,
+    345,
+    350,
+    355
+  ],
+  "trial_count": 864,
+  "main_block_order": "SD-SD-SD-SD-DD-DD-DD-DD",
+  "target_shape": "diamond",
+  "practice_trials_per_block": [
+    16,
+    10
+  ],
+  "sequence_validation": {
+    "accepted": true,
+    "sampling": "independently shuffled presence-stratified target pools with paired SD/DD screening",
+    "history_bin_edges_deg": [
+      -90,
+      -60,
+      -30,
+      0,
+      30,
+      60,
+      90
+    ],
+    "bin_edge_rule": "left-inclusive, right-exclusive; +90 wraps to -90",
+    "criteria": {
+      "max_history_bin_relative_deviation": 0.2,
+      "max_absolute_change_relative_deviation": 0.2,
+      "max_context_difference_relative": 0.2,
+      "max_transition_relative_deviation": 0.2,
+      "max_abs_pearson_r": 0.1,
+      "max_abs_circular_feature_r": 0.15,
+      "max_cramers_v": 0.2,
+      "max_pa_bin_relative_deviation": 0.35,
+      "max_pa_context_difference_relative": 0.4,
+      "max_stratum_abs_pearson_r": 0.2,
+      "max_stratum_abs_circular_feature_r": 0.25,
+      "max_stratum_cramers_v": 0.3,
+      "max_same_trial_bin_relative_deviation": 0.25,
+      "max_same_trial_context_difference_relative": 0.3
+    },
+    "candidate_attempts": {
+      "SD": 2660,
+      "DD": 2659
+    },
+    "locally_accepted_candidate_counts": {
+      "SD": 6,
+      "DD": 12
+    },
+    "compared_pairs": 68,
+    "contexts": {
+      "SD": {
+        "accepted": true,
+        "checks": {
+          "block_counts": true,
+          "absolute_orientations_exact": true,
+          "target_orientations_by_presence_exact": true,
+          "six_bin_coverage": true,
+          "presence_transitions": true,
+          "pa_six_bin_coverage": true,
+          "same_trial_six_bin_coverage": true,
+          "small_medium_large_changes": true,
+          "raw_history_correlation": true,
+          "circular_history_correlations": true,
+          "joint_history_distribution": true,
+          "same_trial_orientation_dependence": true,
+          "pa_history_dependence": true,
+          "pp_same_trial_vs_history_dependence": true
+        },
+        "target_orientation_counts": {
+          "0": 12,
+          "5": 12,
+          "10": 12,
+          "15": 12,
+          "20": 12,
+          "25": 12,
+          "30": 12,
+          "35": 12,
+          "40": 12,
+          "45": 12,
+          "50": 12,
+          "55": 12,
+          "60": 12,
+          "65": 12,
+          "70": 12,
+          "75": 12,
+          "80": 12,
+          "85": 12,
+          "90": 12,
+          "95": 12,
+          "100": 12,
+          "105": 12,
+          "110": 12,
+          "115": 12,
+          "120": 12,
+          "125": 12,
+          "130": 12,
+          "135": 12,
+          "140": 12,
+          "145": 12,
+          "150": 12,
+          "155": 12,
+          "160": 12,
+          "165": 12,
+          "170": 12,
+          "175": 12
+        },
+        "target_orientation_counts_by_presence": {
+          "present": {
+            "0": 6,
+            "5": 6,
+            "10": 6,
+            "15": 6,
+            "20": 6,
+            "25": 6,
+            "30": 6,
+            "35": 6,
+            "40": 6,
+            "45": 6,
+            "50": 6,
+            "55": 6,
+            "60": 6,
+            "65": 6,
+            "70": 6,
+            "75": 6,
+            "80": 6,
+            "85": 6,
+            "90": 6,
+            "95": 6,
+            "100": 6,
+            "105": 6,
+            "110": 6,
+            "115": 6,
+            "120": 6,
+            "125": 6,
+            "130": 6,
+            "135": 6,
+            "140": 6,
+            "145": 6,
+            "150": 6,
+            "155": 6,
+            "160": 6,
+            "165": 6,
+            "170": 6,
+            "175": 6
+          },
+          "absent": {
+            "0": 6,
+            "5": 6,
+            "10": 6,
+            "15": 6,
+            "20": 6,
+            "25": 6,
+            "30": 6,
+            "35": 6,
+            "40": 6,
+            "45": 6,
+            "50": 6,
+            "55": 6,
+            "60": 6,
+            "65": 6,
+            "70": 6,
+            "75": 6,
+            "80": 6,
+            "85": 6,
+            "90": 6,
+            "95": 6,
+            "100": 6,
+            "105": 6,
+            "110": 6,
+            "115": 6,
+            "120": 6,
+            "125": 6,
+            "130": 6,
+            "135": 6,
+            "140": 6,
+            "145": 6,
+            "150": 6,
+            "155": 6,
+            "160": 6,
+            "165": 6,
+            "170": 6,
+            "175": 6
+          }
+        },
+        "distractor_orientation_counts": {
+          "0": 6,
+          "5": 6,
+          "10": 6,
+          "15": 6,
+          "20": 6,
+          "25": 6,
+          "30": 6,
+          "35": 6,
+          "40": 6,
+          "45": 6,
+          "50": 6,
+          "55": 6,
+          "60": 6,
+          "65": 6,
+          "70": 6,
+          "75": 6,
+          "80": 6,
+          "85": 6,
+          "90": 6,
+          "95": 6,
+          "100": 6,
+          "105": 6,
+          "110": 6,
+          "115": 6,
+          "120": 6,
+          "125": 6,
+          "130": 6,
+          "135": 6,
+          "140": 6,
+          "145": 6,
+          "150": 6,
+          "155": 6,
+          "160": 6,
+          "165": 6,
+          "170": 6,
+          "175": 6
+        },
+        "eligible_transitions": 428,
+        "eligible_previous_present": 215,
+        "eligible_previous_absent": 213,
+        "histograms": {
+          "target_history": [
+            70,
+            75,
+            77,
+            65,
+            70,
+            71
+          ],
+          "distractor_history": [
+            41,
+            29,
+            41,
+            35,
+            37,
+            32
+          ],
+          "target_history_previous_present": [
+            36,
+            38,
+            38,
+            29,
+            39,
+            35
+          ],
+          "target_history_previous_absent": [
+            34,
+            37,
+            39,
+            36,
+            31,
+            36
+          ]
+        },
+        "max_bin_relative_deviations": {
+          "target_history": 0.0887850467289719,
+          "distractor_history": 0.19069767441860472,
+          "target_history_previous_present": 0.19069767441860472,
+          "target_history_previous_absent": 0.1267605633802817
+        },
+        "absolute_distractor_history_changes": {
+          "groups_deg": [
+            "0-25",
+            "30-55",
+            "60-90"
+          ],
+          "counts": [
+            68,
+            70,
+            77
+          ],
+          "uniform_signed_grid_expected_counts": [
+            65.69444444444444,
+            71.66666666666666,
+            77.63888888888889
+          ],
+          "uniform_signed_grid_weights": [
+            0.3055555555555556,
+            0.3333333333333333,
+            0.3611111111111111
+          ],
+          "max_relative_deviation": 0.03509513742071884,
+          "magnitude_counts": {
+            "0": 5,
+            "5": 21,
+            "10": 13,
+            "15": 12,
+            "20": 10,
+            "25": 7,
+            "30": 15,
+            "35": 14,
+            "40": 10,
+            "45": 12,
+            "50": 11,
+            "55": 8,
+            "60": 10,
+            "65": 8,
+            "70": 14,
+            "75": 12,
+            "80": 14,
+            "85": 16,
+            "90": 3
+          }
+        },
+        "presence_transition_counts": {
+          "PP": 103,
+          "PA": 112,
+          "AP": 110,
+          "AA": 103
+        },
+        "transition_max_relative_deviation": 0.04672897196261682,
+        "dependence": {
+          "pearson_r": 0.02356513459352393,
+          "max_abs_circular_feature_r": 0.12873866369300754,
+          "six_bin_cramers_v": 0.15598530345656966,
+          "joint_six_bin_counts": [
+            [
+              10,
+              3,
+              4,
+              7,
+              11,
+              1
+            ],
+            [
+              7,
+              3,
+              10,
+              7,
+              5,
+              6
+            ],
+            [
+              4,
+              7,
+              9,
+              7,
+              4,
+              7
+            ],
+            [
+              5,
+              4,
+              8,
+              4,
+              3,
+              5
+            ],
+            [
+              8,
+              9,
+              4,
+              4,
+              8,
+              6
+            ],
+            [
+              7,
+              3,
+              6,
+              6,
+              6,
+              7
+            ]
+          ]
+        },
+        "present_to_absent": {
+          "eligible": 112,
+          "histograms": {
+            "target_history": [
+              13,
+              22,
+              23,
+              15,
+              20,
+              19
+            ],
+            "distractor_history": [
+              19,
+              16,
+              23,
+              20,
+              18,
+              16
+            ]
+          },
+          "max_bin_relative_deviations": {
+            "target_history": 0.3035714285714286,
+            "distractor_history": 0.23214285714285707
+          },
+          "dependence": {
+            "pearson_r": -0.05431566015182438,
+            "max_abs_circular_feature_r": 0.20281371179665972,
+            "six_bin_cramers_v": 0.18511576546625022,
+            "joint_six_bin_counts": [
+              [
+                3,
+                1,
+                3,
+                2,
+                4,
+                0
+              ],
+              [
+                3,
+                3,
+                6,
+                4,
+                3,
+                3
+              ],
+              [
+                2,
+                3,
+                4,
+                5,
+                3,
+                6
+              ],
+              [
+                2,
+                2,
+                4,
+                4,
+                1,
+                2
+              ],
+              [
+                4,
+                6,
+                3,
+                1,
+                4,
+                2
+              ],
+              [
+                5,
+                1,
+                3,
+                4,
+                3,
+                3
+              ]
+            ]
+          }
+        },
+        "same_trial": {
+          "eligible": 216,
+          "signed_difference_histogram": [
+            37,
+            38,
+            31,
+            39,
+            34,
+            37
+          ],
+          "max_bin_relative_deviation": 0.1388888888888889,
+          "absolute_orientation_dependence": {
+            "pearson_r": 0.02676962676962677,
+            "max_abs_circular_feature_r": 0.13893278039607396,
+            "six_bin_cramers_v": 0.15416041028346233,
+            "joint_six_bin_counts": [
+              [
+                6,
+                3,
+                5,
+                8,
+                8,
+                6
+              ],
+              [
+                7,
+                10,
+                7,
+                5,
+                5,
+                2
+              ],
+              [
+                7,
+                6,
+                7,
+                5,
+                3,
+                8
+              ],
+              [
+                7,
+                2,
+                5,
+                5,
+                6,
+                11
+              ],
+              [
+                6,
+                7,
+                7,
+                8,
+                5,
+                3
+              ],
+              [
+                3,
+                8,
+                5,
+                5,
+                9,
+                6
+              ]
+            ]
+          }
+        },
+        "present_to_present": {
+          "eligible": 103,
+          "dependence": {
+            "same_trial_vs_target_history": {
+              "pearson_r": 0.004573577099744096,
+              "max_abs_circular_feature_r": 0.16167616060849338,
+              "six_bin_cramers_v": 0.21268566722264368,
+              "joint_six_bin_counts": [
+                [
+                  7,
+                  1,
+                  3,
+                  2,
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3,
+                  0,
+                  1,
+                  5,
+                  5
+                ],
+                [
+                  1,
+                  3,
+                  3,
+                  3,
+                  2,
+                  3
+                ],
+                [
+                  5,
+                  6,
+                  3,
+                  3,
+                  4,
+                  2
+                ],
+                [
+                  5,
+                  1,
+                  2,
+                  3,
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  2,
+                  4,
+                  2,
+                  3,
+                  1
+                ]
+              ]
+            },
+            "same_trial_vs_distractor_history": {
+              "pearson_r": 0.10931219711098483,
+              "max_abs_circular_feature_r": 0.20762255734654317,
+              "six_bin_cramers_v": 0.27345106747977876,
+              "joint_six_bin_counts": [
+                [
+                  6,
+                  4,
+                  1,
+                  3,
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  4,
+                  3,
+                  2,
+                  5
+                ],
+                [
+                  3,
+                  3,
+                  2,
+                  1,
+                  3,
+                  3
+                ],
+                [
+                  4,
+                  2,
+                  4,
+                  7,
+                  4,
+                  2
+                ],
+                [
+                  2,
+                  1,
+                  4,
+                  1,
+                  8,
+                  2
+                ],
+                [
+                  5,
+                  3,
+                  3,
+                  0,
+                  0,
+                  4
+                ]
+              ]
+            }
+          }
+        },
+        "signed_5_degree_counts": {
+          "target_history": {
+            "-90": 13,
+            "-85": 9,
+            "-80": 12,
+            "-75": 13,
+            "-70": 8,
+            "-65": 15,
+            "-60": 8,
+            "-55": 8,
+            "-50": 15,
+            "-45": 19,
+            "-40": 11,
+            "-35": 14,
+            "-30": 6,
+            "-25": 15,
+            "-20": 14,
+            "-15": 11,
+            "-10": 17,
+            "-5": 14,
+            "0": 15,
+            "5": 9,
+            "10": 9,
+            "15": 15,
+            "20": 7,
+            "25": 10,
+            "30": 14,
+            "35": 13,
+            "40": 9,
+            "45": 8,
+            "50": 11,
+            "55": 15,
+            "60": 19,
+            "65": 11,
+            "70": 11,
+            "75": 11,
+            "80": 6,
+            "85": 13
+          },
+          "distractor_history": {
+            "-90": 3,
+            "-85": 12,
+            "-80": 8,
+            "-75": 6,
+            "-70": 6,
+            "-65": 6,
+            "-60": 4,
+            "-55": 5,
+            "-50": 1,
+            "-45": 7,
+            "-40": 6,
+            "-35": 6,
+            "-30": 8,
+            "-25": 5,
+            "-20": 4,
+            "-15": 3,
+            "-10": 6,
+            "-5": 15,
+            "0": 5,
+            "5": 6,
+            "10": 7,
+            "15": 9,
+            "20": 6,
+            "25": 2,
+            "30": 7,
+            "35": 8,
+            "40": 4,
+            "45": 5,
+            "50": 10,
+            "55": 3,
+            "60": 6,
+            "65": 2,
+            "70": 8,
+            "75": 6,
+            "80": 6,
+            "85": 4
+          }
+        },
+        "candidate_seed": 7349821969451460125,
+        "candidate_draw": 2660
+      },
+      "DD": {
+        "accepted": true,
+        "checks": {
+          "block_counts": true,
+          "absolute_orientations_exact": true,
+          "target_orientations_by_presence_exact": true,
+          "six_bin_coverage": true,
+          "presence_transitions": true,
+          "pa_six_bin_coverage": true,
+          "same_trial_six_bin_coverage": true,
+          "small_medium_large_changes": true,
+          "raw_history_correlation": true,
+          "circular_history_correlations": true,
+          "joint_history_distribution": true,
+          "same_trial_orientation_dependence": true,
+          "pa_history_dependence": true,
+          "pp_same_trial_vs_history_dependence": true
+        },
+        "target_orientation_counts": {
+          "0": 12,
+          "5": 12,
+          "10": 12,
+          "15": 12,
+          "20": 12,
+          "25": 12,
+          "30": 12,
+          "35": 12,
+          "40": 12,
+          "45": 12,
+          "50": 12,
+          "55": 12,
+          "60": 12,
+          "65": 12,
+          "70": 12,
+          "75": 12,
+          "80": 12,
+          "85": 12,
+          "90": 12,
+          "95": 12,
+          "100": 12,
+          "105": 12,
+          "110": 12,
+          "115": 12,
+          "120": 12,
+          "125": 12,
+          "130": 12,
+          "135": 12,
+          "140": 12,
+          "145": 12,
+          "150": 12,
+          "155": 12,
+          "160": 12,
+          "165": 12,
+          "170": 12,
+          "175": 12
+        },
+        "target_orientation_counts_by_presence": {
+          "present": {
+            "0": 6,
+            "5": 6,
+            "10": 6,
+            "15": 6,
+            "20": 6,
+            "25": 6,
+            "30": 6,
+            "35": 6,
+            "40": 6,
+            "45": 6,
+            "50": 6,
+            "55": 6,
+            "60": 6,
+            "65": 6,
+            "70": 6,
+            "75": 6,
+            "80": 6,
+            "85": 6,
+            "90": 6,
+            "95": 6,
+            "100": 6,
+            "105": 6,
+            "110": 6,
+            "115": 6,
+            "120": 6,
+            "125": 6,
+            "130": 6,
+            "135": 6,
+            "140": 6,
+            "145": 6,
+            "150": 6,
+            "155": 6,
+            "160": 6,
+            "165": 6,
+            "170": 6,
+            "175": 6
+          },
+          "absent": {
+            "0": 6,
+            "5": 6,
+            "10": 6,
+            "15": 6,
+            "20": 6,
+            "25": 6,
+            "30": 6,
+            "35": 6,
+            "40": 6,
+            "45": 6,
+            "50": 6,
+            "55": 6,
+            "60": 6,
+            "65": 6,
+            "70": 6,
+            "75": 6,
+            "80": 6,
+            "85": 6,
+            "90": 6,
+            "95": 6,
+            "100": 6,
+            "105": 6,
+            "110": 6,
+            "115": 6,
+            "120": 6,
+            "125": 6,
+            "130": 6,
+            "135": 6,
+            "140": 6,
+            "145": 6,
+            "150": 6,
+            "155": 6,
+            "160": 6,
+            "165": 6,
+            "170": 6,
+            "175": 6
+          }
+        },
+        "distractor_orientation_counts": {
+          "0": 6,
+          "5": 6,
+          "10": 6,
+          "15": 6,
+          "20": 6,
+          "25": 6,
+          "30": 6,
+          "35": 6,
+          "40": 6,
+          "45": 6,
+          "50": 6,
+          "55": 6,
+          "60": 6,
+          "65": 6,
+          "70": 6,
+          "75": 6,
+          "80": 6,
+          "85": 6,
+          "90": 6,
+          "95": 6,
+          "100": 6,
+          "105": 6,
+          "110": 6,
+          "115": 6,
+          "120": 6,
+          "125": 6,
+          "130": 6,
+          "135": 6,
+          "140": 6,
+          "145": 6,
+          "150": 6,
+          "155": 6,
+          "160": 6,
+          "165": 6,
+          "170": 6,
+          "175": 6
+        },
+        "eligible_transitions": 428,
+        "eligible_previous_present": 215,
+        "eligible_previous_absent": 213,
+        "histograms": {
+          "target_history": [
+            68,
+            73,
+            76,
+            67,
+            67,
+            77
+          ],
+          "distractor_history": [
+            42,
+            35,
+            35,
+            39,
+            31,
+            33
+          ],
+          "target_history_previous_present": [
+            33,
+            42,
+            35,
+            33,
+            36,
+            36
+          ],
+          "target_history_previous_absent": [
+            35,
+            31,
+            41,
+            34,
+            31,
+            41
+          ]
+        },
+        "max_bin_relative_deviations": {
+          "target_history": 0.07943925233644868,
+          "distractor_history": 0.17209302325581388,
+          "target_history_previous_present": 0.17209302325581388,
+          "target_history_previous_absent": 0.15492957746478872
+        },
+        "absolute_distractor_history_changes": {
+          "groups_deg": [
+            "0-25",
+            "30-55",
+            "60-90"
+          ],
+          "counts": [
+            65,
+            70,
+            80
+          ],
+          "uniform_signed_grid_expected_counts": [
+            65.69444444444444,
+            71.66666666666666,
+            77.63888888888889
+          ],
+          "uniform_signed_grid_weights": [
+            0.3055555555555556,
+            0.3333333333333333,
+            0.3611111111111111
+          ],
+          "max_relative_deviation": 0.030411449016100222,
+          "magnitude_counts": {
+            "0": 9,
+            "5": 16,
+            "10": 10,
+            "15": 10,
+            "20": 13,
+            "25": 7,
+            "30": 11,
+            "35": 14,
+            "40": 13,
+            "45": 15,
+            "50": 8,
+            "55": 9,
+            "60": 8,
+            "65": 13,
+            "70": 14,
+            "75": 10,
+            "80": 13,
+            "85": 16,
+            "90": 6
+          }
+        },
+        "presence_transition_counts": {
+          "PP": 100,
+          "PA": 115,
+          "AP": 114,
+          "AA": 99
+        },
+        "transition_max_relative_deviation": 0.07476635514018691,
+        "dependence": {
+          "pearson_r": -0.02172494956435539,
+          "max_abs_circular_feature_r": 0.14931018691728346,
+          "six_bin_cramers_v": 0.14241658158891848,
+          "joint_six_bin_counts": [
+            [
+              8,
+              5,
+              3,
+              7,
+              7,
+              3
+            ],
+            [
+              7,
+              5,
+              8,
+              7,
+              5,
+              10
+            ],
+            [
+              7,
+              3,
+              8,
+              8,
+              6,
+              3
+            ],
+            [
+              6,
+              10,
+              5,
+              5,
+              3,
+              4
+            ],
+            [
+              8,
+              7,
+              4,
+              3,
+              7,
+              7
+            ],
+            [
+              6,
+              5,
+              7,
+              9,
+              3,
+              6
+            ]
+          ]
+        },
+        "present_to_absent": {
+          "eligible": 115,
+          "histograms": {
+            "target_history": [
+              15,
+              19,
+              18,
+              22,
+              25,
+              16
+            ],
+            "distractor_history": [
+              22,
+              18,
+              19,
+              21,
+              16,
+              19
+            ]
+          },
+          "max_bin_relative_deviations": {
+            "target_history": 0.30434782608695643,
+            "distractor_history": 0.16521739130434787
+          },
+          "dependence": {
+            "pearson_r": -0.048486400526511285,
+            "max_abs_circular_feature_r": 0.11204608360542562,
+            "six_bin_cramers_v": 0.18360352672950178,
+            "joint_six_bin_counts": [
+              [
+                3,
+                2,
+                2,
+                4,
+                3,
+                1
+              ],
+              [
+                3,
+                3,
+                3,
+                4,
+                1,
+                5
+              ],
+              [
+                3,
+                2,
+                4,
+                2,
+                4,
+                3
+              ],
+              [
+                4,
+                6,
+                4,
+                3,
+                1,
+                4
+              ],
+              [
+                6,
+                3,
+                3,
+                2,
+                6,
+                5
+              ],
+              [
+                3,
+                2,
+                3,
+                6,
+                1,
+                1
+              ]
+            ]
+          }
+        },
+        "same_trial": {
+          "eligible": 216,
+          "signed_difference_histogram": [
+            38,
+            43,
+            34,
+            31,
+            39,
+            31
+          ],
+          "max_bin_relative_deviation": 0.19444444444444445,
+          "absolute_orientation_dependence": {
+            "pearson_r": 0.0634062634062634,
+            "max_abs_circular_feature_r": 0.14923240322978337,
+            "six_bin_cramers_v": 0.14272480642961255,
+            "joint_six_bin_counts": [
+              [
+                4,
+                7,
+                8,
+                5,
+                5,
+                7
+              ],
+              [
+                3,
+                9,
+                5,
+                7,
+                7,
+                5
+              ],
+              [
+                12,
+                6,
+                2,
+                6,
+                5,
+                5
+              ],
+              [
+                7,
+                5,
+                6,
+                7,
+                7,
+                4
+              ],
+              [
+                6,
+                5,
+                6,
+                4,
+                8,
+                7
+              ],
+              [
+                4,
+                4,
+                9,
+                7,
+                4,
+                8
+              ]
+            ]
+          }
+        },
+        "present_to_present": {
+          "eligible": 100,
+          "dependence": {
+            "same_trial_vs_target_history": {
+              "pearson_r": 0.07259017045159268,
+              "max_abs_circular_feature_r": 0.1596498005995671,
+              "six_bin_cramers_v": 0.2329456205621655,
+              "joint_six_bin_counts": [
+                [
+                  1,
+                  2,
+                  4,
+                  1,
+                  1,
+                  6
+                ],
+                [
+                  4,
+                  9,
+                  3,
+                  2,
+                  1,
+                  3
+                ],
+                [
+                  5,
+                  4,
+                  2,
+                  3,
+                  3,
+                  1
+                ],
+                [
+                  2,
+                  3,
+                  2,
+                  2,
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  4,
+                  4,
+                  0,
+                  4,
+                  2
+                ],
+                [
+                  4,
+                  1,
+                  2,
+                  3,
+                  1,
+                  6
+                ]
+              ]
+            },
+            "same_trial_vs_distractor_history": {
+              "pearson_r": -0.0019598248056159175,
+              "max_abs_circular_feature_r": 0.18180469265340105,
+              "six_bin_cramers_v": 0.1824715294833439,
+              "joint_six_bin_counts": [
+                [
+                  3,
+                  2,
+                  2,
+                  3,
+                  1,
+                  4
+                ],
+                [
+                  6,
+                  2,
+                  5,
+                  4,
+                  3,
+                  2
+                ],
+                [
+                  2,
+                  5,
+                  2,
+                  4,
+                  3,
+                  2
+                ],
+                [
+                  3,
+                  2,
+                  3,
+                  2,
+                  2,
+                  0
+                ],
+                [
+                  1,
+                  3,
+                  3,
+                  4,
+                  2,
+                  3
+                ],
+                [
+                  5,
+                  3,
+                  1,
+                  1,
+                  4,
+                  3
+                ]
+              ]
+            }
+          }
+        },
+        "signed_5_degree_counts": {
+          "target_history": {
+            "-90": 11,
+            "-85": 7,
+            "-80": 8,
+            "-75": 9,
+            "-70": 15,
+            "-65": 18,
+            "-60": 12,
+            "-55": 11,
+            "-50": 10,
+            "-45": 12,
+            "-40": 11,
+            "-35": 17,
+            "-30": 11,
+            "-25": 16,
+            "-20": 13,
+            "-15": 19,
+            "-10": 8,
+            "-5": 9,
+            "0": 8,
+            "5": 5,
+            "10": 12,
+            "15": 8,
+            "20": 12,
+            "25": 22,
+            "30": 8,
+            "35": 12,
+            "40": 8,
+            "45": 15,
+            "50": 17,
+            "55": 7,
+            "60": 18,
+            "65": 12,
+            "70": 9,
+            "75": 10,
+            "80": 16,
+            "85": 12
+          },
+          "distractor_history": {
+            "-90": 6,
+            "-85": 8,
+            "-80": 7,
+            "-75": 6,
+            "-70": 9,
+            "-65": 6,
+            "-60": 5,
+            "-55": 4,
+            "-50": 3,
+            "-45": 8,
+            "-40": 6,
+            "-35": 9,
+            "-30": 9,
+            "-25": 2,
+            "-20": 5,
+            "-15": 7,
+            "-10": 5,
+            "-5": 7,
+            "0": 9,
+            "5": 9,
+            "10": 5,
+            "15": 3,
+            "20": 8,
+            "25": 5,
+            "30": 2,
+            "35": 5,
+            "40": 7,
+            "45": 7,
+            "50": 5,
+            "55": 5,
+            "60": 3,
+            "65": 7,
+            "70": 5,
+            "75": 4,
+            "80": 6,
+            "85": 8
+          }
+        },
+        "candidate_seed": 15539219461615269732,
+        "candidate_draw": 1645
+      }
+    },
+    "context_comparison": {
+      "accepted": true,
+      "checks": {
+        "pooled_coverage_and_presence_transitions": true,
+        "pa_history_coverage": true,
+        "same_trial_coverage": true
+      },
+      "relative_bin_differences": {
+        "target_history": 0.08411214953271029,
+        "distractor_history": 0.16744186046511628,
+        "target_history_previous_present": 0.11162790697674418,
+        "target_history_previous_absent": 0.16901408450704236,
+        "presence_transitions": 0.03738317757009346,
+        "absolute_distractor_history_changes": 0.04566596194503175,
+        "pa_target_history": 0.3442546583850932,
+        "pa_distractor_history": 0.2408385093167702,
+        "same_trial_signed_difference": 0.2222222222222222
+      }
+    },
+    "interpretation": "Accepted stimulus-only coverage and dependence checks; not a proof of statistical independence. No response data used.",
+    "spatial": {
+      "accepted": true,
+      "distance_steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "contexts": {
+        "SD": {
+          "accepted": true,
+          "attempts": 2,
+          "target_locations_present": [
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18
+          ],
+          "target_locations_absent": [
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18
+          ],
+          "distractor_locations": [
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18
+          ],
+          "same_trial_quotas": [
+            0,
+            40,
+            39,
+            39,
+            39,
+            39,
+            20
+          ],
+          "same_trial_counts": [
+            0,
+            40,
+            39,
+            39,
+            39,
+            39,
+            20
+          ],
+          "lag1_quotas": [
+            18,
+            36,
+            36,
+            36,
+            36,
+            35,
+            18
+          ],
+          "lag1_counts": [
+            18,
+            36,
+            36,
+            36,
+            36,
+            35,
+            18
+          ],
+          "lag1_eligible": 215
+        },
+        "DD": {
+          "accepted": true,
+          "attempts": 3,
+          "target_locations_present": [
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18
+          ],
+          "target_locations_absent": [
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18
+          ],
+          "distractor_locations": [
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18
+          ],
+          "same_trial_quotas": [
+            0,
+            40,
+            39,
+            39,
+            39,
+            39,
+            20
+          ],
+          "same_trial_counts": [
+            0,
+            40,
+            39,
+            39,
+            39,
+            39,
+            20
+          ],
+          "lag1_quotas": [
+            18,
+            36,
+            36,
+            36,
+            36,
+            35,
+            18
+          ],
+          "lag1_counts": [
+            18,
+            36,
+            36,
+            36,
+            36,
+            35,
+            18
+          ],
+          "lag1_eligible": 215
+        }
+      },
+      "max_lag1_proportion_gap": 0.0,
+      "lag1_proportion_gap_limit": 0.005
+    }
+  },
+  "audit_scope": "main experimental trials only",
+  "practice_trial_count": 26,
+  "session_trial_count": 890
+}
