@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-from dimension_weighting_runtime import build_schedule, EXPERIMENT_REVISION, ROTATE_ITEM_OUTLINES, OUTLINE_ROTATIONS, TOTAL_PRACTICE_TRIALS, TOTAL_SESSION_TRIALS
+from Archive.Experiment_1201.dimension_weighting_runtime import build_schedule, EXPERIMENT_REVISION, ROTATE_ITEM_OUTLINES, OUTLINE_ROTATIONS, TOTAL_PRACTICE_TRIALS, TOTAL_SESSION_TRIALS
 
 
 def main():

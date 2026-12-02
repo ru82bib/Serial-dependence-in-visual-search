@@ -1,8 +1,8 @@
-﻿#!/usr/bin/env python
+﻿﻿#!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
 This experiment was created using PsychoPy3 Experiment Builder (v2026.2.4),
-    on Wed Nov 25 15:58:22 2026
+    on Mon Nov 30 14:08:37 2026
 If you publish work using this script the most relevant publication is:
 
     Peirce J, Gray JR, Simpson S, MacAskill M, Höchenberger R, Sogo H, Kastman E, Lindeløv JK. (2019) 
@@ -135,7 +135,7 @@ def setupData(expInfo, dataDir=None):
     thisExp = data.ExperimentHandler(
         name=expName, version=expVersion,
         extraInfo=expInfo, runtimeInfo=None,
-        originPath='/Users/masi/Documents/Codex/2026-11-25/here-is-an-old-experiment-and-5/outputs/dimension_weighting/dimension_weighting.py',
+        originPath='/Users/masi/Documents/ChatGPT/PsychoPyExp/dimension_weighting/dimension_weighting.py',
         savePickle=True, saveWideText=True,
         dataFileName=dataDir + os.sep + filename, sortColumns='time'
     )
@@ -381,7 +381,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     
     # --- Initialize components for Routine "instructions" ---
     # Run 'Begin Experiment' code from setup_code
-    from dimension_weighting_runtime import ExperimentController
+    from Archive.Experiment_1201.dimension_weighting_runtime import ExperimentController
     dw = ExperimentController(win, expInfo, thisExp, _thisDir, keyboard_device=defaultKeyboard)
     
     instructions_keeper = visual.TextStim(win=win, name='instructions_keeper',
@@ -558,7 +558,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     # set up handler to look after randomisation of conditions etc
     trials = data.TrialHandler2(
         name='trials',
-        nReps=1200.0, 
+        nReps=len(dw.schedule), 
         method='sequential', 
         extraInfo=expInfo, 
         originPath=-1, 
@@ -723,7 +723,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
             trials.status = STARTED
         thisExp.nextEntry()
         
-    # completed 1200.0 repeats of 'trials'
+    # completed len(dw.schedule) repeats of 'trials'
     trials.status = FINISHED
     
     if thisSession is not None:

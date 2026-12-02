@@ -13,7 +13,7 @@ from pathlib import Path
 if __package__:
     from .sequence_sampling import generate_contexts, HISTORY_BIN_EDGES
 else:
-    from sequence_sampling import generate_contexts, HISTORY_BIN_EDGES
+    from Archive.Experiment_1201.sequence_sampling import generate_contexts, HISTORY_BIN_EDGES
 
 TRIALS_PER_BLOCK = 108
 BLOCKS_PER_CONTEXT = 4
@@ -306,7 +306,7 @@ def prepare_texture_geometry(win, data_path):
     if __package__:
         from .assets.stimulus_textures import BAR_VISIBLE_FRACTIONS, CIRCLE_VISIBLE_DIAMETER_FRACTION, create_circle_texture, create_polygon_texture
     else:
-        from assets.stimulus_textures import BAR_VISIBLE_FRACTIONS, CIRCLE_VISIBLE_DIAMETER_FRACTION, create_circle_texture, create_polygon_texture
+        from Archive.Experiment_1201.assets.stimulus_textures import BAR_VISIBLE_FRACTIONS, CIRCLE_VISIBLE_DIAMETER_FRACTION, create_circle_texture, create_polygon_texture
     assets = Path(__file__).resolve().parent / 'assets'
     diameter_px = float(deg2pix(OUTLINE_SIZE_DEG, win.monitor))
     stroke_deg = float(pix2deg(STROKE_WIDTH_PX, win.monitor))

@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python
+﻿﻿#!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
 This experiment was created using PsychoPy3 Experiment Builder (v2026.2.5),
@@ -381,7 +381,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     
     # --- Initialize components for Routine "instructions" ---
     # Run 'Begin Experiment' code from setup_code
-    from dimension_weighting_runtime import ExperimentController
+    from Archive.Experiment_1201.dimension_weighting_runtime import ExperimentController
     dw = ExperimentController(win, expInfo, thisExp, _thisDir, keyboard_device=defaultKeyboard)
     
     instructions_keeper = visual.TextStim(win=win, name='instructions_keeper',
