@@ -1,0 +1,908 @@
+"""Behavioral Yoru implementation shared by PsychoPy Coder and Builder.
+
+Pure scheduling/angle helpers can be imported without installing PsychoPy.
+Angles are axial: 0 = vertical, 90 = horizontal, clockwise positive.
+"""
+import atexit
+import json
+import math
+import random
+import re
+import secrets
+from pathlib import Path
+
+if __package__:
+    from .dimension_weighting_display import configure_display
+    from .sequence_sampling import generate_contexts, HISTORY_BIN_EDGES
+    from .spatial_sampling import balance_context_positions, ring_steps
+else:
+    from dimension_weighting_display import configure_display
+    from sequence_sampling import generate_contexts, HISTORY_BIN_EDGES
+    from spatial_sampling import balance_context_positions, ring_steps
+
+TRIALS_PER_BLOCK = 108
+BLOCKS_PER_CONTEXT = 4
+PRESENT_PER_BLOCK = 54
+TOTAL_TRIALS = 2 * BLOCKS_PER_CONTEXT * TRIALS_PER_BLOCK
+PRACTICE_TRIALS_PER_BLOCK = (16, 10)
+PRACTICE_BLOCKS = len(PRACTICE_TRIALS_PER_BLOCK)
+TOTAL_PRACTICE_TRIALS = sum(PRACTICE_TRIALS_PER_BLOCK)
+TOTAL_SESSION_TRIALS = TOTAL_TRIALS + TOTAL_PRACTICE_TRIALS
+CONTEXT_ORDER_MODE = 'grouped'
+ORIENTATION_STEP_DEG = 5
+ORIENTATIONS = tuple(range(0, 180, ORIENTATION_STEP_DEG))
+SIGNED_DIFFERENCES = tuple(range(-90, 90, ORIENTATION_STEP_DEG))
+# Keep outlines upright so each trial has the same 2-degree vertical height.
+ROTATE_ITEM_OUTLINES = False
+OUTLINE_ROTATION_STEP_DEG = 5
+OUTLINE_ROTATIONS = tuple(range(0, 360, OUTLINE_ROTATION_STEP_DEG))
+N_ITEMS = 12
+EXPERIMENT_REVISION = '2026-12-01-target-shape-counterbalance-behavioral'
+# The PDF specifies qualitative limits; these are explicit implementation defaults.
+MAX_SEQUENCE_ATTEMPTS = 10000  # Per context; never silently relax acceptance.
+SEQUENCE_CRITERIA = {
+    'max_history_bin_relative_deviation': 0.20,
+    'max_absolute_change_relative_deviation': 0.20,
+    'max_context_difference_relative': 0.20,
+    'max_transition_relative_deviation': 0.20,
+    'max_abs_pearson_r': 0.10,
+    'max_abs_circular_feature_r': 0.15,
+    'max_cramers_v': 0.20,
+    # The transition subsets contain about half as many trials.
+    'max_pa_bin_relative_deviation': 0.35,
+    'max_pa_context_difference_relative': 0.40,
+    'max_stratum_abs_pearson_r': 0.20,
+    'max_stratum_abs_circular_feature_r': 0.25,
+    'max_stratum_cramers_v': 0.30,
+    'max_same_trial_bin_relative_deviation': 0.25,
+    'max_same_trial_context_difference_relative': 0.30,
+}
+FIXATION_MIN_SECONDS = 0.5
+FIXATION_MAX_SECONDS = 0.8
+SEARCH_SECONDS = 0.8
+BLANK_SECONDS = 0.2
+RESPONSE_LIMIT_SECONDS = 3.0
+RESPONSE_START_MIN_SEPARATION_DEG = 20.0
+FEEDBACK_SECONDS = 0.5
+PRACTICE_ERROR_LIMIT_DEG = 50.0
+POINTER_DEADZONE_DEG = 0.10
+# Match the old eight-item array's adjacent center-to-center distance.
+RADIUS_DEG = 4.0 * math.sin(math.pi / 8.0) / math.sin(math.pi / N_ITEMS)
+OUTLINE_HEIGHT_DEG = 2.0
+STROKE_WIDTH_PX = 8.0
+MAX_STROKE_WIDTH_DEG = 0.14
+BAR_LENGTH_DEG = 0.9
+RESPONSE_BAR_LENGTH_DEG = 1.35
+DIAMOND_VERTICES_DEG = ((0.0, math.sqrt(2.0)), (math.sqrt(2.0), 0.0),
+                        (0.0, -math.sqrt(2.0)), (-math.sqrt(2.0), 0.0))
+# Place the triangle's incenter at the shared item/bar center before scaling.
+TRIANGLE_INRADIUS_DEG = 2.0 / (1.0 + math.sqrt(5.0))
+TRIANGLE_VERTICES_DEG = ((0.0, 2.0 - TRIANGLE_INRADIUS_DEG),
+                         (-1.0, -TRIANGLE_INRADIUS_DEG),
+                         (1.0, -TRIANGLE_INRADIUS_DEG))
+BACKGROUND_RGB = (0.0, 0.0, 0.0)
+GRAY_RGB = (0.5, 0.5, 0.5)
+RED_RGB = (1.0, -1.0, -1.0)
+BAR_RGB = (1.0, 1.0, 1.0)
+BREAK_TEXT = (
+    'feel free to take a break at this point. '
+    'continue by pressing space bar'
+)
+INSTRUCTIONS = (
+    'find the {target_shape} and report the angle of the bar inside it by adjusting the bar with the mouse. '
+    'click to respond. try to react as quick and accurate as possible.'
+)
+PRACTICE_INSTRUCTION_PREFIX = 'this is a practice block. '
+START_CUE = '\n\nPress the space bar to begin.'
+
+
+def wrap180(angle):
+    """Map an axial difference to [-90, 90)."""
+    return (angle + 90.0) % 180.0 - 90.0
+
+
+def initial_response_fields(rng, target_angle):
+    # Axial angles repeat after 180 degrees. A uniform draw on this arc
+    # gives equal probability to either shortest direction of adjustment.
+    minimum = RESPONSE_START_MIN_SEPARATION_DEG
+    start_angle = (target_angle + rng.uniform(minimum, 180.0 - minimum)) % 180.0
+    signed_offset = wrap180(start_angle - target_angle)
+    return {
+        'initial_response_angle': start_angle,
+        'initial_response_target_offset_deg': signed_offset,
+        'initial_response_target_separation_deg': abs(signed_offset),
+    }
+
+
+def cursor_angle(x, y, previous):
+    """Convert cursor vector into the orientation of a vertical bar."""
+    if math.hypot(x, y) < 1e-8:
+        return previous
+    return math.degrees(math.atan2(x, y)) % 180.0
+
+
+def cursor_position(angle, radius=1.5):
+    radians = math.radians(angle)
+    return (radius * math.sin(radians), radius * math.cos(radians))
+
+
+def relative_pointer_rotation(previous_xy, current_xy, angle):
+    """Increment the randomized bar by circular mouse motion, not position.
+
+    Crossing the center holds the angle and establishes a new baseline;
+    the caller always stores current_xy, preventing a jump on leaving center.
+    """
+    if min(math.hypot(*previous_xy), math.hypot(*current_xy)) < POINTER_DEADZONE_DEG:
+        return angle
+    before = math.degrees(math.atan2(previous_xy[0], previous_xy[1]))
+    after = math.degrees(math.atan2(current_xy[0], current_xy[1]))
+    change = (after - before + 180) % 360 - 180
+    return (angle + change) % 180
+
+
+def fixation_frame_count(requested_seconds, frame_period):
+    """Round to the nearest refresh while staying within the fixation range."""
+    minimum = math.ceil(FIXATION_MIN_SECONDS / frame_period - 1e-9)
+    maximum = math.floor(FIXATION_MAX_SECONDS / frame_period + 1e-9)
+    if minimum < 1 or maximum < minimum:
+        raise ValueError('Display refresh period cannot represent a 500–800 ms fixation.')
+    return max(minimum, min(maximum, int(round(requested_seconds / frame_period))))
+
+
+def trial_data_cell(value):
+    """Use PsychoPy's conventional list notation in its wide-text CSV.
+
+    Its writer wraps comma-containing values but does not escape internal JSON
+    quotes. Python list notation uses single-quoted carrier names and keeps
+    exported columns aligned; the separate trial plan remains proper JSON.
+    """
+    return repr(value) if isinstance(value, (list, tuple, dict)) else value
+
+
+def participant_number(value):
+    value = str(value).strip()
+    if not re.fullmatch(r'[0-9]+', value):
+        raise ValueError('Participant must be a nonnegative integer for counterbalancing.')
+    return int(value)
+
+
+def participant_assignment(participant):
+    """Assign one target and one context order in each consecutive set of four IDs."""
+    number = participant_number(participant)
+    contexts = ('SD', 'DD') if number % 2 else ('DD', 'SD')
+    target_shape = 'diamond' if number % 4 in (1, 2) else 'triangle'
+    return contexts, target_shape
+
+
+def item_appearance(context, target_shape, target_index, distractor_index):
+    shapes = ['circle'] * N_ITEMS
+    colors = [list(GRAY_RGB) for _ in range(N_ITEMS)]
+    shapes[target_index] = target_shape
+    distractor_shape = None
+    if distractor_index is not None:
+        if context == 'SD':
+            distractor_shape = 'triangle' if target_shape == 'diamond' else 'diamond'
+            shapes[distractor_index] = distractor_shape
+        else:
+            distractor_shape = 'circle'
+            colors[distractor_index] = list(RED_RGB)
+    return {
+        'target_shape': target_shape, 'distractor_shape': distractor_shape,
+        'item_shapes': shapes, 'item_outline_rgb': colors,
+    }
+
+
+def spatial_distance(target_index, distractor_index):
+    if distractor_index is None:
+        return None, None
+    steps = ring_steps(target_index, distractor_index, N_ITEMS)
+    return steps, 2 * RADIUS_DEG * math.sin(math.pi * steps / N_ITEMS)
+
+
+def presence_transition(previous_present, current_present):
+    if previous_present is None:
+        return None
+    return ('P' if previous_present else 'A') + ('P' if current_present else 'A')
+
+
+def build_schedule(participant, seed, order_mode=CONTEXT_ORDER_MODE,
+                   return_validation=False, max_attempts=None):
+    """Preplan independent pool shuffles, accepting only screened sequences.
+
+    Target angles are balanced within each context and presence stratum.
+    The sampler screens broad same-trial and history-angle differences and
+    selects a compatible SD/DD pair from two independently seeded streams.
+    """
+    contexts, target_shape = participant_assignment(participant)
+    if order_mode == 'alternating':
+        order = contexts * BLOCKS_PER_CONTEXT
+    elif order_mode == 'grouped':
+        order = tuple(c for c in contexts for _ in range(BLOCKS_PER_CONTEXT))
+    else:
+        raise ValueError("order_mode must be 'grouped' or 'alternating'.")
+    blocks, validation = generate_contexts(
+        str(participant), seed, ORIENTATIONS, BLOCKS_PER_CONTEXT,
+        TRIALS_PER_BLOCK, PRESENT_PER_BLOCK, SEQUENCE_CRITERIA,
+        MAX_SEQUENCE_ATTEMPTS if max_attempts is None else max_attempts,
+    )
+    placements, validation['spatial'] = balance_context_positions(blocks, N_ITEMS, participant, seed)
+    fixation_rng = random.Random(f'{participant}:{seed}:fixation-jitter-v2')
+    outline_rng = random.Random(f'{participant}:{seed}:outline-rotations-v1')
+    used_blocks = {c: 0 for c in contexts}
+    trials = []
+    for block_index, context in enumerate(order):
+        context_block = used_blocks[context]
+        block = blocks[context][context_block]
+        locations = placements[context][context_block]
+        used_blocks[context] += 1
+        rng = random.Random(block['block_seed'])
+        for trial_index, present in enumerate(block['flags']):
+            target_index, distractor_index = locations[trial_index]
+            orientations = [rng.choice(ORIENTATIONS) for _ in range(N_ITEMS)]
+            orientations[target_index] = block['targets'][trial_index]
+            if present:
+                orientations[distractor_index] = block['distractors'][trial_index]
+            positions = [
+                [RADIUS_DEG * math.cos(2 * math.pi * i / N_ITEMS),
+                 RADIUS_DEG * math.sin(2 * math.pi * i / N_ITEMS)]
+                for i in range(N_ITEMS)
+            ]
+            valid = trial_index > 0
+            previous_present = block['flags'][trial_index - 1] if valid else None
+            previous_distractor_index = locations[trial_index - 1][1] if valid else None
+            distance_steps, distance_deg = spatial_distance(target_index, distractor_index)
+            lag_steps, lag_deg = spatial_distance(target_index, previous_distractor_index)
+            previous_distractor = block['distractors'][trial_index - 1] if valid else None
+            delta_d = wrap180(previous_distractor - block['targets'][trial_index]) if previous_distractor is not None else None
+            delta_t = wrap180(block['targets'][trial_index - 1] - block['targets'][trial_index]) if valid else None
+            trials.append({
+                'trial_number': len(trials) + 1,
+                'experiment_revision': EXPERIMENT_REVISION,
+                'block': block_index + 1,
+                'context_block': context_block + 1,
+                'trial_in_block': trial_index + 1,
+                'block_context': context,
+                'distractor_present': present,
+                'condition': context if present else 'absent',
+                'seed': seed,
+                'block_seed': block['block_seed'],
+                'sequence_candidate_seed': validation['contexts'][context]['candidate_seed'],
+                'sequence_candidate_draw': validation['contexts'][context]['candidate_draw'],
+                'sequence_candidate_attempts': validation['candidate_attempts'][context],
+                'sequence_sampling_mode': 'presence_stratified_pools_paired_search',
+                'block_order': '-'.join(order),
+                'context_order_mode': order_mode,
+                'target_index': target_index,
+                'distractor_index': distractor_index,
+                'target_distractor_distance_steps': distance_steps,
+                'target_distractor_distance_deg': distance_deg,
+                'planned_lag1_distractor_target_distance_steps': lag_steps,
+                'planned_lag1_distractor_target_distance_deg': lag_deg,
+                'target_orientation': orientations[target_index],
+                'distractor_orientation': orientations[distractor_index] if present else None,
+                'same_trial_distractor_difference': (
+                    wrap180(orientations[distractor_index] - orientations[target_index]) if present else None
+                ),
+                'planned_lag1_valid': valid,
+                'planned_lag1_presence_transition': presence_transition(previous_present, present),
+                'planned_lag1_distractor_difference': delta_d,
+                'planned_lag1_target_difference': delta_t,
+                'planned_lag1_distractor_bin': int((delta_d + 90) // 30) if delta_d is not None else None,
+                'planned_lag1_target_bin': int((delta_t + 90) // 30) if delta_t is not None else None,
+                **initial_response_fields(rng, orientations[target_index]),
+                'fixation_requested_seconds': fixation_rng.uniform(FIXATION_MIN_SECONDS, FIXATION_MAX_SECONDS),
+                'array_radius_deg': RADIUS_DEG,
+                'item_positions_deg': positions,
+                'item_orientations': orientations,
+                **item_appearance(context, target_shape, target_index, distractor_index),
+                'item_outline_orientations': [outline_rng.choice(OUTLINE_ROTATIONS) for _ in range(N_ITEMS)] if ROTATE_ITEM_OUTLINES else [0.0] * N_ITEMS,
+                'outline_rotation_mode': 'random_static' if ROTATE_ITEM_OUTLINES else 'fixed',
+            })
+    return (trials, validation) if return_validation else trials
+
+
+def build_session_schedule(participant, seed, return_validation=False):
+    """Precede each group of same-context main blocks with its practice trials."""
+    main, validation = build_schedule(participant, seed, return_validation=True)
+    contexts, target_shape = participant_assignment(participant)
+    master = random.Random(f'{participant}:{seed}:practice-v1')
+    outline_rng = random.Random(f'{participant}:{seed}:practice-outlines-v1')
+    scheduled = []
+    practice_number = 0
+    for block_number, (context, trial_count) in enumerate(zip(contexts, PRACTICE_TRIALS_PER_BLOCK), 1):
+        block_seed = master.getrandbits(64)
+        rng = random.Random(block_seed)
+        context_main = [trial for trial in main if trial['block_context'] == context]
+        template = context_main[0]
+        present_count = (trial_count + 1) // 2
+        flags = [True] * present_count + [False] * (trial_count - present_count)
+        rng.shuffle(flags)
+        previous = None
+        for i, present in enumerate(flags):
+            practice_number += 1
+            locations = list(range(N_ITEMS))
+            rng.shuffle(locations)
+            target_index, distractor_index = locations[0], locations[1] if present else None
+            previous_distractor_index = previous['distractor_index'] if previous else None
+            distance_steps, distance_deg = spatial_distance(target_index, distractor_index)
+            lag_steps, lag_deg = spatial_distance(target_index, previous_distractor_index)
+            angles = [rng.choice(ORIENTATIONS) for _ in range(N_ITEMS)]
+            trial = dict(template)
+            trial.update({
+                'block': block_number, 'context_block': 1, 'trial_in_block': i + 1,
+                'block_order': '-'.join(contexts), 'distractor_present': present,
+                'condition': context if present else 'absent',
+                'block_seed': block_seed, 'sequence_candidate_seed': None, 'sequence_candidate_draw': None,
+                'sequence_candidate_attempts': 0, 'sequence_sampling_mode': 'practice_uniform',
+                'target_index': target_index, 'distractor_index': distractor_index,
+                'target_distractor_distance_steps': distance_steps,
+                'target_distractor_distance_deg': distance_deg,
+                'planned_lag1_distractor_target_distance_steps': lag_steps,
+                'planned_lag1_distractor_target_distance_deg': lag_deg,
+                'target_orientation': angles[target_index],
+                'distractor_orientation': angles[distractor_index] if present else None,
+                'same_trial_distractor_difference': (
+                    wrap180(angles[distractor_index] - angles[target_index]) if present else None
+                ),
+                **initial_response_fields(rng, angles[target_index]),
+                'fixation_requested_seconds': rng.uniform(FIXATION_MIN_SECONDS, FIXATION_MAX_SECONDS),
+                'item_positions_deg': [list(p) for p in template['item_positions_deg']],
+                'item_orientations': angles,
+                **item_appearance(context, target_shape, target_index, distractor_index),
+                'item_outline_orientations': [outline_rng.choice(OUTLINE_ROTATIONS) for _ in range(N_ITEMS)] if ROTATE_ITEM_OUTLINES else [0.0] * N_ITEMS,
+                'is_practice': True, 'session_phase': 'practice',
+                'practice_trial_number': practice_number, 'experimental_trial_number': None,
+            })
+            dt = wrap180(previous['target_orientation'] - trial['target_orientation']) if previous else None
+            dd = wrap180(previous['distractor_orientation'] - trial['target_orientation']) if previous and previous['distractor_present'] else None
+            trial.update({
+                'planned_lag1_valid': previous is not None,
+                'planned_lag1_presence_transition': presence_transition(
+                    previous['distractor_present'] if previous else None, present,
+                ),
+                'planned_lag1_target_difference': dt, 'planned_lag1_distractor_difference': dd,
+                'planned_lag1_target_bin': int((dt + 90) // 30) if dt is not None else None,
+                'planned_lag1_distractor_bin': int((dd + 90) // 30) if dd is not None else None,
+            })
+            scheduled.append(trial)
+            previous = trial
+        for original in context_main:
+            trial = dict(original)
+            trial.update(is_practice=False, session_phase='main', practice_trial_number=None,
+                         experimental_trial_number=original['trial_number'])
+            scheduled.append(trial)
+    for i, trial in enumerate(scheduled, 1):
+        trial['trial_number'] = trial['session_trial_number'] = i
+        trial['acquisition_mode'] = 'behavioral'
+    return (scheduled, validation) if return_validation else scheduled
+
+
+def prepare_texture_geometry(win, data_path):
+    """Calibrate visible PNG dimensions to the current monitor's degrees/pixels."""
+    from psychopy.tools.monitorunittools import deg2pix, pix2deg
+    if __package__:
+        from .assets.stimulus_textures import BAR_VISIBLE_FRACTIONS, CIRCLE_VISIBLE_DIAMETER_FRACTION, create_circle_texture, create_polygon_texture
+    else:
+        from assets.stimulus_textures import BAR_VISIBLE_FRACTIONS, CIRCLE_VISIBLE_DIAMETER_FRACTION, create_circle_texture, create_polygon_texture
+    assets = Path(__file__).resolve().parent / 'assets'
+    diameter_px = float(deg2pix(OUTLINE_HEIGHT_DEG, win.monitor))
+    # Cap stroke thickness to preserve clearance inside the triangle.
+    stroke_deg = min(float(pix2deg(STROKE_WIDTH_PX, win.monitor)), MAX_STROKE_WIDTH_DEG)
+    stroke_px = float(deg2pix(stroke_deg, win.monitor))
+    if diameter_px <= 2 * stroke_px:
+        raise ValueError('Monitor calibration makes the circle too small for its stroke.')
+    path = Path(str(data_path) + '_stimuli') / 'circle_white.png'
+    circle_path = create_circle_texture(path, stroke_px / diameter_px)
+    diamond = create_polygon_texture(
+        path.parent / 'diamond_white.png', DIAMOND_VERTICES_DEG, stroke_deg,
+        outer_height_deg=OUTLINE_HEIGHT_DEG)
+    triangle = create_polygon_texture(
+        path.parent / 'triangle_white.png', TRIANGLE_VERTICES_DEG, stroke_deg,
+        outer_height_deg=OUTLINE_HEIGHT_DEG)
+    return {
+        'bar_path': str(assets / 'bar_white.png'), 'circle_path': circle_path,
+        'diamond_path': diamond['path'], 'triangle_path': triangle['path'],
+        'diamond_size_deg': diamond['size_deg'], 'triangle_size_deg': triangle['size_deg'],
+        'diamond_vertices_deg': diamond['vertices_deg'],
+        'triangle_vertices_deg': triangle['vertices_deg'],
+        'triangle_inradius_deg': triangle['centerline_inradius_deg'],
+        'item_bar_size_deg': (stroke_deg / BAR_VISIBLE_FRACTIONS[0], BAR_LENGTH_DEG / BAR_VISIBLE_FRACTIONS[1]),
+        'response_bar_size_deg': (stroke_deg / BAR_VISIBLE_FRACTIONS[0], RESPONSE_BAR_LENGTH_DEG / BAR_VISIBLE_FRACTIONS[1]),
+        'circle_size_deg': (OUTLINE_HEIGHT_DEG / CIRCLE_VISIBLE_DIAMETER_FRACTION,) * 2,
+        'visible_bar_stroke_px': stroke_px,
+        'visible_circle_diameter_px': diameter_px,
+        'visible_circle_stroke_px': stroke_px,
+        'visible_diamond_stroke_px': stroke_px,
+        'visible_triangle_stroke_px': stroke_px,
+        'visible_stroke_deg': stroke_deg,
+        'outline_stroke_reference': 'existing_circle_png',
+    }
+
+
+class ArrayScene:
+    """Rotate each outline about its item center; bar angles stay absolute."""
+    def __init__(self, win, visual, textures):
+        self.circles = [visual.ImageStim(
+            win, image=textures['circle_path'], size=textures['circle_size_deg'],
+            ori=0, color=GRAY_RGB, colorSpace='rgb',
+            interpolate=True, units='deg', autoLog=False,
+        ) for _ in range(N_ITEMS)]
+        self.diamond = visual.ImageStim(
+            win, image=textures['diamond_path'], size=textures['diamond_size_deg'],
+            ori=0, color=GRAY_RGB, colorSpace='rgb', interpolate=True,
+            units='deg', autoLog=False,
+        )
+        self.triangle = visual.ImageStim(
+            win, image=textures['triangle_path'], size=textures['triangle_size_deg'],
+            ori=0, color=GRAY_RGB, colorSpace='rgb', interpolate=True,
+            units='deg', autoLog=False,
+        )
+        self.bars = [visual.ImageStim(
+            win, image=textures['bar_path'], size=textures['item_bar_size_deg'],
+            ori=0, color=BAR_RGB, colorSpace='rgb', interpolate=True,
+            units='deg', autoLog=False,
+        ) for _ in range(N_ITEMS)]
+        self.outlines = []
+        self.prepared_index = None
+
+    def prepare(self, trial, index):
+        self.outlines = []
+        for i in range(N_ITEMS):
+            shape = trial['item_shapes'][i]
+            outline = (self.diamond if shape == 'diamond' else
+                       self.triangle if shape == 'triangle' else self.circles[i])
+            outline.setPos(trial['item_positions_deg'][i], log=False)
+            outline.setOri(trial['item_outline_orientations'][i], log=False)
+            outline.setColor(trial['item_outline_rgb'][i], colorSpace='rgb', log=False)
+            self.outlines.append(outline)
+            self.bars[i].setPos(trial['item_positions_deg'][i], log=False)
+            self.bars[i].setOri(trial['item_orientations'][i], log=False)
+        self.prepared_index = index
+
+    def draw(self):
+        for outline in self.outlines:
+            outline.draw()
+        for bar in self.bars:
+            bar.draw()
+
+
+class ExperimentController:
+    """Frame-driven controller, called by Builder routines (one row per trial)."""
+    def __init__(self, win, exp_info, experiment, output_dir, keyboard_device=None):
+        from psychopy import event, logging, visual
+        from psychopy.hardware import keyboard
+        self.logging = logging
+        self.win, self.experiment = win, experiment
+        self.keyboard = keyboard_device if keyboard_device is not None else keyboard.Keyboard()
+        self.index = -1
+        exp_info['participant'] = str(exp_info['participant']).strip()
+        participant_number(exp_info['participant'])
+        exp_info['acquisition_mode'] = 'behavioral'
+        entered_seed = str(exp_info.get('seed', '')).strip()
+        self.seed = int(entered_seed) if entered_seed else secrets.randbits(63)
+        exp_info['seed'] = str(self.seed)
+        self.schedule, self.sequence_validation = build_session_schedule(
+            exp_info['participant'], self.seed, return_validation=True
+        )
+        exp_info['block_order'] = next(t['block_order'] for t in self.schedule if not t['is_practice'])
+        exp_info['target_shape'] = self.schedule[0]['target_shape']
+        self.main_instructions = INSTRUCTIONS.format(target_shape=exp_info['target_shape'])
+        self.practice_instructions = PRACTICE_INSTRUCTION_PREFIX + self.main_instructions
+        exp_info['experiment_revision'] = EXPERIMENT_REVISION
+        self.display = configure_display(win, exp_info)
+        self.period = float(win.monitorFramePeriod)
+        self.phase_frames = {
+            'search': max(1, int(round(SEARCH_SECONDS / self.period))),
+            'blank': max(1, int(round(BLANK_SECONDS / self.period))),
+        }
+        for trial in self.schedule:
+            trial['fixation_frames'] = fixation_frame_count(trial['fixation_requested_seconds'], self.period)
+            trial['fixation_scheduled_seconds'] = trial['fixation_frames'] * self.period
+        self.feedback_frames = max(1, int(round(FEEDBACK_SECONDS / self.period)))
+        self.plan_path = Path(str(experiment.dataFileName) + '_trial_plan.json')
+        self.plan_path.parent.mkdir(parents=True, exist_ok=True)
+        self.textures = prepare_texture_geometry(win, experiment.dataFileName)
+        self.scenes = [ArrayScene(win, visual, self.textures), ArrayScene(win, visual, self.textures)]
+        self.scenes[0].prepare(self.schedule[0], 0)
+        self.fixation = visual.ShapeStim(
+            win, vertices='cross', size=(.5, .5),
+            lineWidth=1, lineColor='white', fillColor='white',
+            units='deg', autoLog=False,
+        )
+        self.response_bar = visual.ImageStim(
+            win, image=self.textures['bar_path'], size=self.textures['response_bar_size_deg'],
+            ori=0, color=BAR_RGB, colorSpace='rgb', interpolate=True,
+            pos=(0, 0), units='deg', autoLog=False,
+        )
+        self.message = visual.TextStim(
+            win, text='', color='white', units='height', height=.032,
+            wrapWidth=1.35, autoLog=False,
+        )
+        self.previous = None
+        self.stage = None
+        self.times = {}
+        self.closed = False
+        self.completed_trials = 0
+        metadata = {
+            'experiment': 'dimension_weighting',
+            'experiment_revision': EXPERIMENT_REVISION,
+            'participant': str(exp_info['participant']), 'seed': self.seed,
+            'target_shape': exp_info['target_shape'],
+            'angle_convention': '0 vertical; 90 horizontal; clockwise positive; axial [0,180)',
+            'signed_error_convention': 'wrap180(report - target) in [-90,90)',
+            'total_trials': TOTAL_TRIALS, 'trials_per_block': TRIALS_PER_BLOCK,
+            'total_session_trials': TOTAL_SESSION_TRIALS,
+            'practice_trials_per_block': PRACTICE_TRIALS_PER_BLOCK,
+            'practice_blocks': PRACTICE_BLOCKS,
+            'blocks_per_context': BLOCKS_PER_CONTEXT,
+            'context_order_mode': self.schedule[0]['context_order_mode'],
+            'stimulus_orientation_grid_deg': list(ORIENTATIONS),
+            'orientation_sampling': 'six copies of each target angle per presence stratum and of each salient distractor angle per context; independently shuffled pools with paired SD/DD screening',
+            'sequence_validation': self.sequence_validation,
+            'history_bin_edges_deg': list(HISTORY_BIN_EDGES),
+            'max_sequence_attempts_per_context': MAX_SEQUENCE_ATTEMPTS,
+            'present_per_block': PRESENT_PER_BLOCK,
+            'background_rgb': BACKGROUND_RGB, 'bar_rgb': BAR_RGB,
+            'array_radius_deg': RADIUS_DEG, 'array_diameter_deg': 2 * RADIUS_DEG,
+            'adjacent_center_distance_deg': 2 * RADIUS_DEG * math.sin(math.pi / N_ITEMS),
+            'outline_size_deg': OUTLINE_HEIGHT_DEG, 'outline_width_px': self.textures['visible_bar_stroke_px'],
+            'bar_stroke_width_px': self.textures['visible_bar_stroke_px'], 'bar_length_deg': BAR_LENGTH_DEG,
+            'response_bar_length_deg': RESPONSE_BAR_LENGTH_DEG,
+            'outline_height_deg': OUTLINE_HEIGHT_DEG,
+            'stimulus_textures': self.textures,
+            'diamond_vertices_deg': self.textures['diamond_vertices_deg'],
+            'outline_rotation_policy': ('independent random static outline rotations about each item center; inner-bar orientations are independent absolute screen angles' if ROTATE_ITEM_OUTLINES else 'fixed outer outlines; independent absolute inner-bar screen angles'),
+            'rotate_item_outlines': ROTATE_ITEM_OUTLINES,
+            'outline_rotation_grid_deg': list(OUTLINE_ROTATIONS),
+            'triangle_vertices_deg': self.textures['triangle_vertices_deg'],
+            'triangle_inradius_deg': self.textures['triangle_inradius_deg'],
+            'nominal_seconds': {'fixation_range': [FIXATION_MIN_SECONDS, FIXATION_MAX_SECONDS], 'search': SEARCH_SECONDS, 'blank': BLANK_SECONDS, 'response_limit': RESPONSE_LIMIT_SECONDS, 'feedback': FEEDBACK_SECONDS},
+            'fixation_sampling': 'independent uniform seconds, rounded to the nearest refresh within the range',
+            'response_pointer_policy': 'hidden cursor; random initial bar angle plus incremental circular pointer displacement; no pointer warping; center deadzone resets baseline',
+            'initial_response_min_separation_deg': RESPONSE_START_MIN_SEPARATION_DEG,
+            'response_confirmation_policy': 'fresh left-button event timed at Pyglet dispatch; confirms the most recently flipped response angle',
+            'pointer_deadzone_deg': POINTER_DEADZONE_DEG,
+            'frame_period_seconds': self.period, 'fixed_phase_frames': dict(self.phase_frames),
+            'display': self.display,
+            'acquisition_mode': 'behavioral',
+            'feedback': 'red too slow for all timeouts; red wrong for practice axial errors greater than 50 degrees',
+            'practice_trials': TOTAL_PRACTICE_TRIALS,
+            'practice_error_limit_deg': PRACTICE_ERROR_LIMIT_DEG,
+            'main_instructions': self.main_instructions, 'practice_instructions': self.practice_instructions,
+            'trials': self.schedule,
+        }
+        self.plan_path.write_text(json.dumps(metadata, indent=2), encoding='utf-8')
+        self.mouse = event.Mouse(win=win, visible=False)
+        self.left_button = event.LEFT
+        self.left_down = bool(self.mouse.getPressed()[0])
+        self.win.winHandle.push_handlers(
+            on_mouse_press=self._on_mouse_press, on_mouse_release=self._on_mouse_release,
+        )
+        atexit.register(self.close)
+
+    def _message_start(self, text):
+        self.message.text = text
+        self.message.color = 'white'
+        self.mouse.setVisible(False)
+        self.message_first_frame = True
+
+    def _message_frame(self):
+        return self._message_key(['space']) is None
+
+    def _message_key(self, key_list):
+        if self.message_first_frame:
+            # Clear on the first visible refresh, so earlier presses cannot skip it.
+            self.win.callOnFlip(self.keyboard.clearEvents)
+            self.message_first_frame = False
+        else:
+            pressed = self.keyboard.getKeys(keyList=key_list, waitRelease=False)
+            if pressed:
+                return getattr(pressed[0], 'name', pressed[0])
+        self.message.draw()
+        return None
+
+    def start_instructions(self):
+        self._message_start(self.practice_instructions + START_CUE)
+
+    def instructions_frame(self):
+        return self._message_frame()
+
+    def start_end(self):
+        self._message_start('The experiment is complete. Thank you.\n\nPress the space bar to finish.')
+
+    def end_frame(self):
+        return self._message_frame()
+
+    def begin_trial(self):
+        self.mouse.setVisible(False)
+        self.index += 1
+        self.trial = self.schedule[self.index]
+        if self.previous and (self.previous['block'] != self.trial['block']
+                              or self.previous['session_phase'] != self.trial['session_phase']):
+            self.previous = None
+        self.phase_frames['fixation'] = self.trial['fixation_frames']
+        self.scene = self.scenes[self.index % 2]
+        if self.scene.prepared_index != self.index:
+            raise RuntimeError('Upcoming array was not prepared before the preceding response.')
+        self.times = {}
+        self.first_movement_rt = None
+        self.first_adjustment_rt = None
+        self.confirmation_time = None
+        self.confirmation_rt = None
+        self.confirmation_cursor = None
+        self.response_end_time = None
+        self.response_valid = False
+        self.response_timed_out = False
+        self.feedback_text = None
+        self.initial_cursor = None
+        self.last_cursor = None
+        self.break_started = None
+        self.break_ended = None
+        self.prepared_next = False
+        self.dropped_start = self.win.nDroppedFrames
+        starts_block = self.trial['trial_in_block'] == 1
+        if starts_block and not self.trial['is_practice'] and self.trial['context_block'] == 1:
+            self.stage = 'main_instructions'
+            self._message_start(self.main_instructions + START_CUE)
+        elif self.index and starts_block:
+            self.stage = 'break'
+            self._message_start(BREAK_TEXT)
+        else:
+            self._start_phase('fixation')
+
+    def _start_phase(self, phase):
+        self.stage = phase
+        self.phase_onset_pending = True
+        if phase == 'fixation':
+            self.win.recordFrameIntervals = True
+        if phase == 'response':
+            self.response_angle = self.trial['initial_response_angle']
+            self.response_bar.setOri(self.response_angle, log=False)
+            self.initial_cursor = None
+            self.last_cursor = None
+            self.pointer_has_moved = False
+            self.pending_click = None
+            self.displayed_angle = None
+            self.mouse.setVisible(False)
+
+    def _stamp_phase(self):
+        phase = self.stage
+        self.win.timeOnFlip(self.times, phase + '_onset')
+        if self.stage == 'response':
+            self.win.callOnFlip(self._capture_response_pointer)
+        self.phase_onset_pending = False
+
+    def _capture_response_pointer(self):
+        # Pyglet's macOS cursor-warp path can fail with an NSEvent/objectForKey_
+        # error. Read the real pointer instead of moving it. Until the participant
+        # moves, its previous position must not overwrite the randomized bar.
+        self.initial_cursor = tuple(float(value) for value in self.mouse.getPos())
+        self.last_cursor = self.initial_cursor
+
+    def _on_mouse_press(self, x, y, button, modifiers):
+        if button != self.left_button or self.left_down:
+            return
+        stamp = self.logging.defaultClock.getTime()
+        self.left_down = True
+        onset = self.times.get('response_onset')
+        if (self.stage == 'response' and onset is not None and self.pending_click is None
+                and onset <= stamp < onset + RESPONSE_LIMIT_SECONDS):
+            cursor = tuple(float(value) for value in self.mouse.getPos())
+            self.pending_click = stamp, self.displayed_angle, cursor
+
+    def _on_mouse_release(self, x, y, button, modifiers):
+        if button == self.left_button:
+            self.left_down = False
+
+    def _draw_response(self):
+        self.response_bar.draw()
+        if self.response_angle != self.displayed_angle:
+            self.win.callOnFlip(self._set_displayed_angle, self.response_angle)
+
+    def _set_displayed_angle(self, angle):
+        self.displayed_angle = angle
+
+    def _prepare_next(self):
+        if not self.prepared_next:
+            upcoming = self.index + 1
+            if upcoming < len(self.schedule):
+                self.scenes[upcoming % 2].prepare(self.schedule[upcoming], upcoming)
+            self.prepared_next = True
+
+    def _feedback_frame(self):
+        if self.phase_onset_pending:
+            self._stamp_phase()
+        elif self.win.getFutureFlipTime(clock=None) >= self.times['feedback_onset'] + self.feedback_frames * self.period - .001:
+            return False
+        self.message.draw()
+        return True
+
+    def _finish_response(self, timed_out, now, xy=None):
+        self.response_end_time = now
+        self.response_timed_out = bool(timed_out)
+        self.response_valid = not timed_out
+        if timed_out:
+            self.feedback_text = 'too slow'
+        else:
+            self.confirmation_time = now
+            self.confirmation_rt = now - self.times['response_onset']
+            self.confirmation_cursor = xy
+            error = wrap180(self.response_angle - self.trial['target_orientation'])
+            if self.trial['is_practice'] and abs(error) > PRACTICE_ERROR_LIMIT_DEG + 1e-9:
+                self.feedback_text = 'wrong'
+        if self.feedback_text:
+            self.message.text = self.feedback_text
+            self.message.color = 'red'
+            self._start_phase('feedback')
+            return self._feedback_frame()
+        return False
+
+    def _response_frame(self, first_frame):
+        if first_frame:
+            self._draw_response()
+            return True
+        self.win.winHandle.dispatch_events()
+        if self.pending_click is not None:
+            stamp, self.response_angle, cursor = self.pending_click
+            return self._finish_response(False, stamp, cursor)
+
+        now = self.logging.defaultClock.getTime()
+        rt = now - self.times['response_onset']
+        # Input at or after the deadline is never accepted, including clicks.
+        if now >= self.times['response_onset'] + RESPONSE_LIMIT_SECONDS:
+            return self._finish_response(True, now)
+        xy = tuple(float(v) for v in self.mouse.getPos())
+        moved = math.hypot(xy[0] - self.last_cursor[0], xy[1] - self.last_cursor[1]) > 1e-6
+        if moved:
+            self.pointer_has_moved = True
+            if self.first_movement_rt is None:
+                self.first_movement_rt = rt
+        new_angle = relative_pointer_rotation(self.last_cursor, xy, self.response_angle)
+        if abs(wrap180(new_angle - self.response_angle)) > 1e-6 and self.first_adjustment_rt is None:
+            self.first_adjustment_rt = rt
+        self.response_angle = new_angle
+        self.last_cursor = xy
+        self.response_bar.setOri(self.response_angle, log=False)
+        self._draw_response()
+        return True
+
+    def trial_frame(self):
+        if self.stage in ('break', 'practice_instructions', 'main_instructions'):
+            if self._trial_message_frame():
+                return True
+            continued = self.logging.defaultClock.getTime()
+            if self.stage == 'break':
+                self.break_ended = continued
+            if self.stage == 'break' and self.trial['is_practice']:
+                self.stage = 'practice_instructions'
+                self.break_started = None
+                self._message_start(self.practice_instructions + START_CUE)
+                return self._trial_message_frame()
+            self._start_phase('fixation')
+
+        if self.stage == 'feedback':
+            return self._feedback_frame()
+        future_flip = self.win.getFutureFlipTime(clock=None)
+        if self.stage in self.phase_frames and not self.phase_onset_pending:
+            onset = self.times[self.stage + '_onset']
+            duration = self.phase_frames[self.stage] * self.period
+            if future_flip >= onset + duration - .001:
+                self._start_phase({'fixation': 'search', 'search': 'blank', 'blank': 'response'}[self.stage])
+
+        first_frame = self.phase_onset_pending
+        if first_frame:
+            self._stamp_phase()
+        elif self.stage == 'fixation':
+            self._prepare_next()
+        if self.stage == 'fixation':
+            self.fixation.draw()
+        elif self.stage == 'search':
+            self.scene.draw()
+        elif self.stage == 'response':
+            return self._response_frame(first_frame)
+        return True
+
+    def _trial_message_frame(self):
+        if self.break_started is None:
+            key = 'break_onset' if self.stage == 'break' else 'instruction_onset'
+            self.win.timeOnFlip(self.times, key)
+            self.break_started = True
+        return self._message_frame()
+
+    def end_trial(self):
+        # Builder's pilot settings can restore the cursor between routines.
+        self.mouse.setVisible(False)
+        self.win.recordFrameIntervals = False
+        trial = dict(self.trial)
+        trial.update(self.times)
+        reported_angle = self.response_angle if self.response_valid else None
+        trial.update({
+            'response_angle': reported_angle,
+            'final_displayed_response_angle': self.displayed_angle,
+            'signed_error': wrap180(reported_angle - self.trial['target_orientation']) if reported_angle is not None else None,
+            'response_valid': self.response_valid,
+            'response_timed_out': self.response_timed_out,
+            'response_end_time': self.response_end_time,
+            'response_limit_seconds': RESPONSE_LIMIT_SECONDS,
+            'response_control_mode': 'hidden_circular_offset',
+            'response_pointer_visible': False,
+            'initial_mouse_bar_offset_deg': wrap180(self.trial['initial_response_angle'] - cursor_angle(*self.initial_cursor, self.trial['initial_response_angle'])) if self.initial_cursor and math.hypot(*self.initial_cursor) >= POINTER_DEADZONE_DEG else None,
+            'feedback_text': self.feedback_text,
+            'feedback_scheduled_seconds': self.feedback_frames * self.period if self.feedback_text else 0.0,
+            'practice_error_limit_deg': PRACTICE_ERROR_LIMIT_DEG,
+            'confirmation_time': self.confirmation_time,
+            'confirmation_rt': self.confirmation_rt,
+            'adjustment_onset_rt': self.first_adjustment_rt,
+            'mouse_movement_onset_rt': self.first_movement_rt,
+            'confirmation_cursor_deg': self.confirmation_cursor,
+            'response_pointer_start_deg': self.initial_cursor,
+            'response_pointer_moved': self.pointer_has_moved,
+            'fixation_duration_actual': self.times['search_onset'] - self.times['fixation_onset'],
+            'search_duration_actual': self.times['blank_onset'] - self.times['search_onset'],
+            'blank_duration_actual': self.times['response_onset'] - self.times['blank_onset'],
+            'frame_period_seconds': self.period,
+            'dropped_frames': self.win.nDroppedFrames - self.dropped_start,
+            'search_requested_seconds': SEARCH_SECONDS,
+            'blank_requested_seconds': BLANK_SECONDS,
+            'break_before_trial': 'break_onset' in self.times,
+            'break_continue_time': self.break_ended,
+            'bar_rgb': BAR_RGB, 'bar_stroke_width_px': self.textures['visible_bar_stroke_px'],
+            'bar_length_deg': BAR_LENGTH_DEG, 'outline_size_deg': OUTLINE_HEIGHT_DEG,
+            'outline_height_deg': OUTLINE_HEIGHT_DEG,
+            'response_bar_length_deg': RESPONSE_BAR_LENGTH_DEG,
+            'outline_width_px': self.textures['visible_bar_stroke_px'],
+            'stroke_width_deg': self.textures['visible_stroke_deg'],
+            'previous_trial_number': self.previous['trial_number'] if self.previous else None,
+            'previous_condition': self.previous['condition'] if self.previous else None,
+            'previous_distractor_present': self.previous['distractor_present'] if self.previous else None,
+            'previous_block_context': self.previous['block_context'] if self.previous else None,
+            'previous_target_orientation': self.previous['target_orientation'] if self.previous else None,
+            'previous_distractor_orientation': self.previous['distractor_orientation'] if self.previous else None,
+            'previous_response_angle': self.previous['response_angle'] if self.previous else None,
+            'previous_response_valid': self.previous['response_valid'] if self.previous else None,
+            'previous_response_timed_out': self.previous['response_timed_out'] if self.previous else None,
+            'previous_target_index': self.previous['target_index'] if self.previous else None,
+            'previous_distractor_index': self.previous['distractor_index'] if self.previous else None,
+            'previous_confirmation_time': self.previous['confirmation_time'] if self.previous else None,
+            'previous_confirmation_to_fixation_seconds': self.times['fixation_onset'] - self.previous['confirmation_time'] if self.previous and self.previous['confirmation_time'] is not None else None,
+            'previous_response_end_to_fixation_seconds': self.times['fixation_onset'] - self.previous['response_end_time'] if self.previous else None,
+            'lag1_valid': bool(self.previous and self.previous['block'] == self.trial['block'] and self.previous['session_phase'] == self.trial['session_phase']),
+        })
+        valid = trial['lag1_valid']
+        trial['lag1_presence_transition'] = presence_transition(
+            trial['previous_distractor_present'] if valid else None, trial['distractor_present'],
+        )
+        previous_distractor_index = trial['previous_distractor_index'] if valid else None
+        lag_steps, lag_deg = spatial_distance(trial['target_index'], previous_distractor_index)
+        trial['lag1_distractor_target_distance_steps'] = lag_steps
+        trial['lag1_distractor_target_distance_deg'] = lag_deg
+        trial['lag1_target_difference'] = wrap180(trial['previous_target_orientation'] - trial['target_orientation']) if valid else None
+        trial['lag1_distractor_difference'] = wrap180(trial['previous_distractor_orientation'] - trial['target_orientation']) if valid and trial['previous_distractor_orientation'] is not None else None
+        trial['lag1_target_bin'] = int((trial['lag1_target_difference'] + 90) // 30) if trial['lag1_target_difference'] is not None else None
+        trial['lag1_distractor_bin'] = int((trial['lag1_distractor_difference'] + 90) // 30) if trial['lag1_distractor_difference'] is not None else None
+        for key, value in trial.items():
+            self.experiment.addData(key, trial_data_cell(value))
+        self.previous = dict(self.trial, response_angle=reported_angle,
+                             confirmation_time=self.confirmation_time,
+                             response_end_time=self.response_end_time,
+                             response_valid=self.response_valid,
+                             response_timed_out=self.response_timed_out)
+        self.completed_trials += 1
+
+    def close(self):
+        if self.closed:
+            return
+        self.closed = True
+        atexit.unregister(self.close)
+        self.win.recordFrameIntervals = False
+        try:
+            if self.win.frameIntervals:
+                self.win.saveFrameIntervals(
+                    fileName=str(self.experiment.dataFileName) + '_frame_intervals.csv', clear=False,
+                )
+        finally:
+            if not getattr(self.win, '_closed', False):
+                self.win.winHandle.remove_handlers(
+                    on_mouse_press=self._on_mouse_press, on_mouse_release=self._on_mouse_release,
+                )
+                self.mouse.setVisible(True)
