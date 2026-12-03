@@ -9,7 +9,7 @@ from dimension_weighting_display import (
     LAB_DISTANCE_CM, LAB_MONITOR, LAB_SIZE_PX, LAB_WIDTH_CM,
     apply_monitor_geometry, monitor_geometry,
 )
-from dimension_weighting_eyelink import EYELINK_DEVICE, EYELINK_IP
+from dimension_weighting_eyelink import CALIBRATION_WINDOW_UNITS, EYELINK_DEVICE, EYELINK_IP
 from dimension_weighting_runtime import BACKGROUND_RGB, ExperimentController, participant_number
 
 ROOT = Path(__file__).resolve().parent
@@ -66,7 +66,7 @@ def main():
         apply_monitor_geometry(monitor, display_size, width, distance)
         win = visual.Window(
             size=display_size, fullscr=info['fullscreen'], screen=info['screen_index'],
-            monitor=monitor, winType='pyglet', units='deg', color=BACKGROUND_RGB,
+            monitor=monitor, winType='pyglet', units=CALIBRATION_WINDOW_UNITS, color=BACKGROUND_RGB,
             colorSpace='rgb', allowGUI=False, waitBlanking=True, useFBO=True, checkTiming=False,
         )
         keys = keyboard.Keyboard()

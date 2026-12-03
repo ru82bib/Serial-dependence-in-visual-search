@@ -1,17 +1,17 @@
-MAIN PARAMETERS - PRACTICE, HIDDEN MOUSE AND PNG STIMULI
-Revision: 2026-12-01-target-shape-counterbalance-eyelink
+MAIN PARAMETERS - PRACTICE, KEYBOARD RESPONSE AND PNG STIMULI
+Revision: 2026-12-03-arrow-speed-110-eyelink
 
 Main trials                   864 (8 blocks x 108)
-Practice trials               26 extra: 16 before the first context, 10 before the second
+Practice trials               26 upfront: 16 in the starting context, 10 in the other
 Total session trials          890 including practice
 Practice presence             First block 8 present / 8 absent; second block 5 / 5
-Distractor contexts           Shape SD: other gray shape; color DD: red circle
-Block order                   Grouped by context; odd IDs SD first, even IDs DD first
+Distractor contexts           Shape SD: other green shape; color DD: red circle
+Block order                   Alternating SD/DD; odd IDs SD first, even IDs DD first
 Blocks per context            4 (432 trials per context)
 Present / absent per block    Exactly 54 / 54 (50% / 50%)
 Present / absent per context  Exactly 216 / 216
-Target                        Gray diamond or gray triangle, fixed per participant
-Search display                12 items with balanced, distinct target/distractor locations
+Target                        Green diamond or green triangle, fixed per participant
+Search display                8 items with balanced, distinct target/distractor locations
 Search-bar orientations       36 axial values: 0, 5, ..., 175 degrees
 Outer-shape rotation          Independent static angles: 0, 5, ..., 355 degrees
 Rotation pivot                Each item center; inner-bar screen angles remain independent
@@ -23,7 +23,7 @@ Usable within-block histories  856 total; 428 per context; previous-present abou
 Fixation                      Random 500-800 ms, independently sampled, refresh-frame rounded
 EyeLink fixation control      Main only, then 200 ms continuous gaze within 3 deg of center
 Search / blank                800 ms / 200 ms
-Reproduction                  Hidden cursor; relative circular mouse motion; fresh left click
+Reproduction                  Left/Right arrow keys to rotate; Space to confirm
 Response-bar length           1.35 deg (item bars 0.9 deg); both use the same stroke width
 Response deadline             3000 ms from response-bar onset
 Timeout feedback              Red "too slow" for 500 ms, then next trial
@@ -33,10 +33,10 @@ Outline thickness             Shared bar and outline stroke, capped at 0.14 deg 
 Initial response orientation  Random start at least 20 degrees from the target (axial distance)
 Breaks                        Seven; after each 108 completed trials except the last block
 Accuracy feedback in main     None; timeout feedback remains active
-Eye tracking                  Select dummy or EyeLink 1000, right eye at 1000 Hz
+Eye tracking                  Select dummy or EyeLink 1000, right eye at 500 Hz
 Lab display                   Fullscreen 1024 x 768, 52.2 cm width, 60 cm viewing distance
-Display geometry              Ring radius 5.9143 deg; outline height 2.0 deg; bars 0.9 deg
-Stimulus colors               PsychoPy rgb background [0,0,0], gray [.5,.5,.5], red [1,-1,-1]
+Display geometry              Ring radius 5.0 deg; outline height 2.0 deg; bars 0.9 deg
+Stimulus colors               PsychoPy rgb background [0,0,0], green [-.2,.7,-.2], red [1,-1,-1]
 
 ACCEPTANCE PARAMETERS - EXPLICIT IMPLEMENTATION DEFAULTS
 
@@ -71,8 +71,8 @@ index and tracker settings in its startup dialog. A screen index of 0 selects
 the first display. The optional Builder file dimension_weighting.psyexp uses
 the same controller and lab display defaults. Use Coder for display overrides.
 
-Enter a numeric participant ID, e.g. 001 or 002. Odd IDs receive four SD main
-blocks followed by four DD main blocks. Even IDs receive the reverse order.
+Enter a numeric participant ID, e.g. 001 or 002. Odd IDs start with SD and
+alternate SD and DD. Even IDs start with DD and alternate DD and SD.
 The assignment repeats every four numeric IDs: 001 diamond and SD first,
 002 diamond and DD first, 003 triangle and SD first, 004 triangle and DD first.
 The same target applies to all practice and main blocks for a participant.
@@ -86,16 +86,17 @@ letters or digits. The default host is 100.1.1.1 and the device path matches WP1
 Press Space to start or continue after breaks. Escape ends the session early
 and saves completed trials.
 The complete main sequence is generated and screened before the first trial.
-Each context starts with its own practice block. Participants complete 16
-practice trials and four main blocks in the first context, take a break,
-then complete 10 practice trials and four main blocks in the second context.
-Practice uses the same display, mouse control, scheduled fixation and timeout
-as main. The 26 independently sampled practice trials sit outside the main
-acceptance audit. History resets at each block and phase boundary.
+Both practice blocks come before the main trials. Participants complete 16
+practice trials in their starting context and 10 practice trials in the
+other context. Each practice screen names its distractor type, and its
+first trial shows that distractor. The eight main blocks then alternate SD and
+DD. Practice uses the same display, keyboard control, scheduled fixation
+and timeout as main.
+The independently sampled practice trials sit outside the main acceptance
+audit. History resets at each block and phase boundary.
 
-Practice and main instructions appear at the start of each context's practice
-and main trials. Space continues each screen. There are seven break screens,
-including the break immediately before the second practice block.
+Instructions appear before each practice block and before the first main
+block. Space continues each screen. The seven breaks are between main blocks.
 
 FILES TO KEEP TOGETHER
 
@@ -103,7 +104,7 @@ FILES TO KEEP TOGETHER
   dimension_weighting.py           PsychoPy Coder launcher
   dimension_weighting_runtime.py   Parameters, display, response and trial flow
   dimension_weighting_display.py   WP1 lab monitor geometry and refresh setup
-  dimension_weighting_eyelink.py   WP1 EyeLink setup, calibration and acquisition
+  dimension_weighting_eyelink.py   EyeLink acquisition and Raiden-style calibration
   sequence_sampling.py             Orientation pools and paired acceptance checks
   spatial_sampling.py              Main-trial location and distance balancing
   assets/bar_white.png             Transparent rectangular bar PNG
@@ -137,17 +138,16 @@ expectations 11/36, 12/36, and 13/36 on the signed 5-degree grid.
 
 SPATIAL BALANCE
 
-Within each main condition, every position receives 18 targets on
-distractor-present trials, 18 targets on distractor-absent trials, and 18
+Within each main condition, every position receives 27 targets on
+distractor-present trials, 27 targets on distractor-absent trials, and 27
 distractors. The target and distractor occupy distinct positions. At ring
-separations of one through six steps, both conditions have 40, 39, 39, 39,
-39 and 20 same-trial pairs. These counts follow the geometry of the ring.
-Each of the first five distances has two possible directions, while the
-opposite position has one.
+separations of one through four steps, both conditions have 62, 61, 62, and
+31 same-trial pairs, respectively. Each of the first three distances has two
+possible directions, while the opposite position has one.
 
 The preceding distractor and current target can also occupy the same
-position on successive trials. For ring separations zero through six, the
-spatial sampler rounds counts in the ratio 1:2:2:2:2:2:1. SD and DD get the
+position on successive trials. For ring separations zero through four, the
+spatial sampler rounds counts in the ratio 1:2:2:2:1. SD and DD get the
 same counts when they have the same number of eligible pairs. Eligibility
 excludes trials across block boundaries and requires a distractor on the
 preceding trial. When totals differ, the two distance proportions must
@@ -189,9 +189,9 @@ TIMING, RESPONSE AND APPEARANCE
 
 Random 500-800 ms fixation -> EyeLink gaze hold when applicable -> 800 ms
 search -> 200 ms blank -> central reproduction with a 3000-ms response
-limit. The limit starts at the response
-bar's first display flip. A fresh left-button press is timestamped when Pyglet
-dispatches it. Dispatch timestamps at or after the deadline are rejected. A
+limit. The limit starts at the response bar's first display flip. Pyglet
+timestamps a fresh Space press when it dispatches the event. Dispatch
+timestamps at or after the deadline are rejected. A
 late trial displays red "too slow" for 500 ms and then advances automatically.
 Feedback duration is rounded to whole refresh frames. The feedback appears
 on the next display refresh after timeout detection.
@@ -200,17 +200,10 @@ The cursor is hidden throughout instructions and active trials, including
 reproduction. The starting bar is randomized each trial, with a shortest
 angular separation of at least 20 degrees from the target. The two
 directions of adjustment are equally likely by design.
-Circular mouse movement changes the bar by the same angular displacement
-from that starting angle. It does not point directly toward the mouse's
-absolute screen position. The mouse baseline is captured at the response
-bar's first visible refresh. For a held mouse button, release it and press again
-to confirm. A press confirms the most recently flipped bar angle, including
-when the mouse moves and clicks within the same refresh interval.
-
-If the pointer passes within 0.10 visual degrees of the center, the bar holds
-its angle and the movement baseline resets; leaving the center does not
-cause a sudden orientation jump. Responses remain continuous, not rounded
-to the 5-degree stimulus grid. The cursor is restored when the experiment closes.
+Left rotates counterclockwise and Right rotates clockwise. A tap turns the bar
+1 degree. Holding a key for 180 ms starts continuous rotation at 110 degrees
+per second. Space confirms the most recently displayed angle. If Space was
+held before the response, release it and press again to confirm.
 
 The same padded rectangular PNG supplies item bars and the response bar.
 Visible item-bar length is 0.9 degrees; response-bar length is 1.35 degrees
@@ -220,7 +213,7 @@ The same texture rotates at every orientation, avoiding vector-line cap changes.
 
 At startup, all three outline PNGs are generated for the monitor profile and
 cached beside the session's data under *_stimuli/. The circle uses a closed
-analytic annulus tinted gray or red as appropriate. The diamond and triangle
+analytic annulus tinted green or red as appropriate. The diamond and triangle
 are scaled about their item centers to match the circle's visible diameter,
 including the stroke at their tips. Polygon stroke is measured perpendicular
 to each side. Keep the supplied assets folder with the experiment.
@@ -236,18 +229,16 @@ only "too slow", not "wrong". Main trials have no accuracy feedback; their
 
 INSTRUCTION TEXT
 
-Main:
-find the {target_shape} and report the angle of the bar inside it by adjusting the bar with the mouse. click to respond. try to react as quick and accurate as possible.
-
-Practice:
-this is a practice block. find the {target_shape} and report the angle of the bar inside it by adjusting the bar with the mouse. click to respond. try to react as quick and accurate as possible.
-
-Both instruction screens name the assigned target and add a space-bar start cue.
+The first screen begins with "Your target is the DIAMOND." or
+"Your target is the TRIANGLE." according to the participant ID, with the
+assigned outline and a bar rotation illustration above the text. The heading
+also appears before the second practice block and the first main block. The instructions explain how to match the bar and
+use the space bar to start.
 
 Outer outlines are upright throughout the experiment. With a diamond target,
-the SD distractor is a gray triangle. With a triangle target, it is a gray
+the SD distractor is a green triangle. With a triangle target, it is a green
 diamond. The DD distractor is a red circle for both assignments. An absent
-distractor is replaced by an ordinary gray circle, retaining 12 items.
+distractor is replaced by an ordinary green circle, retaining 8 items.
 Target and salient distractor locations cannot coincide.
 
 Inner bars have their own absolute screen orientations. The recorded target
@@ -258,7 +249,7 @@ rotation.
 
 Each visible outline is 2.0 degrees tall in the default upright display,
 including the stroke. The 0.9-degree search bar fits at every bar angle.
-The ring radius preserves the old array's adjacent-item spacing (3.0615 deg).
+Ring radius is 5.0 deg and adjacent centers are 3.8268 deg apart.
 All search outlines and internal/response bars share a stroke capped at
 0.14 degrees and 8 pixels. The angular cap gives approximately 2.88 pixels at
 the default lab geometry and leaves clearance between adjacent shapes.
@@ -268,24 +259,28 @@ and actual display sizes, monitor geometry and effective refresh.
 
 EYE TRACKING
 
-The acquisition settings follow WP1_180_180_clean: EyeLink 1000 Desktop,
-right eye at 1000 Hz, and nine-point calibration. In eyelink mode the
-operator calibrates after the first practice block, before any main trials.
-Recording pauses for the second practice block and resumes for the next main
-block using the current calibration. Recording continues across main-block
-breaks up to the start of the second practice instructions.
+Acquisition uses the EyeLink 1000 Desktop and records the right eye at
+500 Hz. Calibration uses the native nine-point PsychoPy setup from
+Raiden_experimenteye_lastrun.py (PsychoPy 2025.1.1). The experiment window,
+ioHub display, and calibration share PsychoPy height units. Yoru still
+draws the task stimuli in explicit visual degrees and converts ioHub gaze
+back to degrees for the fixation gate. HDF5 gaze coordinates use height
+units. The trial plan records the conversion factor. EyeLink file and
+online sample filtering are off, matching Raiden. Yoru opens this setup
+directly after both practice blocks, before any main trials. Recording
+continues across the main-block breaks.
 
 On each main EyeLink trial the cross stays visible after the scheduled
 500–800 ms fixation. Search starts after 200 ms of continuous valid gaze
 within 3 degrees of center, using the WP1 fixation hold duration and radius.
 Missing or out-of-range gaze restarts the hold. After 15 seconds without a
 valid hold, the session pauses. On Yoru's recovery screen, press R to
-recalibrate or Escape to end the session. Press Space at the calibration
-prompt to enter native EyeLink setup. Use the EyeLink setup controls to
-complete calibration, then O to leave setup. Yoru retries the same trial
-after a successful recalibration. If EyeLink reports that calibration was
-cancelled or unsuccessful, Yoru returns to the recovery screen. The
-operator can retry as many times as needed. Practice and dummy runs proceed
+recalibrate or Escape to end the session. In native setup, use C to
+calibrate, V to validate, and O to leave setup. Escape in native setup
+cancels the current setup operation. Yoru retries the same trial after a
+successful recalibration. If the initial calibration or a recalibration is
+cancelled or unsuccessful, Yoru pauses at a recovery screen. Press R to
+try again or Escape to end the session. Practice and dummy runs proceed
 to search after the scheduled fixation.
 
 EyeLink ioHub HDF5 and the native EDF are written to the session's *_eyelink/
@@ -335,8 +330,9 @@ response_angle, signed_error, confirmation_time and confirmation_rt are missing;
 final_displayed_response_angle records the last angle actually flipped to
 the screen and is populated for both confirmations and timeouts.
 response_end_time records the end of the response window, and feedback_text
-records "too slow", "wrong", or no feedback. Initial bar/mouse offset and
-separate bar/outline angles are logged. The signed initial response offset
+records "too slow", "wrong", or no feedback. The first arrow press during the
+response window is stored as adjustment_onset_rt. Bar and outline angles
+are logged separately. The signed initial response offset
 and shortest separation from the target are saved for each trial. A timed-out display still contributes
 valid stimulus history to the next trial within its block, but its previous
 response angle is missing. No history crosses practice/main or block boundaries.
@@ -360,17 +356,17 @@ Checks independently recalculate absolute-angle counts, six-bin histograms,
 presence transitions, circular differences and all dependence diagnostics
 across multiple participant IDs and seeds. They verify replay, counterbalanced
 orders, bounded failure without relaxing limits, and planned/logged predictors.
-A full 890-trial controller simulation checks both practice blocks, both
-practice-to-main transitions, seven breaks, 856 main within-block
-histories, bar orientations, hidden relative mouse control,
+A full 890-trial controller simulation checks both practice blocks, the
+practice-to-main transition, seven main-block breaks, 856 main within-block
+histories, bar orientations, keyboard rotation,
 PNG sizing, confirmed responses, timeouts and feedback. Focused checks exercise
-clicks immediately before, exactly at and after the 3000-ms deadline, the
-50-degree practice boundary, timeout history, and center/seam mouse movement.
+Space presses immediately before, exactly at and after the 3000-ms deadline, the
+50-degree practice boundary, timeout history, and tap/hold rotation.
 PNG checks verify visible bar lengths/strokes on three monitor profiles and
 circle continuity at 3,600 angular samples.
 The Builder experiment and Coder launcher use this same runtime. Run
 python3 -B -m unittest -v test_dimension_weighting for the headless timing,
-mouse response, tracking and acquisition regressions.
+keyboard response, tracking and acquisition regressions.
 
 Live stimulus appearance, screen timing and physical EyeLink recording still
 require verification on the lab equipment.

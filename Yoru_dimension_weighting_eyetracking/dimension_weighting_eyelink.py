@@ -1,4 +1,4 @@
-"""EyeLink/ioHub acquisition using the WP1 lab tracker configuration."""
+"""EyeLink/ioHub acquisition with Raiden-style native calibration."""
 
 import json
 import math
@@ -7,10 +7,11 @@ import secrets
 import shutil
 from pathlib import Path
 
-EYELINK_DEVICE = 'eyetracker.eyelink.EyeTracker'
+EYELINK_DEVICE = 'eyetracker.hw.sr_research.eyelink.EyeTracker'
 EYELINK_IP = '100.1.1.1'
 EYELINK_MODEL = 'EYELINK 1000 DESKTOP'
-SAMPLING_RATE = 1000.0
+SAMPLING_RATE = 500
+CALIBRATION_WINDOW_UNITS = 'height'
 TRACK_EYES = 'RIGHT_EYE'
 FIXATION_HOLD_SECONDS = 0.200
 FIXATION_RADIUS_DEG = 3.0
@@ -21,9 +22,15 @@ MAX_FIXATION_SAMPLE_GAP_SECONDS = 0.050
 
 class EyeLinkSession:
     def __init__(self, win, info, data_path):
+        from psychopy.tools.monitorunittools import pix2deg
+
         self.win = win
+        self.gaze_degrees_per_height = float(pix2deg(win.frameBufferSize[1], win.monitor))
         self.participant = str(info['participant'])
         self.device_path = str(info.get('eyelink_device_path', EYELINK_DEVICE)).strip()
+        if self.device_path in ('', 'eyetracker.eyelink.EyeTracker'):
+            self.device_path = EYELINK_DEVICE
+        info['eyelink_device_path'] = self.device_path
         self.ip = str(info.get('eyelink_ip', EYELINK_IP)).strip()
         self.directory = Path(str(data_path) + '_eyelink').resolve()
         self.source_dirs = (self.directory, Path.cwd(), Path(__file__).resolve().parent)
@@ -49,8 +56,10 @@ class EyeLinkSession:
             'mode': 'eyelink', 'model': EYELINK_MODEL, 'sampling_hz': SAMPLING_RATE,
             'eye': TRACK_EYES, 'device_path': self.device_path, 'host_ip': self.ip,
             'edf_filename': self.edf_name, 'output_directory': self.directory.name,
-            'calibration': 'nine points after the first practice, with operator-initiated recalibration during main',
-            'recording_scope': 'main trials and main-block breaks; paused for second practice',
+            'iohub_gaze_units': CALIBRATION_WINDOW_UNITS,
+            'iohub_gaze_degrees_per_height': self.gaze_degrees_per_height,
+            'calibration': 'nine points after both practice blocks, with operator-initiated recalibration during main',
+            'recording_scope': 'main trials and main-block breaks',
             'fixation_control': {
                 'scope': 'main trials, after the scheduled fixation',
                 'hold_seconds': FIXATION_HOLD_SECONDS, 'radius_deg': FIXATION_RADIUS_DEG,
@@ -71,13 +80,14 @@ class EyeLinkSession:
                 'name': 'tracker',
                 'model_name': EYELINK_MODEL,
                 'simulation_mode': False,
+                'enable_interface_without_connection': False,
                 'network_settings': self.ip,
                 'default_native_data_file_name': self.edf_name,
                 'runtime_settings': {
-                    'sampling_rate': SAMPLING_RATE,
+                    'sampling_rate': str(SAMPLING_RATE),
                     'track_eyes': TRACK_EYES,
                     'sample_filtering': {
-                        'FILTER_FILE': 'FILTER_LEVEL_2', 'FILTER_ONLINE': 'FILTER_LEVEL_OFF',
+                        'FILTER_FILE': 'FILTER_LEVEL_OFF', 'FILTER_ONLINE': 'FILTER_LEVEL_OFF',
                     },
                     'vog_settings': {
                         'pupil_measure_types': 'PUPIL_AREA',
@@ -88,13 +98,15 @@ class EyeLinkSession:
             },
             'Keyboard': {'use_keymap': 'psychopy'},
         }
+        # ioHub inherits its display coordinates from the experiment window.
+        self.win.units = CALIBRATION_WINDOW_UNITS
         self.io = launchHubServer(
             window=self.win, experiment_code='dimension_weighting',
             session_code=self.participant, datastore_name=str(self.datastore), **config,
         )
         self.tracker = self.io.getDevice('tracker')
         if self.tracker is None:
-            raise RuntimeError('EyeLink device was not created. Check the WP1 PsychoPy EyeLink plugin and device path.')
+            raise RuntimeError('EyeLink device was not created. Check the PsychoPy SR Research ioHub plugin and device path.')
         settings = self.tracker.getConfiguration()
         if (settings.get('simulation_mode') or settings.get('enable_interface_without_connection')
                 or not self.tracker.isConnected()):
@@ -103,23 +115,18 @@ class EyeLinkSession:
         self.send('EYELINK_IOHUB_CONNECTED')
 
     def calibrate(self):
-        from psychopy import event, hardware, visual
+        from psychopy import event, visual
+        from psychopy.hardware.eyetracker import EyetrackerCalibration
 
-        prompt = visual.TextStim(
-            self.win, text='Eye-Tracker Calibration\n\nFollow the calibration targets with your eyes.\n\nPress SPACE to begin calibration.',
-            color='white', height=1.2, bold=False, font='Arial', wrapWidth=24,
-        )
-        prompt.draw()
-        self.win.flip()
-        event.waitKeys(keyList=['space'])
         self.stop_recording()
+        # Inherit the window units for both objects, as in Raiden.
         target = visual.TargetStim(
-            self.win, name='calibrationTarget', radius=.5, fillColor='white',
-            borderColor='black', lineWidth=2.0, innerRadius=.2,
+            self.win, name='calibrationTarget', radius=0.01, fillColor='',
+            borderColor='black', lineWidth=2.0, innerRadius=0.0035,
             innerFillColor='green', innerBorderColor='black', innerLineWidth=2.0,
             colorSpace='rgb', units=None,
         )
-        calibration = hardware.eyetracker.EyetrackerCalibration(
+        calibration = EyetrackerCalibration(
             self.win, self.tracker, target, units=None, colorSpace='rgb',
             progressMode='time', targetDur=1.5, expandScale=1.5,
             targetLayout='NINE_POINTS', randomisePos=True, textColor='white',
@@ -142,8 +149,13 @@ class EyeLinkSession:
         if result_code in (27, 'ABORTED_BY_USER') or status_code == 27:
             self.send('CALIBRATION_CANCELLED')
             raise RuntimeError('EyeLink setup was cancelled.')
-        if outcome is False or status_code not in (0, None):
-            raise RuntimeError(f'EyeLink calibration did not complete successfully: {outcome}')
+        # SR Research ioHub can return result=1000 alongside a successful
+        # calibration_result: 0. Prefer the explicit status when present.
+        success = (status_code == 0 if status_code is not None else
+                   result_code is True or (result_code is not False and result_code in (0, 200, 'OK_RESULT')))
+        if not success:
+            self.send('CALIBRATION_FAILED')
+            raise RuntimeError(f'EyeLink calibration did not complete successfully: {outcome!r}')
         self.send('CALIBRATION_END')
         self.start_recording()
 
@@ -175,7 +187,7 @@ class EyeLinkSession:
         except (TypeError, ValueError, IndexError, KeyError):
             return None
         if math.isfinite(x) and math.isfinite(y):
-            return stamp, x, y
+            return stamp, x * self.gaze_degrees_per_height, y * self.gaze_degrees_per_height
         return None
 
     def queue(self, text, time_sec):

@@ -1,7 +1,7 @@
 {
   "participant": "001",
   "seed": 123,
-  "experiment_revision": "2026-12-01-target-shape-counterbalance-eyelink",
+  "experiment_revision": "2026-12-03-arrow-speed-110-eyelink",
   "initial_response_min_separation_deg": 20.0,
   "outline_height_deg": 2.0,
   "rotate_item_outlines": false,
@@ -80,7 +80,7 @@
     355
   ],
   "trial_count": 864,
-  "main_block_order": "SD-SD-SD-SD-DD-DD-DD-DD",
+  "main_block_order": "SD-DD-SD-DD-SD-DD-SD-DD",
   "target_shape": "diamond",
   "practice_trials_per_block": [
     16,
@@ -1481,174 +1481,132 @@
         1,
         2,
         3,
-        4,
-        5,
-        6
+        4
       ],
       "contexts": {
         "SD": {
           "accepted": true,
-          "attempts": 2,
+          "attempts": 1,
           "target_locations_present": [
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18
+            27,
+            27,
+            27,
+            27,
+            27,
+            27,
+            27,
+            27
           ],
           "target_locations_absent": [
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18
+            27,
+            27,
+            27,
+            27,
+            27,
+            27,
+            27,
+            27
           ],
           "distractor_locations": [
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18
+            27,
+            27,
+            27,
+            27,
+            27,
+            27,
+            27,
+            27
           ],
           "same_trial_quotas": [
             0,
-            40,
-            39,
-            39,
-            39,
-            39,
-            20
+            62,
+            61,
+            62,
+            31
           ],
           "same_trial_counts": [
             0,
-            40,
-            39,
-            39,
-            39,
-            39,
-            20
+            62,
+            61,
+            62,
+            31
           ],
           "lag1_quotas": [
-            18,
-            36,
-            36,
-            36,
-            36,
-            35,
-            18
+            27,
+            54,
+            54,
+            53,
+            27
           ],
           "lag1_counts": [
-            18,
-            36,
-            36,
-            36,
-            36,
-            35,
-            18
+            27,
+            54,
+            54,
+            53,
+            27
           ],
           "lag1_eligible": 215
         },
         "DD": {
           "accepted": true,
-          "attempts": 3,
+          "attempts": 1,
           "target_locations_present": [
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18
+            27,
+            27,
+            27,
+            27,
+            27,
+            27,
+            27,
+            27
           ],
           "target_locations_absent": [
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18
+            27,
+            27,
+            27,
+            27,
+            27,
+            27,
+            27,
+            27
           ],
           "distractor_locations": [
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18
+            27,
+            27,
+            27,
+            27,
+            27,
+            27,
+            27,
+            27
           ],
           "same_trial_quotas": [
             0,
-            40,
-            39,
-            39,
-            39,
-            39,
-            20
+            62,
+            61,
+            62,
+            31
           ],
           "same_trial_counts": [
             0,
-            40,
-            39,
-            39,
-            39,
-            39,
-            20
+            62,
+            61,
+            62,
+            31
           ],
           "lag1_quotas": [
-            18,
-            36,
-            36,
-            36,
-            36,
-            35,
-            18
+            27,
+            54,
+            54,
+            53,
+            27
           ],
           "lag1_counts": [
-            18,
-            36,
-            36,
-            36,
-            36,
-            35,
-            18
+            27,
+            54,
+            54,
+            53,
+            27
           ],
           "lag1_eligible": 215
         }

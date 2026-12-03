@@ -7,7 +7,7 @@
     <Param val="u'data/%s_%s_%s' % (expInfo['participant'], expName, expInfo['date'])" valType="code" updates="None" name="Data filename" />
     <Param val="True" valType="bool" updates="None" name="Enable Escape" />
     <Param val="" valType="str" updates="None" name="End Message" />
-    <Param val="{'participant': '001', 'seed': '', 'age': '', 'gender': '', 'handness': '', 'eye_tracker': ['dummy', 'eyelink'], 'eyelink_ip': '100.1.1.1', 'eyelink_device_path': 'eyetracker.eyelink.EyeTracker', 'edf_filename': ''}" valType="code" updates="None" name="Experiment info" />
+    <Param val="{'participant': '001', 'seed': '', 'age': '', 'gender': '', 'handness': '', 'eye_tracker': ['dummy', 'eyelink'], 'eyelink_ip': '100.1.1.1', 'eyelink_device_path': 'eyetracker.hw.sr_research.eyelink.EyeTracker', 'edf_filename': ''}" valType="code" updates="None" name="Experiment info" />
     <Param val="True" valType="bool" updates="None" name="Force stereo" />
     <Param val="True" valType="bool" updates="None" name="Full-screen window" />
     <Param val="" valType="str" updates="None" name="HTML path" />
@@ -23,7 +23,7 @@
     <Param val="1" valType="num" updates="None" name="Screen" />
     <Param val="True" valType="bool" updates="None" name="Show info dlg" />
     <Param val="False" valType="bool" updates="None" name="Show mouse" />
-    <Param val="deg" valType="str" updates="None" name="Units" />
+    <Param val="height" valType="str" updates="None" name="Units" />
     <Param val="" valType="str" updates="None" name="Use version" />
     <Param val="[1024, 768]" valType="list" updates="None" name="Window size (pixels)" />
     <Param val="none" valType="str" updates="None" name="backgroundFit" />
