@@ -1,5 +1,6 @@
 """Headless regressions for the standalone behavioral experiment."""
 
+from ast import literal_eval
 from collections import Counter
 from contextlib import ExitStack
 import json
@@ -53,27 +54,13 @@ class SimulatedWindow:
         for callback, args in pending:
             callback(*args)
 
-    def mouse_event(self, pressed):
-        self.handlers['on_mouse_press' if pressed else 'on_mouse_release'](0, 0, 1, None)
-
-
-class SimulatedMouse:
-    def __init__(self, **kwargs):
-        self.xy = (0, 1)
-
-    def getPos(self):
-        return self.xy
-
-    def getPressed(self):
-        return [False, False, False]
-
-    def setVisible(self, visible):
-        self.visible = visible
+    def key_event(self, pressed, symbol='space'):
+        self.handlers['on_key_press' if pressed else 'on_key_release'](symbol, None)
 
 
 class SimulatedStimulus:
     def __init__(self, win, **kwargs):
-        pass
+        self.image = kwargs.get('image')
 
     def draw(self):
         pass
@@ -109,7 +96,6 @@ class ControllerTests(unittest.TestCase):
         )
         self.psychopy = SimpleNamespace(
             core=SimpleNamespace(monotonicClock=SimpleNamespace(getLastResetTime=lambda: 40)),
-            event=SimpleNamespace(Mouse=SimulatedMouse, LEFT=1),
             logging=self.logging,
             visual=SimpleNamespace(ShapeStim=SimulatedStimulus, ImageStim=SimulatedStimulus,
                                    TextStim=SimulatedStimulus),
@@ -120,6 +106,7 @@ class ControllerTests(unittest.TestCase):
         )
         stack.enter_context(patch.dict(sys.modules, {
             'psychopy': self.psychopy, 'psychopy.hardware': SimpleNamespace(keyboard=Mock()),
+            'pyglet.window': SimpleNamespace(key=SimpleNamespace(LEFT='left', RIGHT='right', SPACE='space')),
             'psychopy.tools.monitorunittools': units,
         }))
         stack.enter_context(patch.object(runtime, 'build_session_schedule', return_value=self.schedule))
@@ -158,7 +145,7 @@ class ControllerTests(unittest.TestCase):
             if trial['distractor_present']:
                 index = trial['distractor_index']
                 shape = 'diamond' if trial['block_context'] == 'SD' else 'circle'
-                color = runtime.GRAY_RGB if shape == 'diamond' else runtime.RED_RGB
+                color = runtime.GREEN_RGB if shape == 'diamond' else runtime.RED_RGB
                 self.assertEqual(trial['distractor_shape'], shape)
                 self.assertEqual(trial['item_shapes'][index], shape)
                 self.assertEqual(trial['item_outline_rgb'][index], list(color))
@@ -166,13 +153,14 @@ class ControllerTests(unittest.TestCase):
                 self.assertIsNone(trial['distractor_shape'])
 
         controller.start_instructions()
-        self.assertIn('find the triangle', controller.message.text)
+        self.assertEqual(controller.message.text.splitlines()[0], 'Your target is the TRIANGLE.')
+        self.assertEqual(controller.opening_target.image, controller.textures['triangle_path'])
         first_main = next(i for i, trial in enumerate(schedule) if not trial['is_practice'])
         controller.index = first_main - 1
         controller.scenes[first_main % 2].prepare(schedule[first_main], first_main)
         controller.begin_trial()
         self.assertEqual(controller.stage, 'main_instructions')
-        self.assertIn('find the triangle', controller.message.text)
+        self.assertEqual(controller.message.text.splitlines()[0], 'Your target is the TRIANGLE.')
 
     def test_search_outline_heights_match_and_leave_clearance(self):
         import math
@@ -185,6 +173,14 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual(plan['outline_height_deg'], 2.0)
         self.assertEqual(plan['outline_size_deg'], 2.0)
         self.assertFalse(plan['rotate_item_outlines'])
+        self.assertAlmostEqual(plan['array_radius_deg'], 5.0, places=4)
+        self.assertAlmostEqual(plan['adjacent_center_distance_deg'], 3.8268, places=4)
+        for trial in plan['trials']:
+            for field in ('item_positions_deg', 'item_orientations', 'item_shapes',
+                          'item_outline_rgb', 'item_outline_orientations'):
+                self.assertEqual(len(trial[field]), 8)
+            for x, y in trial['item_positions_deg']:
+                self.assertAlmostEqual(math.hypot(x, y), plan['array_radius_deg'])
         self.assertTrue(all(angle == 0 for trial in plan['trials']
                             for angle in trial['item_outline_orientations']))
         textures = controller.textures
@@ -209,22 +205,36 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual(len(plan['trials']), 890)
         self.assertTrue(all(trial['acquisition_mode'] == 'behavioral' for trial in plan['trials']))
         controller.start_instructions()
-        self.assertTrue(controller.instructions_frame())
-        self.window.flip()
-        self.assertFalse(controller.instructions_frame())
+        self.assertEqual(controller.message.text.splitlines()[0], 'Your target is the DIAMOND.')
+        self.assertIn('Shape practice.', controller.message.text)
+        self.assertEqual(controller.opening_target.image, controller.textures['diamond_path'])
+        response_path = Path(controller.opening_response.image)
+        self.assertEqual(response_path.name, 'response_rotation.png')
+        self.assertTrue(response_path.is_file())
+        with ExitStack() as stack:
+            draw_target = stack.enter_context(patch.object(controller.opening_target, 'draw'))
+            draw_response = stack.enter_context(patch.object(controller.opening_response, 'draw'))
+            self.assertTrue(controller.instructions_frame())
+            self.window.flip()
+            self.assertFalse(controller.instructions_frame())
+        draw_target.assert_called_once_with()
+        draw_response.assert_called_once_with()
         self.assertAlmostEqual(self.window.monitorFramePeriod, 1 / 120)
         self.assertAlmostEqual(self.window.refreshThreshold, 1.2 / 120)
         self.assertAlmostEqual(controller.textures['visible_bar_stroke_px'], 2.8763)
         stages, completed = Counter(), Counter()
-        switch_trials = []
+        practice_starts, main_starts, break_trials = [], [], []
+        practice_presence = Counter()
         for index in range(len(controller.schedule)):
             controller.begin_trial()
             stages[controller.stage] += 1
+            if controller.stage == 'practice_instructions':
+                self.assertIn('Color practice.', controller.message.text)
             for _ in range(800):
                 if (index % 11 != 0 and controller.stage == 'response'
                         and 'response_onset' in controller.times):
-                    self.window.mouse_event(True)
-                    self.window.mouse_event(False)
+                    self.window.key_event(True)
+                    self.window.key_event(False)
                 if not controller.trial_frame():
                     break
                 self.window.flip()
@@ -233,10 +243,28 @@ class ControllerTests(unittest.TestCase):
             controller.end_trial()
             row = self.experiment.row
             completed[row['session_phase']] += 1
-            if row['is_practice'] and row['break_before_trial']:
-                switch_trials.append(row['trial_number'])
-                self.assertGreater(controller.times['instruction_onset'], controller.times['break_onset'])
-            self.assertAlmostEqual(row['search_duration_actual'], .8)
+            if row['is_practice']:
+                practice_presence[row['block_context'], row['distractor_present']] += 1
+            if row['trial_in_block'] == 1:
+                if row['is_practice']:
+                    practice_starts.append((row['trial_number'], row['block_context']))
+                    self.assertTrue(row['distractor_present'])
+                    distractor = row['distractor_index']
+                    shape = literal_eval(row['item_shapes'])[distractor]
+                    color = literal_eval(row['item_outline_rgb'])[distractor]
+                    if row['block_context'] == 'SD':
+                        self.assertEqual(shape, 'triangle')
+                        self.assertEqual(color, list(runtime.GREEN_RGB))
+                    else:
+                        self.assertEqual(shape, 'circle')
+                        self.assertEqual(color, list(runtime.RED_RGB))
+                else:
+                    main_starts.append((row['trial_number'], row['block_context']))
+                self.assertFalse(row['lag1_valid'])
+            if row['break_before_trial']:
+                break_trials.append(row['trial_number'])
+            self.assertAlmostEqual(row['search_duration_actual'], 0.8)
+            self.assertEqual(row['response_limit_seconds'], 3.0)
             self.assertAlmostEqual(row['blank_duration_actual'], .2)
             self.assertEqual(row['lag1_valid'], row['planned_lag1_valid'])
             self.assertEqual(row['lag1_distractor_difference'], row['planned_lag1_distractor_difference'])
@@ -255,9 +283,15 @@ class ControllerTests(unittest.TestCase):
             if row['response_valid']:
                 self.assertEqual(row['response_angle'], row['final_displayed_response_angle'])
         self.assertEqual(completed, {'main': 864, 'practice': 26})
-        self.assertEqual(stages['main_instructions'], 2)
+        self.assertEqual(stages['practice_instructions'], 1)
+        self.assertEqual(stages['main_instructions'], 1)
         self.assertEqual(stages['break'], 7)
-        self.assertEqual(switch_trials, [449])
+        self.assertEqual(practice_starts, [(1, 'SD'), (17, 'DD')])
+        self.assertEqual(practice_presence, {
+            ('SD', True): 8, ('SD', False): 8, ('DD', True): 5, ('DD', False): 5,
+        })
+        self.assertEqual(main_starts, list(zip(range(27, 890, 108), ('SD', 'DD') * 4)))
+        self.assertEqual(break_trials, list(range(135, 890, 108)))
         self.assertEqual(controller.completed_trials, 890)
 
     def test_spatial_quotas_and_distances_are_realized(self):
@@ -269,10 +303,10 @@ class ControllerTests(unittest.TestCase):
             for presence in (True, False):
                 positions = Counter(trial['target_index'] for trial in main
                                     if trial['distractor_present'] == presence)
-                self.assertEqual(positions, dict.fromkeys(range(12), 18))
+                self.assertEqual(positions, dict.fromkeys(range(8), 27))
             present = [trial for trial in main if trial['distractor_present']]
             self.assertEqual(Counter(trial['distractor_index'] for trial in present),
-                             dict.fromkeys(range(12), 18))
+                             dict.fromkeys(range(8), 27))
             same_distances, lag_distances = Counter(), Counter()
             previous = None
             for trial in main:
@@ -292,11 +326,11 @@ class ControllerTests(unittest.TestCase):
                     self.assertIsNone(trial['planned_lag1_distractor_target_distance_steps'])
                 previous = trial
             spatial = audit['spatial']['contexts'][context]
-            self.assertEqual([same_distances[i] for i in range(7)], [0, 40, 39, 39, 39, 39, 20])
-            self.assertEqual([lag_distances[i] for i in range(7)], spatial['lag1_quotas'])
+            self.assertEqual([same_distances[i] for i in range(5)], [0, 62, 61, 62, 31])
+            self.assertEqual([lag_distances[i] for i in range(5)], spatial['lag1_quotas'])
             by_context[context] = lag_distances
         shape, color = by_context['SD'], by_context['DD']
-        gap = max(abs(shape[i] / sum(shape.values()) - color[i] / sum(color.values())) for i in range(7))
+        gap = max(abs(shape[i] / sum(shape.values()) - color[i] / sum(color.values())) for i in range(5))
         self.assertAlmostEqual(gap, audit['spatial']['max_lag1_proportion_gap'])
         self.assertLessEqual(gap, .005)
 
@@ -342,42 +376,67 @@ class ControllerTests(unittest.TestCase):
             self.assertTrue(all(report['checks'].values()))
         self.assertTrue(all(audit['context_comparison']['checks'].values()))
 
-    def test_fresh_click_before_first_poll_confirms_last_flipped_angle(self):
+    def test_confirmation_saves_last_flipped_angle(self):
         controller = self.controller()
         self.to_response(controller)
         original = controller.displayed_angle
         self.assertEqual(original, controller.trial['initial_response_angle'])
-        controller.mouse.xy = (1, 0)
+        self.window.key_event(True, 'right')
+        self.window.key_event(False, 'right')
         self.assertTrue(controller.trial_frame())
         self.assertNotEqual(controller.response_angle, original)
         self.assertEqual(controller.displayed_angle, original)
-        self.window.mouse_event(True)
-        self.window.mouse_event(False)
+        self.window.key_event(True)
+        self.window.key_event(False)
         controller.trial_frame()
         self.assertTrue(controller.response_valid)
         self.assertEqual(controller.response_angle, original)
         self.assertEqual(controller.displayed_angle, original)
         self.assertEqual(controller.confirmation_rt, 0.0)
 
-    def test_held_button_requires_fresh_press_and_deadline_uses_event_time(self):
-        for click_rt, valid in ((2.999, True), (3.0, False), (3.001, False)):
-            with self.subTest(click_rt=click_rt):
+    def test_arrow_taps_and_held_rotation(self):
+        controller = self.controller()
+        self.to_response(controller)
+        onset = controller.times['response_onset']
+        original = controller.displayed_angle
+        self.window.key_event(True, 'left')
+        self.window.key_event(False, 'left')
+        self.assertAlmostEqual(controller.response_angle, (original - 1) % 180)
+        self.window.key_event(True, 'right')
+        self.window.key_event(True, 'right')  # OS repeat is not an extra tap.
+        self.assertAlmostEqual(controller.response_angle, original)
+        self.window.now = onset + .17
+        self.assertTrue(controller.trial_frame())
+        self.assertAlmostEqual(controller.response_angle, original)
+        self.window.now = onset + .43
+        self.assertTrue(controller.trial_frame())
+        self.assertAlmostEqual(controller.response_angle, (original + 27.5) % 180)
+        self.window.now = onset + .68
+        self.window.key_event(False, 'right')
+        self.assertAlmostEqual(controller.response_angle, (original + 55) % 180)
+        self.window.now = onset + 1
+        self.assertTrue(controller.trial_frame())
+        self.assertAlmostEqual(controller.response_angle, (original + 55) % 180)
+
+    def test_held_space_requires_fresh_press_and_deadline_uses_event_time(self):
+        for press_rt, valid in ((2.0, True), (2.999, True), (3.0, False), (3.001, False)):
+            with self.subTest(press_rt=press_rt):
                 controller = self.controller()
-                self.window.mouse_event(True)
+                self.window.key_event(True)
                 self.to_response(controller)
-                self.window.mouse_event(True)
-                self.assertIsNone(controller.pending_click)
-                self.window.mouse_event(False)
+                self.window.key_event(True)
+                self.assertIsNone(controller.pending_confirmation)
+                self.window.key_event(False)
                 onset = controller.times['response_onset']
-                self.window.now = onset + click_rt
-                self.window.mouse_event(True)
-                self.window.mouse_event(False)
+                self.window.now = onset + press_rt
+                self.window.key_event(True)
+                self.window.key_event(False)
                 self.window.now = onset + 3.01
                 controller.trial_frame()
                 self.assertEqual(controller.response_valid, valid)
                 self.assertEqual(controller.response_timed_out, not valid)
                 if valid:
-                    self.assertAlmostEqual(controller.confirmation_rt, click_rt)
+                    self.assertAlmostEqual(controller.confirmation_rt, press_rt)
                 else:
                     self.assertIsNone(controller.confirmation_rt)
                 controller.close()

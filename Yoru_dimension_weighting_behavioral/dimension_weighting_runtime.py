@@ -28,7 +28,7 @@ PRACTICE_TRIALS_PER_BLOCK = (16, 10)
 PRACTICE_BLOCKS = len(PRACTICE_TRIALS_PER_BLOCK)
 TOTAL_PRACTICE_TRIALS = sum(PRACTICE_TRIALS_PER_BLOCK)
 TOTAL_SESSION_TRIALS = TOTAL_TRIALS + TOTAL_PRACTICE_TRIALS
-CONTEXT_ORDER_MODE = 'grouped'
+CONTEXT_ORDER_MODE = 'alternating'
 ORIENTATION_STEP_DEG = 5
 ORIENTATIONS = tuple(range(0, 180, ORIENTATION_STEP_DEG))
 SIGNED_DIFFERENCES = tuple(range(-90, 90, ORIENTATION_STEP_DEG))
@@ -36,8 +36,8 @@ SIGNED_DIFFERENCES = tuple(range(-90, 90, ORIENTATION_STEP_DEG))
 ROTATE_ITEM_OUTLINES = False
 OUTLINE_ROTATION_STEP_DEG = 5
 OUTLINE_ROTATIONS = tuple(range(0, 360, OUTLINE_ROTATION_STEP_DEG))
-N_ITEMS = 12
-EXPERIMENT_REVISION = '2026-12-01-target-shape-counterbalance-behavioral'
+N_ITEMS = 8
+EXPERIMENT_REVISION = '2026-12-03-arrow-speed-110-behavioral'
 # The PDF specifies qualitative limits; these are explicit implementation defaults.
 MAX_SEQUENCE_ATTEMPTS = 10000  # Per context; never silently relax acceptance.
 SEQUENCE_CRITERIA = {
@@ -65,9 +65,10 @@ RESPONSE_LIMIT_SECONDS = 3.0
 RESPONSE_START_MIN_SEPARATION_DEG = 20.0
 FEEDBACK_SECONDS = 0.5
 PRACTICE_ERROR_LIMIT_DEG = 50.0
-POINTER_DEADZONE_DEG = 0.10
-# Match the old eight-item array's adjacent center-to-center distance.
-RADIUS_DEG = 4.0 * math.sin(math.pi / 8.0) / math.sin(math.pi / N_ITEMS)
+RESPONSE_KEY_TAP_DEG = 1.0
+RESPONSE_KEY_HOLD_DELAY_SECONDS = 0.18
+RESPONSE_KEY_SPEED_DEG_PER_SECOND = 110.0
+RADIUS_DEG = 5.0
 OUTLINE_HEIGHT_DEG = 2.0
 STROKE_WIDTH_PX = 8.0
 MAX_STROKE_WIDTH_DEG = 0.14
@@ -81,7 +82,7 @@ TRIANGLE_VERTICES_DEG = ((0.0, 2.0 - TRIANGLE_INRADIUS_DEG),
                          (-1.0, -TRIANGLE_INRADIUS_DEG),
                          (1.0, -TRIANGLE_INRADIUS_DEG))
 BACKGROUND_RGB = (0.0, 0.0, 0.0)
-GRAY_RGB = (0.5, 0.5, 0.5)
+GREEN_RGB = (-0.2, 0.7, -0.2)
 RED_RGB = (1.0, -1.0, -1.0)
 BAR_RGB = (1.0, 1.0, 1.0)
 BREAK_TEXT = (
@@ -89,10 +90,15 @@ BREAK_TEXT = (
     'continue by pressing space bar'
 )
 INSTRUCTIONS = (
-    'find the {target_shape} and report the angle of the bar inside it by adjusting the bar with the mouse. '
-    'click to respond. try to react as quick and accurate as possible.'
+    'Find your target and remember the angle of the bar inside it. '
+    'Use the Left and Right arrow keys to turn the response bar. '
+    'Tap for a small adjustment or hold to turn continuously. '
+    'Press Space to confirm. Respond as quickly and accurately as you can.'
 )
-PRACTICE_INSTRUCTION_PREFIX = 'this is a practice block. '
+PRACTICE_CONTEXT_CUES = {
+    'SD': 'Shape practice. On some trials, you will also see the other green shape.',
+    'DD': 'Color practice. On some trials, you will also see a red circle.',
+}
 START_CUE = '\n\nPress the space bar to begin.'
 
 
@@ -112,32 +118,6 @@ def initial_response_fields(rng, target_angle):
         'initial_response_target_offset_deg': signed_offset,
         'initial_response_target_separation_deg': abs(signed_offset),
     }
-
-
-def cursor_angle(x, y, previous):
-    """Convert cursor vector into the orientation of a vertical bar."""
-    if math.hypot(x, y) < 1e-8:
-        return previous
-    return math.degrees(math.atan2(x, y)) % 180.0
-
-
-def cursor_position(angle, radius=1.5):
-    radians = math.radians(angle)
-    return (radius * math.sin(radians), radius * math.cos(radians))
-
-
-def relative_pointer_rotation(previous_xy, current_xy, angle):
-    """Increment the randomized bar by circular mouse motion, not position.
-
-    Crossing the center holds the angle and establishes a new baseline;
-    the caller always stores current_xy, preventing a jump on leaving center.
-    """
-    if min(math.hypot(*previous_xy), math.hypot(*current_xy)) < POINTER_DEADZONE_DEG:
-        return angle
-    before = math.degrees(math.atan2(previous_xy[0], previous_xy[1]))
-    after = math.degrees(math.atan2(current_xy[0], current_xy[1]))
-    change = (after - before + 180) % 360 - 180
-    return (angle + change) % 180
 
 
 def fixation_frame_count(requested_seconds, frame_period):
@@ -176,7 +156,7 @@ def participant_assignment(participant):
 
 def item_appearance(context, target_shape, target_index, distractor_index):
     shapes = ['circle'] * N_ITEMS
-    colors = [list(GRAY_RGB) for _ in range(N_ITEMS)]
+    colors = [list(GREEN_RGB) for _ in range(N_ITEMS)]
     shapes[target_index] = target_shape
     distractor_shape = None
     if distractor_index is not None:
@@ -302,7 +282,7 @@ def build_schedule(participant, seed, order_mode=CONTEXT_ORDER_MODE,
 
 
 def build_session_schedule(participant, seed, return_validation=False):
-    """Precede each group of same-context main blocks with its practice trials."""
+    """Run both practice blocks before the alternating main blocks."""
     main, validation = build_schedule(participant, seed, return_validation=True)
     contexts, target_shape = participant_assignment(participant)
     master = random.Random(f'{participant}:{seed}:practice-v1')
@@ -312,11 +292,12 @@ def build_session_schedule(participant, seed, return_validation=False):
     for block_number, (context, trial_count) in enumerate(zip(contexts, PRACTICE_TRIALS_PER_BLOCK), 1):
         block_seed = master.getrandbits(64)
         rng = random.Random(block_seed)
-        context_main = [trial for trial in main if trial['block_context'] == context]
-        template = context_main[0]
+        template = next(trial for trial in main if trial['block_context'] == context)
         present_count = (trial_count + 1) // 2
-        flags = [True] * present_count + [False] * (trial_count - present_count)
+        # Start with a visible example of this block's distractor type.
+        flags = [True] * (present_count - 1) + [False] * (trial_count - present_count)
         rng.shuffle(flags)
+        flags.insert(0, True)
         previous = None
         for i, present in enumerate(flags):
             practice_number += 1
@@ -366,11 +347,11 @@ def build_session_schedule(participant, seed, return_validation=False):
             })
             scheduled.append(trial)
             previous = trial
-        for original in context_main:
-            trial = dict(original)
-            trial.update(is_practice=False, session_phase='main', practice_trial_number=None,
-                         experimental_trial_number=original['trial_number'])
-            scheduled.append(trial)
+    for original in main:
+        trial = dict(original)
+        trial.update(is_practice=False, session_phase='main', practice_trial_number=None,
+                     experimental_trial_number=original['trial_number'])
+        scheduled.append(trial)
     for i, trial in enumerate(scheduled, 1):
         trial['trial_number'] = trial['session_trial_number'] = i
         trial['acquisition_mode'] = 'behavioral'
@@ -401,6 +382,7 @@ def prepare_texture_geometry(win, data_path):
         outer_height_deg=OUTLINE_HEIGHT_DEG)
     return {
         'bar_path': str(assets / 'bar_white.png'), 'circle_path': circle_path,
+        'response_rotation_path': str(assets / 'response_rotation.png'),
         'diamond_path': diamond['path'], 'triangle_path': triangle['path'],
         'diamond_size_deg': diamond['size_deg'], 'triangle_size_deg': triangle['size_deg'],
         'diamond_vertices_deg': diamond['vertices_deg'],
@@ -424,17 +406,17 @@ class ArrayScene:
     def __init__(self, win, visual, textures):
         self.circles = [visual.ImageStim(
             win, image=textures['circle_path'], size=textures['circle_size_deg'],
-            ori=0, color=GRAY_RGB, colorSpace='rgb',
+            ori=0, color=GREEN_RGB, colorSpace='rgb',
             interpolate=True, units='deg', autoLog=False,
         ) for _ in range(N_ITEMS)]
         self.diamond = visual.ImageStim(
             win, image=textures['diamond_path'], size=textures['diamond_size_deg'],
-            ori=0, color=GRAY_RGB, colorSpace='rgb', interpolate=True,
+            ori=0, color=GREEN_RGB, colorSpace='rgb', interpolate=True,
             units='deg', autoLog=False,
         )
         self.triangle = visual.ImageStim(
             win, image=textures['triangle_path'], size=textures['triangle_size_deg'],
-            ori=0, color=GRAY_RGB, colorSpace='rgb', interpolate=True,
+            ori=0, color=GREEN_RGB, colorSpace='rgb', interpolate=True,
             units='deg', autoLog=False,
         )
         self.bars = [visual.ImageStim(
@@ -469,8 +451,10 @@ class ArrayScene:
 class ExperimentController:
     """Frame-driven controller, called by Builder routines (one row per trial)."""
     def __init__(self, win, exp_info, experiment, output_dir, keyboard_device=None):
-        from psychopy import event, logging, visual
+        from psychopy import logging, visual
         from psychopy.hardware import keyboard
+        from pyglet.window import key
+
         self.logging = logging
         self.win, self.experiment = win, experiment
         self.keyboard = keyboard_device if keyboard_device is not None else keyboard.Keyboard()
@@ -486,8 +470,12 @@ class ExperimentController:
         )
         exp_info['block_order'] = next(t['block_order'] for t in self.schedule if not t['is_practice'])
         exp_info['target_shape'] = self.schedule[0]['target_shape']
-        self.main_instructions = INSTRUCTIONS.format(target_shape=exp_info['target_shape'])
-        self.practice_instructions = PRACTICE_INSTRUCTION_PREFIX + self.main_instructions
+        target_heading = f"Your target is the {exp_info['target_shape'].upper()}."
+        self.main_instructions = target_heading + '\n\n' + INSTRUCTIONS
+        self.practice_instructions = {
+            context: target_heading + '\n\n' + cue + '\n\n' + INSTRUCTIONS
+            for context, cue in PRACTICE_CONTEXT_CUES.items()
+        }
         exp_info['experiment_revision'] = EXPERIMENT_REVISION
         self.display = configure_display(win, exp_info)
         self.period = float(win.monitorFramePeriod)
@@ -513,6 +501,20 @@ class ExperimentController:
             win, image=self.textures['bar_path'], size=self.textures['response_bar_size_deg'],
             ori=0, color=BAR_RGB, colorSpace='rgb', interpolate=True,
             pos=(0, 0), units='deg', autoLog=False,
+        )
+        target_shape = exp_info['target_shape']
+        # Scale the padded texture so the visible outline is 9% of the screen height.
+        cue_size = tuple(0.09 * side / OUTLINE_HEIGHT_DEG
+                         for side in self.textures[f'{target_shape}_size_deg'])
+        self.opening_target = visual.ImageStim(
+            win, image=self.textures[f'{target_shape}_path'], size=cue_size,
+            pos=(-0.15, 0.23), units='height', color=GREEN_RGB, colorSpace='rgb',
+            interpolate=True, autoLog=False,
+        )
+        self.opening_response = visual.ImageStim(
+            win, image=self.textures['response_rotation_path'], size=(0.16, 0.16),
+            pos=(0.15, 0.23), units='height', color=BAR_RGB, colorSpace='rgb',
+            interpolate=True, autoLog=False,
         )
         self.message = visual.TextStim(
             win, text='', color='white', units='height', height=.032,
@@ -543,6 +545,7 @@ class ExperimentController:
             'max_sequence_attempts_per_context': MAX_SEQUENCE_ATTEMPTS,
             'present_per_block': PRESENT_PER_BLOCK,
             'background_rgb': BACKGROUND_RGB, 'bar_rgb': BAR_RGB,
+            'regular_outline_rgb': GREEN_RGB, 'dd_outline_rgb': RED_RGB,
             'array_radius_deg': RADIUS_DEG, 'array_diameter_deg': 2 * RADIUS_DEG,
             'adjacent_center_distance_deg': 2 * RADIUS_DEG * math.sin(math.pi / N_ITEMS),
             'outline_size_deg': OUTLINE_HEIGHT_DEG, 'outline_width_px': self.textures['visible_bar_stroke_px'],
@@ -558,10 +561,12 @@ class ExperimentController:
             'triangle_inradius_deg': self.textures['triangle_inradius_deg'],
             'nominal_seconds': {'fixation_range': [FIXATION_MIN_SECONDS, FIXATION_MAX_SECONDS], 'search': SEARCH_SECONDS, 'blank': BLANK_SECONDS, 'response_limit': RESPONSE_LIMIT_SECONDS, 'feedback': FEEDBACK_SECONDS},
             'fixation_sampling': 'independent uniform seconds, rounded to the nearest refresh within the range',
-            'response_pointer_policy': 'hidden cursor; random initial bar angle plus incremental circular pointer displacement; no pointer warping; center deadzone resets baseline',
+            'response_rotation_keys': {'left': 'counterclockwise', 'right': 'clockwise'},
+            'response_key_tap_deg': RESPONSE_KEY_TAP_DEG,
+            'response_key_hold_delay_seconds': RESPONSE_KEY_HOLD_DELAY_SECONDS,
+            'response_key_speed_deg_per_second': RESPONSE_KEY_SPEED_DEG_PER_SECOND,
             'initial_response_min_separation_deg': RESPONSE_START_MIN_SEPARATION_DEG,
-            'response_confirmation_policy': 'fresh left-button event timed at Pyglet dispatch; confirms the most recently flipped response angle',
-            'pointer_deadzone_deg': POINTER_DEADZONE_DEG,
+            'response_confirmation_policy': 'fresh Space press timed at Pyglet dispatch; confirms the most recently flipped response angle',
             'frame_period_seconds': self.period, 'fixed_phase_frames': dict(self.phase_frames),
             'display': self.display,
             'acquisition_mode': 'behavioral',
@@ -572,18 +577,21 @@ class ExperimentController:
             'trials': self.schedule,
         }
         self.plan_path.write_text(json.dumps(metadata, indent=2), encoding='utf-8')
-        self.mouse = event.Mouse(win=win, visible=False)
-        self.left_button = event.LEFT
-        self.left_down = bool(self.mouse.getPressed()[0])
+        self.rotation_keys = {key.LEFT: -1, key.RIGHT: 1}
+        self.confirm_key = key.SPACE
+        self.response_keys_down = set()
+        self.rotation_key_starts = {}
+        self.win.mouseVisible = False
         self.win.winHandle.push_handlers(
-            on_mouse_press=self._on_mouse_press, on_mouse_release=self._on_mouse_release,
+            on_key_press=self._on_key_press, on_key_release=self._on_key_release,
+            on_deactivate=self._release_response_keys,
         )
         atexit.register(self.close)
 
     def _message_start(self, text):
         self.message.text = text
         self.message.color = 'white'
-        self.mouse.setVisible(False)
+        self.win.mouseVisible = False
         self.message_first_frame = True
 
     def _message_frame(self):
@@ -602,10 +610,15 @@ class ExperimentController:
         return None
 
     def start_instructions(self):
-        self._message_start(self.practice_instructions + START_CUE)
+        context = self.schedule[0]['block_context']
+        self._message_start(self.practice_instructions[context] + START_CUE)
 
     def instructions_frame(self):
-        return self._message_frame()
+        if not self._message_frame():
+            return False
+        self.opening_target.draw()
+        self.opening_response.draw()
+        return True
 
     def start_end(self):
         self._message_start('The experiment is complete. Thank you.\n\nPress the space bar to finish.')
@@ -614,7 +627,7 @@ class ExperimentController:
         return self._message_frame()
 
     def begin_trial(self):
-        self.mouse.setVisible(False)
+        self.win.mouseVisible = False
         self.index += 1
         self.trial = self.schedule[self.index]
         if self.previous and (self.previous['block'] != self.trial['block']
@@ -625,28 +638,29 @@ class ExperimentController:
         if self.scene.prepared_index != self.index:
             raise RuntimeError('Upcoming array was not prepared before the preceding response.')
         self.times = {}
-        self.first_movement_rt = None
         self.first_adjustment_rt = None
         self.confirmation_time = None
         self.confirmation_rt = None
-        self.confirmation_cursor = None
         self.response_end_time = None
         self.response_valid = False
         self.response_timed_out = False
         self.feedback_text = None
-        self.initial_cursor = None
-        self.last_cursor = None
         self.break_started = None
         self.break_ended = None
         self.prepared_next = False
         self.dropped_start = self.win.nDroppedFrames
         starts_block = self.trial['trial_in_block'] == 1
-        if starts_block and not self.trial['is_practice'] and self.trial['context_block'] == 1:
+        if self.trial['experimental_trial_number'] == 1:
             self.stage = 'main_instructions'
             self._message_start(self.main_instructions + START_CUE)
         elif self.index and starts_block:
-            self.stage = 'break'
-            self._message_start(BREAK_TEXT)
+            if self.trial['is_practice']:
+                self.stage = 'practice_instructions'
+                context = self.trial['block_context']
+                self._message_start(self.practice_instructions[context] + START_CUE)
+            else:
+                self.stage = 'break'
+                self._message_start(BREAK_TEXT)
         else:
             self._start_phase('fixation')
 
@@ -658,41 +672,63 @@ class ExperimentController:
         if phase == 'response':
             self.response_angle = self.trial['initial_response_angle']
             self.response_bar.setOri(self.response_angle, log=False)
-            self.initial_cursor = None
-            self.last_cursor = None
-            self.pointer_has_moved = False
-            self.pending_click = None
+            self.rotation_key_starts.clear()
+            self.rotation_updated_at = None
+            self.pending_confirmation = None
             self.displayed_angle = None
-            self.mouse.setVisible(False)
+            self.win.mouseVisible = False
 
     def _stamp_phase(self):
         phase = self.stage
         self.win.timeOnFlip(self.times, phase + '_onset')
-        if self.stage == 'response':
-            self.win.callOnFlip(self._capture_response_pointer)
         self.phase_onset_pending = False
 
-    def _capture_response_pointer(self):
-        # Pyglet's macOS cursor-warp path can fail with an NSEvent/objectForKey_
-        # error. Read the real pointer instead of moving it. Until the participant
-        # moves, its previous position must not overwrite the randomized bar.
-        self.initial_cursor = tuple(float(value) for value in self.mouse.getPos())
-        self.last_cursor = self.initial_cursor
+    def _on_key_press(self, symbol, modifiers):
+        if symbol != self.confirm_key and symbol not in self.rotation_keys:
+            return
+        if symbol in self.response_keys_down:
+            return
+        self.response_keys_down.add(symbol)
 
-    def _on_mouse_press(self, x, y, button, modifiers):
-        if button != self.left_button or self.left_down:
+        onset = self.times.get('response_onset')
+        if self.stage != 'response' or onset is None or self.pending_confirmation is not None:
             return
         stamp = self.logging.defaultClock.getTime()
-        self.left_down = True
-        onset = self.times.get('response_onset')
-        if (self.stage == 'response' and onset is not None and self.pending_click is None
-                and onset <= stamp < onset + RESPONSE_LIMIT_SECONDS):
-            cursor = tuple(float(value) for value in self.mouse.getPos())
-            self.pending_click = stamp, self.displayed_angle, cursor
+        if not onset <= stamp < onset + RESPONSE_LIMIT_SECONDS:
+            return
+        if symbol == self.confirm_key:
+            self.pending_confirmation = stamp, self.displayed_angle
+        else:
+            self._advance_rotation(stamp)
+            step = self.rotation_keys[symbol] * RESPONSE_KEY_TAP_DEG
+            self.response_angle = (self.response_angle + step) % 180.0
+            self.rotation_key_starts[symbol] = stamp
+            if self.first_adjustment_rt is None:
+                self.first_adjustment_rt = stamp - onset
 
-    def _on_mouse_release(self, x, y, button, modifiers):
-        if button == self.left_button:
-            self.left_down = False
+    def _on_key_release(self, symbol, modifiers):
+        self.response_keys_down.discard(symbol)
+        if symbol in self.rotation_key_starts:
+            if self.stage == 'response' and self.pending_confirmation is None:
+                self._advance_rotation(self.logging.defaultClock.getTime())
+            del self.rotation_key_starts[symbol]
+
+    def _release_response_keys(self):
+        self.response_keys_down.clear()
+        self.rotation_key_starts.clear()
+
+    def _advance_rotation(self, now):
+        onset = self.times['response_onset']
+        now = min(now, onset + RESPONSE_LIMIT_SECONDS)
+        previous = onset if self.rotation_updated_at is None else self.rotation_updated_at
+        # Integrate held time between input events and display updates. This
+        # gives the same speed at different refresh rates and ignores OS repeat.
+        change_seconds = sum(
+            self.rotation_keys[symbol] * max(0.0, now - max(previous, started + RESPONSE_KEY_HOLD_DELAY_SECONDS))
+            for symbol, started in self.rotation_key_starts.items()
+        )
+        self.response_angle = (self.response_angle + change_seconds * RESPONSE_KEY_SPEED_DEG_PER_SECOND) % 180.0
+        self.rotation_updated_at = now
 
     def _draw_response(self):
         self.response_bar.draw()
@@ -717,7 +753,7 @@ class ExperimentController:
         self.message.draw()
         return True
 
-    def _finish_response(self, timed_out, now, xy=None):
+    def _finish_response(self, timed_out, now):
         self.response_end_time = now
         self.response_timed_out = bool(timed_out)
         self.response_valid = not timed_out
@@ -726,7 +762,6 @@ class ExperimentController:
         else:
             self.confirmation_time = now
             self.confirmation_rt = now - self.times['response_onset']
-            self.confirmation_cursor = xy
             error = wrap180(self.response_angle - self.trial['target_orientation'])
             if self.trial['is_practice'] and abs(error) > PRACTICE_ERROR_LIMIT_DEG + 1e-9:
                 self.feedback_text = 'wrong'
@@ -742,26 +777,14 @@ class ExperimentController:
             self._draw_response()
             return True
         self.win.winHandle.dispatch_events()
-        if self.pending_click is not None:
-            stamp, self.response_angle, cursor = self.pending_click
-            return self._finish_response(False, stamp, cursor)
+        if self.pending_confirmation is not None:
+            stamp, self.response_angle = self.pending_confirmation
+            return self._finish_response(False, stamp)
 
         now = self.logging.defaultClock.getTime()
-        rt = now - self.times['response_onset']
-        # Input at or after the deadline is never accepted, including clicks.
         if now >= self.times['response_onset'] + RESPONSE_LIMIT_SECONDS:
             return self._finish_response(True, now)
-        xy = tuple(float(v) for v in self.mouse.getPos())
-        moved = math.hypot(xy[0] - self.last_cursor[0], xy[1] - self.last_cursor[1]) > 1e-6
-        if moved:
-            self.pointer_has_moved = True
-            if self.first_movement_rt is None:
-                self.first_movement_rt = rt
-        new_angle = relative_pointer_rotation(self.last_cursor, xy, self.response_angle)
-        if abs(wrap180(new_angle - self.response_angle)) > 1e-6 and self.first_adjustment_rt is None:
-            self.first_adjustment_rt = rt
-        self.response_angle = new_angle
-        self.last_cursor = xy
+        self._advance_rotation(now)
         self.response_bar.setOri(self.response_angle, log=False)
         self._draw_response()
         return True
@@ -773,11 +796,6 @@ class ExperimentController:
             continued = self.logging.defaultClock.getTime()
             if self.stage == 'break':
                 self.break_ended = continued
-            if self.stage == 'break' and self.trial['is_practice']:
-                self.stage = 'practice_instructions'
-                self.break_started = None
-                self._message_start(self.practice_instructions + START_CUE)
-                return self._trial_message_frame()
             self._start_phase('fixation')
 
         if self.stage == 'feedback':
@@ -811,7 +829,7 @@ class ExperimentController:
 
     def end_trial(self):
         # Builder's pilot settings can restore the cursor between routines.
-        self.mouse.setVisible(False)
+        self.win.mouseVisible = False
         self.win.recordFrameIntervals = False
         trial = dict(self.trial)
         trial.update(self.times)
@@ -824,19 +842,14 @@ class ExperimentController:
             'response_timed_out': self.response_timed_out,
             'response_end_time': self.response_end_time,
             'response_limit_seconds': RESPONSE_LIMIT_SECONDS,
-            'response_control_mode': 'hidden_circular_offset',
+            'response_control_mode': 'arrow_keys',
             'response_pointer_visible': False,
-            'initial_mouse_bar_offset_deg': wrap180(self.trial['initial_response_angle'] - cursor_angle(*self.initial_cursor, self.trial['initial_response_angle'])) if self.initial_cursor and math.hypot(*self.initial_cursor) >= POINTER_DEADZONE_DEG else None,
             'feedback_text': self.feedback_text,
             'feedback_scheduled_seconds': self.feedback_frames * self.period if self.feedback_text else 0.0,
             'practice_error_limit_deg': PRACTICE_ERROR_LIMIT_DEG,
             'confirmation_time': self.confirmation_time,
             'confirmation_rt': self.confirmation_rt,
             'adjustment_onset_rt': self.first_adjustment_rt,
-            'mouse_movement_onset_rt': self.first_movement_rt,
-            'confirmation_cursor_deg': self.confirmation_cursor,
-            'response_pointer_start_deg': self.initial_cursor,
-            'response_pointer_moved': self.pointer_has_moved,
             'fixation_duration_actual': self.times['search_onset'] - self.times['fixation_onset'],
             'search_duration_actual': self.times['blank_onset'] - self.times['search_onset'],
             'blank_duration_actual': self.times['response_onset'] - self.times['blank_onset'],
@@ -903,6 +916,7 @@ class ExperimentController:
         finally:
             if not getattr(self.win, '_closed', False):
                 self.win.winHandle.remove_handlers(
-                    on_mouse_press=self._on_mouse_press, on_mouse_release=self._on_mouse_release,
+                    on_key_press=self._on_key_press, on_key_release=self._on_key_release,
+                    on_deactivate=self._release_response_keys,
                 )
-                self.mouse.setVisible(True)
+                self.win.mouseVisible = True

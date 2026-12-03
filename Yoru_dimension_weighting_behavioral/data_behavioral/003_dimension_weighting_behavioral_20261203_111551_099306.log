@@ -1,0 +1,249 @@
+13.8581 	WARNING 	User requested fullscreen with size [1024  768], but screen is actually [1512, 982]. Using actual size
+14.2316 	EXP 	Created window1 = Window(allowGUI=False, allowStencil=False, autoLog=True, backendConf=UNKNOWN, backgroundFit=<method-wrapper '__getattribute__' of attributeSetter object at 0x7fbf3a577430>, backgroundImage=<method-wrapper '__getattribute__' of attributeSetter object at 0x7fbf3a5773d0>, bitsMode=UNKNOWN, blendMode='avg', bpc=(8, 8, 8), color=array([0., 0., 0.]), colorSpace='rgb', depthBits=8, fullscr=<method-wrapper '__getattribute__' of attributeSetter object at 0x7fbf3a5771c0>, gamma=None, gammaErrorPolicy='raise', lms=UNKNOWN, monitor=<psychopy.monitors.calibTools.Monitor object at 0x7fbf18a67850>, multiSample=False, name='window1', numSamples=2, pos=[378.0, 245.5], screen=0, size=array([3024, 1964]), stencilBits=0, stereo=False, title='PsychoPy', units='deg', useFBO=True, useRetina=True, viewOri=0.0, viewPos=None, viewScale=None, waitBlanking=True, winType='pyglet')
+14.2318 	EXP 	window1: mouseVisible = True
+14.2318 	EXP 	window1: backgroundImage = None
+14.2319 	EXP 	window1: backgroundFit = 'cover'
+28.9945 	WARNING 	Display geometry differs from the lab setting: window (3024, 1964), framebuffer (3024, 1964).
+28.9954 	EXP 	window1: mouseVisible = True
+28.9960 	EXP 	window1: mouseVisible = True
+29.0010 	EXP 	window1: mouseVisible = True
+29.0018 	EXP 	window1: mouseVisible = True
+29.0731 	EXP 	window1: mouseVisible = True
+29.0734 	EXP 	window1: mouseVisible = True
+29.0741 	EXP 	window1: mouseVisible = True
+29.0748 	EXP 	window1: mouseVisible = True
+29.0977 	EXP 	window1: Attempting to measure frame rate of screen (0) ...
+29.0977 	EXP 	window1: recordFrameIntervals = False
+29.6372 	EXP 	window1: recordFrameIntervals = True
+29.8874 	WARNING 	t of last frame was 20.15ms (=1/49)
+30.3039 	WARNING 	t of last frame was 20.31ms (=1/49)
+30.4705 	WARNING 	t of last frame was 20.75ms (=1/48)
+30.5539 	WARNING 	t of last frame was 20.70ms (=1/48)
+30.6373 	WARNING 	Multiple dropped frames have occurred - I'll stop bothering you about them!
+32.1372 	WARNING 	Couldn't measure a consistent frame rate!
+  - Is your graphics card set to sync to vertical blank?
+  - Are you running other processes on your computer?
+
+32.1372 	WARNING 	Refresh measurement unavailable. Using the window frame-period estimate.
+34.2245 	EXP 	window1: mouseVisible = True
+34.4189 	EXP 	window1: mouseVisible = True
+34.5908 	EXP 	window1: mouseVisible = True
+34.7619 	EXP 	window1: mouseVisible = True
+34.9371 	EXP 	window1: mouseVisible = True
+35.1078 	EXP 	window1: mouseVisible = True
+35.2785 	EXP 	window1: mouseVisible = True
+35.4496 	EXP 	window1: mouseVisible = True
+35.6207 	EXP 	window1: mouseVisible = True
+36.3137 	EXP 	window1: mouseVisible = True
+36.9850 	EXP 	window1: mouseVisible = True
+37.0107 	EXP 	window1: mouseVisible = True
+37.0339 	EXP 	window1: mouseVisible = True
+37.0570 	EXP 	window1: mouseVisible = True
+37.0800 	EXP 	window1: mouseVisible = True
+37.1032 	EXP 	window1: mouseVisible = True
+37.1264 	EXP 	window1: mouseVisible = True
+37.1494 	EXP 	window1: mouseVisible = True
+37.1723 	EXP 	window1: mouseVisible = True
+37.3439 	EXP 	window1: mouseVisible = True
+37.5158 	EXP 	window1: mouseVisible = True
+37.6889 	EXP 	window1: mouseVisible = True
+37.8621 	EXP 	window1: mouseVisible = True
+38.0441 	EXP 	window1: mouseVisible = True
+38.2226 	EXP 	window1: mouseVisible = True
+38.3981 	EXP 	window1: mouseVisible = True
+38.5736 	EXP 	window1: mouseVisible = True
+39.2654 	EXP 	window1: mouseVisible = True
+39.9509 	EXP 	window1: mouseVisible = True
+39.9756 	EXP 	window1: mouseVisible = True
+39.9989 	EXP 	window1: mouseVisible = True
+40.0223 	EXP 	window1: mouseVisible = True
+40.0456 	EXP 	window1: mouseVisible = True
+40.0690 	EXP 	window1: mouseVisible = True
+40.0922 	EXP 	window1: mouseVisible = True
+40.1154 	EXP 	window1: mouseVisible = True
+40.7594 	EXP 	window1: mouseVisible = True
+40.7651 	EXP 	window1: mouseVisible = True
+40.7899 	EXP 	window1: mouseVisible = True
+41.4682 	EXP 	window1: mouseVisible = True
+41.4842 	EXP 	window1: mouseVisible = True
+41.6977 	EXP 	window1: mouseVisible = False
+41.7699 	EXP 	window1: mouseVisible = False
+46.7665 	EXP 	window1: mouseVisible = False
+46.7666 	EXP 	window1: recordFrameIntervals = True
+46.7752 	DATA 	Keypress: space
+48.3080 	EXP 	window1: mouseVisible = False
+48.8588 	DATA 	Keypress: left
+49.8086 	DATA 	Keypress: space
+49.8110 	EXP 	window1: mouseVisible = False
+49.8110 	EXP 	window1: recordFrameIntervals = False
+49.8116 	EXP 	window1: mouseVisible = False
+49.8117 	EXP 	window1: recordFrameIntervals = True
+51.4878 	EXP 	window1: mouseVisible = False
+52.3490 	DATA 	Keypress: right
+53.0423 	DATA 	Keypress: space
+53.0457 	EXP 	window1: mouseVisible = False
+53.0458 	EXP 	window1: recordFrameIntervals = False
+53.0467 	EXP 	window1: mouseVisible = False
+53.0468 	EXP 	window1: recordFrameIntervals = True
+54.6464 	EXP 	window1: mouseVisible = False
+55.1657 	DATA 	Keypress: left
+56.1857 	DATA 	Keypress: space
+56.1912 	EXP 	window1: mouseVisible = False
+56.1912 	EXP 	window1: recordFrameIntervals = False
+56.1916 	EXP 	window1: mouseVisible = False
+56.1917 	EXP 	window1: recordFrameIntervals = True
+57.8295 	EXP 	window1: mouseVisible = False
+58.0486 	DATA 	Keypress: left
+58.3953 	DATA 	Keypress: right
+59.4998 	DATA 	Keypress: space
+59.5024 	EXP 	window1: mouseVisible = False
+59.5025 	EXP 	window1: recordFrameIntervals = False
+59.5031 	EXP 	window1: mouseVisible = False
+59.5032 	EXP 	window1: recordFrameIntervals = True
+61.1724 	EXP 	window1: mouseVisible = False
+61.9239 	DATA 	Keypress: left
+63.0580 	DATA 	Keypress: space
+63.0611 	EXP 	window1: mouseVisible = False
+63.0611 	EXP 	window1: recordFrameIntervals = False
+63.0616 	EXP 	window1: mouseVisible = False
+63.0616 	EXP 	window1: recordFrameIntervals = True
+64.7630 	EXP 	window1: mouseVisible = False
+65.3175 	DATA 	Keypress: right
+65.8665 	DATA 	Keypress: space
+65.8696 	EXP 	window1: mouseVisible = False
+65.8697 	EXP 	window1: recordFrameIntervals = False
+65.8703 	EXP 	window1: mouseVisible = False
+65.8704 	EXP 	window1: recordFrameIntervals = True
+67.4077 	EXP 	window1: mouseVisible = False
+67.7231 	DATA 	Keypress: right
+68.5226 	DATA 	Keypress: space
+68.5263 	EXP 	window1: mouseVisible = False
+68.5263 	EXP 	window1: recordFrameIntervals = False
+68.5270 	EXP 	window1: mouseVisible = False
+68.5270 	EXP 	window1: recordFrameIntervals = True
+70.1885 	EXP 	window1: mouseVisible = False
+70.4927 	DATA 	Keypress: right
+71.1591 	DATA 	Keypress: space
+71.1611 	EXP 	window1: mouseVisible = False
+71.1611 	EXP 	window1: recordFrameIntervals = False
+71.1617 	EXP 	window1: mouseVisible = False
+71.1617 	EXP 	window1: recordFrameIntervals = True
+72.9462 	EXP 	window1: mouseVisible = False
+73.4903 	DATA 	Keypress: left
+74.0905 	DATA 	Keypress: space
+74.0940 	EXP 	window1: mouseVisible = False
+74.0941 	EXP 	window1: recordFrameIntervals = False
+74.0949 	EXP 	window1: mouseVisible = False
+74.0949 	EXP 	window1: recordFrameIntervals = True
+75.8464 	EXP 	window1: mouseVisible = False
+76.1146 	DATA 	Keypress: left
+77.1030 	DATA 	Keypress: space
+77.1122 	EXP 	window1: mouseVisible = False
+77.1123 	EXP 	window1: recordFrameIntervals = False
+77.1129 	EXP 	window1: mouseVisible = False
+77.1129 	EXP 	window1: recordFrameIntervals = True
+78.6973 	EXP 	window1: mouseVisible = False
+78.8651 	DATA 	Keypress: right
+79.8086 	DATA 	Keypress: space
+79.8294 	EXP 	window1: mouseVisible = False
+79.8294 	EXP 	window1: recordFrameIntervals = False
+79.8300 	EXP 	window1: mouseVisible = False
+79.8300 	EXP 	window1: recordFrameIntervals = True
+81.1163 	DATA 	Keypress: right
+81.5044 	EXP 	window1: mouseVisible = False
+82.2567 	DATA 	Keypress: space
+82.2587 	EXP 	window1: mouseVisible = False
+82.2587 	EXP 	window1: recordFrameIntervals = False
+82.2592 	EXP 	window1: mouseVisible = False
+82.2592 	EXP 	window1: recordFrameIntervals = True
+84.0382 	EXP 	window1: mouseVisible = False
+84.5240 	DATA 	Keypress: right
+85.0321 	DATA 	Keypress: space
+85.0355 	EXP 	window1: mouseVisible = False
+85.0356 	EXP 	window1: recordFrameIntervals = False
+85.0364 	EXP 	window1: mouseVisible = False
+85.0364 	EXP 	window1: recordFrameIntervals = True
+86.7794 	EXP 	window1: mouseVisible = False
+87.1990 	DATA 	Keypress: left
+88.6673 	DATA 	Keypress: space
+88.6704 	EXP 	window1: mouseVisible = False
+88.6704 	EXP 	window1: recordFrameIntervals = False
+88.6710 	EXP 	window1: mouseVisible = False
+88.6710 	EXP 	window1: recordFrameIntervals = True
+90.3965 	EXP 	window1: mouseVisible = False
+91.2305 	DATA 	Keypress: left
+92.5916 	DATA 	Keypress: space
+92.5940 	EXP 	window1: mouseVisible = False
+92.5940 	EXP 	window1: recordFrameIntervals = False
+92.5946 	EXP 	window1: mouseVisible = False
+92.5946 	EXP 	window1: recordFrameIntervals = True
+94.3294 	EXP 	window1: mouseVisible = False
+94.5233 	DATA 	Keypress: left
+94.8642 	DATA 	Keypress: right
+95.5648 	DATA 	Keypress: space
+95.5672 	EXP 	window1: mouseVisible = False
+95.5672 	EXP 	window1: recordFrameIntervals = False
+95.5678 	EXP 	window1: mouseVisible = False
+95.5883 	EXP 	window1: mouseVisible = False
+96.7716 	EXP 	window1: recordFrameIntervals = True
+96.7783 	DATA 	Keypress: space
+98.5796 	EXP 	window1: mouseVisible = False
+99.4735 	DATA 	Keypress: right
+99.9138 	DATA 	Keypress: space
+99.9158 	EXP 	window1: mouseVisible = False
+99.9159 	EXP 	window1: recordFrameIntervals = False
+99.9164 	EXP 	window1: mouseVisible = False
+99.9164 	EXP 	window1: recordFrameIntervals = True
+101.6627 	EXP 	window1: mouseVisible = False
+102.4800 	DATA 	Keypress: left
+103.0581 	DATA 	Keypress: space
+103.0612 	EXP 	window1: mouseVisible = False
+103.0613 	EXP 	window1: recordFrameIntervals = False
+103.0621 	EXP 	window1: mouseVisible = False
+103.0621 	EXP 	window1: recordFrameIntervals = True
+104.8221 	EXP 	window1: mouseVisible = False
+105.1981 	DATA 	Keypress: right
+106.9753 	DATA 	Keypress: space
+106.9777 	EXP 	window1: mouseVisible = False
+106.9778 	EXP 	window1: recordFrameIntervals = False
+106.9784 	EXP 	window1: mouseVisible = False
+106.9784 	EXP 	window1: recordFrameIntervals = True
+108.7550 	EXP 	window1: mouseVisible = False
+109.1979 	DATA 	Keypress: right
+109.9568 	DATA 	Keypress: space
+109.9710 	EXP 	window1: mouseVisible = False
+109.9710 	EXP 	window1: recordFrameIntervals = False
+109.9714 	EXP 	window1: mouseVisible = False
+109.9714 	EXP 	window1: recordFrameIntervals = True
+111.5296 	EXP 	window1: mouseVisible = False
+111.8711 	DATA 	Keypress: right
+112.9742 	DATA 	Keypress: space
+112.9773 	EXP 	window1: mouseVisible = False
+112.9774 	EXP 	window1: recordFrameIntervals = False
+112.9779 	EXP 	window1: mouseVisible = False
+112.9780 	EXP 	window1: recordFrameIntervals = True
+114.4876 	EXP 	window1: mouseVisible = False
+114.7461 	DATA 	Keypress: right
+115.5971 	DATA 	Keypress: space
+115.5995 	EXP 	window1: mouseVisible = False
+115.5996 	EXP 	window1: recordFrameIntervals = False
+115.6001 	EXP 	window1: mouseVisible = False
+115.6002 	EXP 	window1: recordFrameIntervals = True
+117.2062 	EXP 	window1: mouseVisible = False
+117.8986 	DATA 	Keypress: left
+118.8556 	DATA 	Keypress: space
+118.8584 	EXP 	window1: mouseVisible = False
+118.8585 	EXP 	window1: recordFrameIntervals = False
+118.8591 	EXP 	window1: mouseVisible = False
+118.8591 	EXP 	window1: recordFrameIntervals = True
+120.6074 	EXP 	window1: mouseVisible = False
+121.1866 	DATA 	Keypress: left
+121.8303 	DATA 	Keypress: space
+121.8324 	EXP 	window1: mouseVisible = False
+121.8325 	EXP 	window1: recordFrameIntervals = False
+121.8330 	EXP 	window1: mouseVisible = False
+121.8331 	EXP 	window1: recordFrameIntervals = True
+122.5370 	WARNING 	Experiment stopped by Escape.
+122.5477 	EXP 	window1: recordFrameIntervals = False
+122.5533 	EXP 	window1: mouseVisible = True
+122.5902 	EXP 	window1: mouseVisible = True

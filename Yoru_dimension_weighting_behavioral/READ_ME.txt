@@ -1,11 +1,11 @@
 YORU DIMENSION WEIGHTING — BEHAVIORAL
-Revision: 2026-12-01-target-shape-counterbalance-behavioral
+Revision: 2026-12-03-arrow-speed-110-behavioral
 
 RUN THE EXPERIMENT
 
 Open dimension_weighting_behavioral.py in PsychoPy Coder and click Run.
 PsychoPy, NumPy and Pillow are required. The experiment uses a display,
-keyboard and mouse. Keep the scripts and assets folder together. This version
+keyboard. Keep the scripts and assets folder together. This version
 runs independently of the Yoru EyeLink and WP1 folders.
 
 Use dimension_weighting_behavioral.psyexp for PsychoPy Builder. Both launchers
@@ -19,6 +19,9 @@ session. Escape ends the run and saves completed trials.
 The assignment repeats every four numeric IDs: 001 diamond and SD first,
 002 diamond and DD first, 003 triangle and SD first, 004 triangle and DD first.
 The same target applies to all practice and main blocks for a participant.
+The opening screen shows "Your target is the DIAMOND." or "Your target is
+the TRIANGLE." with the assigned outline and a bar rotation illustration
+before the first practice trial.
 
 The Coder dialog exposes screen choice and monitor dimensions. The lab defaults
 match WP1: fullscreen 1024 × 768, screen index 0, monitor width 52.2 cm and
@@ -28,24 +31,27 @@ trial plan.
 
 TASK AND TIMING
 
-The first condition starts with 16 practice trials and four 108-trial main
-blocks. The second condition starts with 10 practice trials and four
-108-trial main blocks. Odd IDs get shape SD first, and even IDs get color DD
-first. There are 890 trials in total and seven breaks, including one before
-the second practice block. Practice has 8 present and 8 absent distractors
-in the first block and 5 present and 5 absent in the second. Each main block
-has 54 present and 54 absent distractors.
+Both practice blocks come before the main trials. The starting condition
+has 16 practice trials (8 distractor-present and 8 absent), followed by 10
+in the other condition (5 present and 5 absent). Each practice screen names
+its distractor type, and its first trial shows the distractor. The eight
+108-trial main blocks then alternate SD and DD, with seven breaks between
+them. Odd IDs
+start with SD, and even IDs start with DD. Each main block has 54 present
+and 54 absent distractors. There are 890 trials in total.
 
-Participants find their assigned target shape in an array of 12 items and
-reproduce its bar angle with circular mouse movement. In SD, the other gray
-shape is the distractor. In DD, the distractor is a red circle. The pointer
-is hidden during the task. Confirm with a fresh left click.
+Participants find their assigned target shape in an array of 8 items and
+reproduce its bar angle with the Left and Right arrow keys. Left turns the
+bar counterclockwise and Right turns it clockwise. A tap moves it by 1
+degree. Holding a key for 180 ms starts rotation at 110 degrees per second.
+Confirm the displayed angle with a fresh Space press. In SD, the other
+green shape is the distractor. In DD, the distractor is a red circle.
 
-Each trial uses a 500–800 ms scheduled fixation, an 800 ms search display
+Each trial uses a 500–800 ms scheduled fixation, a 800 ms search display
 and a 200 ms blank, followed by reproduction. The response deadline is
 3 seconds from the first display flip of the reproduction bar. The bar starts
 at least 20° from the target, with either direction of adjustment equally
-likely. A fresh press confirms the last displayed angle. Timeouts show “too slow” for
+likely. Space confirms the last displayed angle. Timeouts show “too slow” for
 500 ms. In practice, responses with axial error greater than 50° show
 “wrong” for 500 ms.
 
@@ -53,21 +59,20 @@ The schedule, shapes, carriers, bar sizes and response handling follow Yoru.
 The upright diamond and triangle match the circle's 2.0° visible height,
 including the stroke. The 0.9° search bar fits inside each outline at any
 bar angle. The outlines and bars share a stroke capped at 0.14° or 8 pixels,
-whichever is smaller.
+whichever is smaller. Ring radius is 5.0° and adjacent centers are 3.8268° apart.
 
 SPATIAL BALANCE
 
-Within each main condition, every position receives 18 targets on
-distractor-present trials, 18 targets on distractor-absent trials, and 18
+Within each main condition, every position receives 27 targets on
+distractor-present trials, 27 targets on distractor-absent trials, and 27
 distractors. The target and distractor occupy distinct positions. At ring
-separations of one through six steps, both conditions have 40, 39, 39, 39,
-39 and 20 same-trial pairs. These counts follow the geometry of the ring.
-Each of the first five distances has two possible directions, while the
-opposite position has one.
+separations of one through four steps, both conditions have 62, 61, 62, and
+31 same-trial pairs, respectively. Each of the first three distances has two
+possible directions, while the opposite position has one.
 
 The preceding distractor and current target can also occupy the same
-position on successive trials. For ring separations zero through six, the
-spatial sampler rounds counts in the ratio 1:2:2:2:2:2:1. SD and DD get the
+position on successive trials. For ring separations zero through four, the
+spatial sampler rounds counts in the ratio 1:2:2:2:1. SD and DD get the
 same counts when they have the same number of eligible pairs. Eligibility
 excludes trials across block boundaries and requires a distractor on the
 preceding trial. When totals differ, the two distance proportions must

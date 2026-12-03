@@ -53,7 +53,7 @@ def spatial_layout(blocks, n_items, seed):
     """Assign balanced locations using seeded swaps that preserve position counts.
 
     With exact location counts, same-trial separation has an even number of
-    odd-step pairs. The six-distance default quotas satisfy this constraint.
+    odd-step pairs. The same-trial distance quotas account for this constraint.
     """
     rng = random.Random(seed)
     flags = [present for block in blocks for present in block['flags']]
