@@ -1,0 +1,11 @@
+{
+  "passed": false,
+  "completed_trials": 26,
+  "edf_file": "MH30.EDF",
+  "hdf5_file": "eyelink.hdf5",
+  "sample_count": 0,
+  "message_count": 7,
+  "errors": [
+    "ioHub HDF5 lacks eye samples or event markers."
+  ]
+}

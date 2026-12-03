@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "completed_trials": 890,
+  "edf_file": "JR015.EDF",
+  "hdf5_file": "eyelink.hdf5",
+  "sample_count": 3474476,
+  "message_count": 8679,
+  "errors": []
+}

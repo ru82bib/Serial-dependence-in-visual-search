@@ -1,0 +1,278 @@
+412.3217 	EXP 	Created window1 = Window(allowGUI=False, allowStencil=False, autoLog=True, backendConf=UNKNOWN, backgroundFit=<method-wrapper '__getattribute__' of attributeSetter object at 0x0000021488973610>, backgroundImage=<method-wrapper '__getattribute__' of attributeSetter object at 0x0000021488973670>, bitsMode=UNKNOWN, blendMode='avg', bpc=(8, 8, 8), color=array([0., 0., 0.]), colorSpace='rgb', depthBits=8, fullscr=True, gamma=None, gammaErrorPolicy='raise', infoMsg=UNKNOWN, lms=UNKNOWN, monitor=<psychopy.monitors.calibTools.Monitor object at 0x000002149059FD00>, multiSample=False, name='window1', numSamples=2, pos=[np.float64(0.0), np.float64(0.0)], screen=0, size=array([1024,  768]), stencilBits=0, stereo=False, title='PsychoPy', units='height', useFBO=True, useRetina=False, viewOri=0.0, viewPos=None, viewScale=None, waitBlanking=True, winType='pyglet')
+412.3218 	EXP 	window1: backgroundImage = None
+412.3218 	EXP 	window1: backgroundFit = 'cover'
+424.9263 	EXP 	window1: Attempting to measure frame rate of screen (0) ...
+424.9264 	EXP 	window1: recordFrameIntervals = False
+425.2457 	EXP 	window1: recordFrameIntervals = True
+425.5962 	EXP 	Screen (0) actual frame rate measured at 59.98Hz
+425.5962 	EXP 	window1: recordFrameIntervals = False
+665.5335 	EXP 	Device response: <KeyPress from None: t=665.4468053999999, value=space, duration=None>
+665.5337 	EXP 	window1: recordFrameIntervals = True
+665.5485 	DATA 	Keypress: space
+665.5976 	EXP 	Device response: <KeyPress from None: t=665.4468053999999, value=space, duration=0.14382589999996753>
+667.4824 	EXP 	Device response: <KeyPress from None: t=667.4787758999998, value=left, duration=None>
+667.4827 	DATA 	Keypress: left
+667.6209 	WARNING 	t of last frame was 21.14ms (=1/47)
+668.2799 	WARNING 	t of last frame was 47.23ms (=1/21)
+668.6665 	EXP 	Device response: <KeyPress from None: t=667.4787758999998, value=left, duration=1.1836904000002164>
+668.8331 	EXP 	Device response: <KeyPress from None: t=668.822662, value=left, duration=None>
+668.8334 	DATA 	Keypress: left
+668.9332 	EXP 	Device response: <KeyPress from None: t=668.822662, value=left, duration=0.0959300999998618>
+669.0501 	EXP 	Device response: <KeyPress from None: t=669.0387541999999, value=left, duration=None>
+669.0504 	DATA 	Keypress: left
+669.1502 	EXP 	Device response: <KeyPress from None: t=669.0387541999999, value=left, duration=0.10399670000020933>
+669.2006 	EXP 	Device response: <KeyPress from None: t=669.1989191999999, value=left, duration=None>
+669.2009 	DATA 	Keypress: left
+669.3337 	EXP 	Device response: <KeyPress from None: t=669.1989191999999, value=left, duration=0.11986380000013241>
+669.3841 	EXP 	Device response: <KeyPress from None: t=669.3827128, value=left, duration=None>
+669.3844 	DATA 	Keypress: left
+669.7508 	EXP 	Device response: <KeyPress from None: t=669.3827128, value=left, duration=0.3519354999999109>
+670.0008 	EXP 	Device response: <KeyPress from None: t=669.9907802, value=space, duration=None>
+670.0011 	DATA 	Keypress: space
+670.0013 	EXP 	window1: recordFrameIntervals = False
+670.0018 	EXP 	window1: recordFrameIntervals = True
+670.0509 	EXP 	Device response: <KeyPress from None: t=669.9907802, value=space, duration=0.0479690999998752>
+671.8187 	EXP 	Device response: <KeyPress from None: t=671.8147795999998, value=left, duration=None>
+671.8190 	DATA 	Keypress: left
+672.1198 	EXP 	Device response: <KeyPress from None: t=671.8147795999998, value=left, duration=0.2960046000001171>
+672.2023 	EXP 	Device response: <KeyPress from None: t=672.1907818999998, value=right, duration=None>
+672.2026 	DATA 	Keypress: right
+673.0840 	WARNING 	t of last frame was 48.13ms (=1/20)
+673.1197 	EXP 	Device response: <KeyPress from None: t=672.1907818999998, value=right, duration=0.91981670000024>
+673.1696 	EXP 	Device response: <KeyPress from None: t=673.1666794999999, value=space, duration=None>
+673.1699 	DATA 	Keypress: space
+673.1701 	EXP 	window1: recordFrameIntervals = False
+673.1706 	EXP 	window1: recordFrameIntervals = True
+673.2864 	EXP 	Device response: <KeyPress from None: t=673.1666794999999, value=space, duration=0.10395710000017289>
+673.6591 	WARNING 	t of last frame was 22.72ms (=1/44)
+674.7970 	WARNING 	Multiple dropped frames have occurred - I'll stop bothering you about them!
+675.4379 	EXP 	Device response: <KeyPress from None: t=675.4227125, value=right, duration=None>
+675.4382 	DATA 	Keypress: right
+675.9883 	EXP 	Device response: <KeyPress from None: t=675.4227125, value=right, duration=0.5599519999998961>
+676.1048 	EXP 	Device response: <KeyPress from None: t=676.1027793999999, value=space, duration=None>
+676.1051 	DATA 	Keypress: space
+676.1053 	EXP 	window1: recordFrameIntervals = False
+676.1057 	EXP 	window1: recordFrameIntervals = True
+676.2551 	EXP 	Device response: <KeyPress from None: t=676.1027793999999, value=space, duration=0.15192860000007613>
+678.0396 	EXP 	Device response: <KeyPress from None: t=678.0307502999999, value=right, duration=None>
+678.0399 	DATA 	Keypress: right
+678.8071 	EXP 	Device response: <KeyPress from None: t=678.0307502999999, value=right, duration=0.7759937000001287>
+678.8071 	EXP 	Device response: <KeyPress from None: t=678.806744, value=space, duration=None>
+678.8076 	DATA 	Keypress: space
+678.8077 	EXP 	window1: recordFrameIntervals = False
+678.8082 	EXP 	window1: recordFrameIntervals = True
+678.9236 	EXP 	Device response: <KeyPress from None: t=678.806744, value=space, duration=0.11188610000004928>
+680.8247 	EXP 	Device response: <KeyPress from None: t=680.8226554, value=right, duration=None>
+680.8250 	DATA 	Keypress: right
+682.3427 	EXP 	Device response: <KeyPress from None: t=680.8226554, value=right, duration=1.5121374999999375>
+682.3427 	EXP 	Device response: <KeyPress from None: t=682.3347928999999, value=space, duration=None>
+682.3432 	DATA 	Keypress: space
+682.3433 	EXP 	window1: recordFrameIntervals = False
+682.3438 	EXP 	window1: recordFrameIntervals = True
+682.4260 	EXP 	Device response: <KeyPress from None: t=682.3347928999999, value=space, duration=0.08787690000013981>
+684.2951 	DATA 	Keypress: right
+684.3105 	EXP 	Device response: <KeyPress from None: t=684.2946370999998, value=right, duration=None>
+685.0445 	EXP 	Device response: <KeyPress from None: t=684.2946370999998, value=right, duration=0.7361703000001967>
+685.0446 	EXP 	Device response: <KeyPress from None: t=685.0308074, value=space, duration=None>
+685.0451 	DATA 	Keypress: space
+685.0452 	EXP 	window1: recordFrameIntervals = False
+685.0457 	EXP 	window1: recordFrameIntervals = True
+685.1277 	EXP 	Device response: <KeyPress from None: t=685.0308074, value=space, duration=0.08783509999994976>
+687.0128 	EXP 	Device response: <KeyPress from None: t=687.0066769999999, value=left, duration=None>
+687.0132 	DATA 	Keypress: left
+687.7129 	EXP 	Device response: <KeyPress from None: t=687.0066769999999, value=left, duration=0.7040711000000215>
+687.7630 	EXP 	Device response: <KeyPress from None: t=687.7506965999999, value=space, duration=None>
+687.7633 	DATA 	Keypress: space
+687.7635 	EXP 	window1: recordFrameIntervals = False
+687.7640 	EXP 	window1: recordFrameIntervals = True
+687.8632 	EXP 	Device response: <KeyPress from None: t=687.7506965999999, value=space, duration=0.10402980000009165>
+689.8353 	EXP 	Device response: <KeyPress from None: t=689.830772, value=left, duration=None>
+689.8357 	DATA 	Keypress: left
+689.8809 	EXP 	Device response: <KeyPress from None: t=689.830772, value=left, duration=0.039933899999880396>
+689.9809 	EXP 	Device response: <KeyPress from None: t=689.9747751999998, value=right, duration=None>
+689.9812 	DATA 	Keypress: right
+690.6488 	EXP 	Device response: <KeyPress from None: t=689.9747751999998, value=right, duration=0.672078600000134>
+690.7651 	EXP 	Device response: <KeyPress from None: t=690.750597, value=space, duration=None>
+690.7654 	DATA 	Keypress: space
+690.7656 	EXP 	window1: recordFrameIntervals = False
+690.7661 	EXP 	window1: recordFrameIntervals = True
+690.8652 	EXP 	Device response: <KeyPress from None: t=690.750597, value=space, duration=0.11212340000002996>
+692.6169 	EXP 	Device response: <KeyPress from None: t=692.6149005999998, value=left, duration=None>
+692.6172 	DATA 	Keypress: left
+693.1666 	EXP 	Device response: <KeyPress from None: t=692.6149005999998, value=left, duration=0.5437585000002514>
+693.2002 	EXP 	Device response: <KeyPress from None: t=693.1907715999998, value=space, duration=None>
+693.2005 	DATA 	Keypress: space
+693.2007 	EXP 	window1: recordFrameIntervals = False
+693.2012 	EXP 	window1: recordFrameIntervals = True
+693.3003 	EXP 	Device response: <KeyPress from None: t=693.1907715999998, value=space, duration=0.10386850000014647>
+695.2015 	EXP 	Device response: <KeyPress from None: t=695.198789, value=left, duration=None>
+695.2018 	DATA 	Keypress: left
+696.1022 	EXP 	Device response: <KeyPress from None: t=695.198789, value=left, duration=0.8879399999999009>
+696.1023 	EXP 	Device response: <KeyPress from None: t=696.0867289999999, value=space, duration=None>
+696.1028 	DATA 	Keypress: space
+696.1029 	EXP 	window1: recordFrameIntervals = False
+696.1034 	EXP 	window1: recordFrameIntervals = True
+696.2030 	EXP 	Device response: <KeyPress from None: t=696.0867289999999, value=space, duration=0.10408210000019835>
+697.9866 	EXP 	Device response: <KeyPress from None: t=697.9828318, value=left, duration=None>
+697.9869 	DATA 	Keypress: left
+698.3038 	EXP 	Device response: <KeyPress from None: t=697.9828318, value=left, duration=0.3119237999999882>
+698.4036 	EXP 	Device response: <KeyPress from None: t=698.3908313, value=left, duration=None>
+698.4040 	DATA 	Keypress: left
+699.4043 	EXP 	Device response: <KeyPress from None: t=698.3908313, value=left, duration=0.9999018000001456>
+699.4044 	EXP 	Device response: <KeyPress from None: t=699.3907331, value=space, duration=None>
+699.4049 	DATA 	Keypress: space
+699.4050 	EXP 	window1: recordFrameIntervals = False
+699.4055 	EXP 	window1: recordFrameIntervals = True
+699.5210 	EXP 	Device response: <KeyPress from None: t=699.3907331, value=space, duration=0.12792059999998173>
+701.3055 	EXP 	Device response: <KeyPress from None: t=701.2948534, value=right, duration=None>
+701.3059 	DATA 	Keypress: right
+701.9561 	EXP 	Device response: <KeyPress from None: t=701.9507128, value=space, duration=None>
+701.9566 	DATA 	Keypress: space
+701.9568 	EXP 	window1: recordFrameIntervals = False
+701.9573 	EXP 	window1: recordFrameIntervals = True
+701.9894 	EXP 	Device response: <KeyPress from None: t=701.2948534, value=right, duration=0.687923400000102>
+702.1063 	EXP 	Device response: <KeyPress from None: t=701.9507128, value=space, duration=0.14400710000001027>
+703.7907 	EXP 	Device response: <KeyPress from None: t=703.7828451999999, value=left, duration=None>
+703.7911 	DATA 	Keypress: left
+704.0739 	EXP 	Device response: <KeyPress from None: t=703.7828451999999, value=left, duration=0.2879775000001814>
+704.4077 	EXP 	Device response: <KeyPress from None: t=704.3988029, value=space, duration=None>
+704.4080 	DATA 	Keypress: space
+704.4082 	EXP 	window1: recordFrameIntervals = False
+704.4087 	EXP 	window1: recordFrameIntervals = True
+704.5244 	EXP 	Device response: <KeyPress from None: t=704.3988029, value=space, duration=0.11995060000009516>
+706.2267 	EXP 	Device response: <KeyPress from None: t=706.2229384999998, value=left, duration=None>
+706.2271 	DATA 	Keypress: left
+707.2263 	EXP 	Device response: <KeyPress from None: t=707.2227172, value=space, duration=None>
+707.2267 	DATA 	Keypress: space
+707.2268 	EXP 	window1: recordFrameIntervals = False
+707.2273 	EXP 	window1: recordFrameIntervals = True
+707.2762 	EXP 	Device response: <KeyPress from None: t=706.2229384999998, value=left, duration=1.0397282000001837>
+707.3766 	EXP 	Device response: <KeyPress from None: t=707.2227172, value=space, duration=0.15211479999999256>
+709.3279 	EXP 	Device response: <KeyPress from None: t=709.3267143999999, value=left, duration=None>
+709.3283 	DATA 	Keypress: left
+709.9615 	EXP 	Device response: <KeyPress from None: t=709.3267143999999, value=left, duration=0.6239869000001477>
+710.0115 	EXP 	Device response: <KeyPress from None: t=710.0067144999998, value=space, duration=None>
+710.0119 	DATA 	Keypress: space
+710.0120 	EXP 	window1: recordFrameIntervals = False
+710.0125 	EXP 	window1: recordFrameIntervals = True
+710.1118 	EXP 	Device response: <KeyPress from None: t=710.0067144999998, value=space, duration=0.09601890000027424>
+712.0796 	EXP 	Device response: <KeyPress from None: t=712.0708496, value=right, duration=None>
+712.0800 	DATA 	Keypress: right
+712.8968 	EXP 	Device response: <KeyPress from None: t=712.0708496, value=right, duration=0.8237709999999083>
+712.9134 	EXP 	Device response: <KeyPress from None: t=712.9106434999999, value=space, duration=None>
+712.9137 	DATA 	Keypress: space
+712.9138 	EXP 	window1: recordFrameIntervals = False
+713.0638 	EXP 	Device response: <KeyPress from None: t=712.9106434999999, value=space, duration=0.14410680000020193>
+756.8439 	EXP 	Device response: <KeyPress from None: t=756.8388001999999, value=space, duration=None>
+756.8441 	EXP 	window1: recordFrameIntervals = True
+756.8454 	DATA 	Keypress: space
+756.9606 	EXP 	Device response: <KeyPress from None: t=756.8388001999999, value=space, duration=0.1199643000000492>
+758.9955 	EXP 	Device response: <KeyPress from None: t=758.9828201999999, value=right, duration=None>
+758.9958 	DATA 	Keypress: right
+759.6958 	EXP 	Device response: <KeyPress from None: t=758.9828201999999, value=right, duration=0.7040016000001401>
+759.7292 	EXP 	Device response: <KeyPress from None: t=759.7268142, value=space, duration=None>
+759.7295 	DATA 	Keypress: space
+759.7296 	EXP 	window1: recordFrameIntervals = False
+759.7301 	EXP 	window1: recordFrameIntervals = True
+759.8791 	EXP 	Device response: <KeyPress from None: t=759.7268142, value=space, duration=0.1359361999998896>
+761.8443 	DATA 	Keypress: right
+761.8468 	EXP 	Device response: <KeyPress from None: t=761.8146859999999, value=right, duration=None>
+763.0647 	EXP 	Device response: <KeyPress from None: t=761.8146859999999, value=right, duration=1.2479315000001066>
+763.0980 	EXP 	Device response: <KeyPress from None: t=763.0946864, value=space, duration=None>
+763.0983 	DATA 	Keypress: space
+763.0984 	EXP 	window1: recordFrameIntervals = False
+763.0989 	EXP 	window1: recordFrameIntervals = True
+763.2147 	EXP 	Device response: <KeyPress from None: t=763.0946864, value=space, duration=0.11203219999998737>
+764.9663 	EXP 	Device response: <KeyPress from None: t=764.9507564999999, value=right, duration=None>
+764.9666 	DATA 	Keypress: right
+766.0836 	EXP 	Device response: <KeyPress from None: t=764.9507564999999, value=right, duration=1.1200446000000852>
+766.1176 	EXP 	Device response: <KeyPress from None: t=766.1106924999999, value=space, duration=None>
+766.1180 	DATA 	Keypress: space
+766.1182 	EXP 	window1: recordFrameIntervals = False
+766.1186 	EXP 	window1: recordFrameIntervals = True
+766.2167 	EXP 	Device response: <KeyPress from None: t=766.1106924999999, value=space, duration=0.09599000000008573>
+767.9682 	EXP 	Device response: <KeyPress from None: t=767.9588262999998, value=left, duration=None>
+767.9685 	DATA 	Keypress: left
+768.5186 	EXP 	Device response: <KeyPress from None: t=767.9588262999998, value=left, duration=0.551916900000208>
+768.5686 	EXP 	Device response: <KeyPress from None: t=768.566777, value=space, duration=None>
+768.5689 	DATA 	Keypress: space
+768.5690 	EXP 	window1: recordFrameIntervals = False
+768.5695 	EXP 	window1: recordFrameIntervals = True
+768.6520 	EXP 	Device response: <KeyPress from None: t=768.566777, value=space, duration=0.079970699999933>
+770.6713 	DATA 	Keypress: left
+770.6866 	EXP 	Device response: <KeyPress from None: t=770.6706875, value=left, duration=None>
+771.2874 	EXP 	Device response: <KeyPress from None: t=770.6706875, value=left, duration=0.6161413999998899>
+771.2874 	EXP 	Device response: <KeyPress from None: t=771.2868288999998, value=space, duration=None>
+771.2880 	DATA 	Keypress: space
+771.2882 	EXP 	window1: recordFrameIntervals = False
+771.2886 	EXP 	window1: recordFrameIntervals = True
+771.3874 	EXP 	Device response: <KeyPress from None: t=771.2868288999998, value=space, duration=0.08792880000015657>
+773.2053 	EXP 	Device response: <KeyPress from None: t=773.1907288, value=right, duration=None>
+773.2057 	DATA 	Keypress: right
+774.3393 	EXP 	Device response: <KeyPress from None: t=774.3347460999998, value=space, duration=None>
+774.3396 	DATA 	Keypress: space
+774.3397 	EXP 	window1: recordFrameIntervals = False
+774.3402 	EXP 	window1: recordFrameIntervals = True
+774.3893 	EXP 	Device response: <KeyPress from None: t=773.1907288, value=right, duration=1.1840024999999628>
+774.4397 	EXP 	Device response: <KeyPress from None: t=774.3347460999998, value=space, duration=0.10389550000019199>
+776.0247 	EXP 	Device response: <KeyPress from None: t=776.0148721999999, value=left, duration=None>
+776.0250 	DATA 	Keypress: left
+776.5409 	EXP 	Device response: <KeyPress from None: t=776.0148721999999, value=left, duration=0.5198598000000061>
+776.5909 	EXP 	Device response: <KeyPress from None: t=776.5827459999998, value=space, duration=None>
+776.5912 	DATA 	Keypress: space
+776.5914 	EXP 	window1: recordFrameIntervals = False
+776.5919 	EXP 	window1: recordFrameIntervals = True
+776.6742 	EXP 	Device response: <KeyPress from None: t=776.5827459999998, value=space, duration=0.07997620000020333>
+778.2419 	EXP 	Device response: <KeyPress from None: t=778.2308317, value=right, duration=None>
+778.2422 	DATA 	Keypress: right
+778.9090 	EXP 	Device response: <KeyPress from None: t=778.2308317, value=right, duration=0.6718793000000574>
+778.9424 	EXP 	Device response: <KeyPress from None: t=778.9346673, value=space, duration=None>
+778.9427 	DATA 	Keypress: space
+778.9428 	EXP 	window1: recordFrameIntervals = False
+778.9433 	EXP 	window1: recordFrameIntervals = True
+779.0424 	EXP 	Device response: <KeyPress from None: t=778.9346673, value=space, duration=0.09606569999988324>
+781.2107 	EXP 	Device response: <KeyPress from None: t=781.2069055, value=left, duration=None>
+781.2110 	DATA 	Keypress: left
+781.6776 	EXP 	Device response: <KeyPress from None: t=781.2069055, value=left, duration=0.4638802000000055>
+781.7110 	EXP 	Device response: <KeyPress from None: t=781.7107278999999, value=space, duration=None>
+781.7114 	DATA 	Keypress: space
+781.7115 	EXP 	window1: recordFrameIntervals = False
+781.7120 	EXP 	window1: recordFrameIntervals = True
+781.7944 	EXP 	Device response: <KeyPress from None: t=781.7107278999999, value=space, duration=0.08005299999996396>
+783.6806 	EXP 	Device response: <KeyPress from None: t=783.6789581999999, value=left, duration=None>
+783.6809 	DATA 	Keypress: left
+784.2630 	EXP 	Device response: <KeyPress from None: t=783.6789581999999, value=left, duration=0.5836964000000648>
+784.2967 	EXP 	Device response: <KeyPress from None: t=784.2948207, value=space, duration=None>
+784.2970 	DATA 	Keypress: space
+784.2971 	EXP 	window1: recordFrameIntervals = False
+784.2981 	EXP 	window1: units = 'height'
+791.3626 	EXP 	Created calibrationTarget = ShapeStim(__class__=<class 'psychopy.visual.shape.ShapeStim'>, anchor=('center', 'center'), autoDraw=False, autoLog=True, closeShape=True, color=method-wrapper(...), colorSpace='rgb', contrast=None, depth=0, draggable=False, fillColor=array([0, 0, 0]), fillColorSpace='rgb', fillRGB=array([0, 0, 0]), interpolate=True, lineColor=array([-1., -1., -1.]), lineColorSpace='rgb', lineRGB=array([-1, -1, -1]), lineWidth=2.0, name='calibrationTarget', opacity=1.0, ori=0.0, pos=array([0., 0.]), size=array([0.02, 0.02]), units='height', vertices=ndarray(...), win=Window(...), windingRule=None)
+791.3696 	EXP 	Created calibrationTargetInner = ShapeStim(__class__=<class 'psychopy.visual.shape.ShapeStim'>, anchor=('center', 'center'), autoDraw=False, autoLog=True, closeShape=True, color=method-wrapper(...), colorSpace='rgb', contrast=None, depth=0, draggable=False, fillColor=array([-1.        ,  0.00392157, -1.        ]), fillColorSpace='rgb', fillRGB=array([-1.        ,  0.00392157, -1.        ]), interpolate=True, lineColor=array([-1., -1., -1.]), lineColorSpace='rgb', lineRGB=array([-1, -1, -1]), lineWidth=2.0, name='calibrationTargetInner', opacity=1.0, ori=0.0, pos=array([0., 0.]), size=array([0.007, 0.007]), units='height', vertices=ndarray(...), win=Window(...), windingRule=None)
+1233.1037 	DATA 	Keypress: space
+1233.1067 	DATA 	Keypress: left
+1233.1074 	DATA 	Keypress: left
+1233.1090 	DATA 	Keypress: space
+1233.1096 	DATA 	Keypress: space
+1233.1100 	DATA 	Keypress: space
+1233.1104 	DATA 	Keypress: space
+1233.1111 	DATA 	Keypress: space
+1233.1117 	DATA 	Keypress: space
+1233.1121 	DATA 	Keypress: space
+1233.1125 	DATA 	Keypress: space
+1233.1129 	DATA 	Keypress: space
+1233.1291 	WARNING 	EyeLink calibration did not complete: EyeLink calibration did not complete successfully: {'message': 'validation_result: 0.67 -21.56 -0.27', 'result': 1000}
+1270.9153 	EXP 	Device response: <KeyPress from None: t=1270.9120902999998, value=r, duration=None>
+1270.9231 	EXP 	Created calibrationTarget = ShapeStim(__class__=<class 'psychopy.visual.shape.ShapeStim'>, anchor=('center', 'center'), autoDraw=False, autoLog=True, closeShape=True, color=method-wrapper(...), colorSpace='rgb', contrast=None, depth=0, draggable=False, fillColor=array([0, 0, 0]), fillColorSpace='rgb', fillRGB=array([0, 0, 0]), interpolate=True, lineColor=array([-1., -1., -1.]), lineColorSpace='rgb', lineRGB=array([-1, -1, -1]), lineWidth=2.0, name='calibrationTarget', opacity=1.0, ori=0.0, pos=array([0., 0.]), size=array([0.02, 0.02]), units='height', vertices=ndarray(...), win=Window(...), windingRule=None)
+1270.9301 	EXP 	Created calibrationTargetInner = ShapeStim(__class__=<class 'psychopy.visual.shape.ShapeStim'>, anchor=('center', 'center'), autoDraw=False, autoLog=True, closeShape=True, color=method-wrapper(...), colorSpace='rgb', contrast=None, depth=0, draggable=False, fillColor=array([-1.        ,  0.00392157, -1.        ]), fillColorSpace='rgb', fillRGB=array([-1.        ,  0.00392157, -1.        ]), interpolate=True, lineColor=array([-1., -1., -1.]), lineColorSpace='rgb', lineRGB=array([-1, -1, -1]), lineWidth=2.0, name='calibrationTargetInner', opacity=1.0, ori=0.0, pos=array([0., 0.]), size=array([0.007, 0.007]), units='height', vertices=ndarray(...), win=Window(...), windingRule=None)
+2487.5404 	DATA 	Keypress: r
+2487.5740 	WARNING 	EyeLink calibration did not complete: EyeLink calibration did not complete successfully: {'message': 'validation_result: 0.50 -14.08 7.53', 'result': 1000}
+2496.4804 	EXP 	Device response: <KeyPress from None: t=2496.4719854, value=r, duration=None>
+2496.4878 	EXP 	Created calibrationTarget = ShapeStim(__class__=<class 'psychopy.visual.shape.ShapeStim'>, anchor=('center', 'center'), autoDraw=False, autoLog=True, closeShape=True, color=method-wrapper(...), colorSpace='rgb', contrast=None, depth=0, draggable=False, fillColor=array([0, 0, 0]), fillColorSpace='rgb', fillRGB=array([0, 0, 0]), interpolate=True, lineColor=array([-1., -1., -1.]), lineColorSpace='rgb', lineRGB=array([-1, -1, -1]), lineWidth=2.0, name='calibrationTarget', opacity=1.0, ori=0.0, pos=array([0., 0.]), size=array([0.02, 0.02]), units='height', vertices=ndarray(...), win=Window(...), windingRule=None)
+2496.4948 	EXP 	Created calibrationTargetInner = ShapeStim(__class__=<class 'psychopy.visual.shape.ShapeStim'>, anchor=('center', 'center'), autoDraw=False, autoLog=True, closeShape=True, color=method-wrapper(...), colorSpace='rgb', contrast=None, depth=0, draggable=False, fillColor=array([-1.        ,  0.00392157, -1.        ]), fillColorSpace='rgb', fillRGB=array([-1.        ,  0.00392157, -1.        ]), interpolate=True, lineColor=array([-1., -1., -1.]), lineColorSpace='rgb', lineRGB=array([-1, -1, -1]), lineWidth=2.0, name='calibrationTargetInner', opacity=1.0, ori=0.0, pos=array([0., 0.]), size=array([0.007, 0.007]), units='height', vertices=ndarray(...), win=Window(...), windingRule=None)
+2637.7432 	DATA 	Keypress: r
+2637.7702 	WARNING 	EyeLink calibration did not complete: EyeLink calibration did not complete successfully: {'message': 'validation_result: 0.86 -20.46 3.84', 'result': 1000}
+2643.6490 	EXP 	Device response: <KeyPress from None: t=2643.6398143, value=escape, duration=None>
+2643.6490 	WARNING 	Experiment stopped by Escape.
+2646.2010 	ERROR 	EyeLink acquisition needs attention. See C:\Users\EEG Lab 0\Documents\Yoru_dimension_weighting_eyetracking\data\003_dimension_weighting_20261203_145105_362597_eyelink\acquisition_report.json
+2646.2011 	EXP 	window1: recordFrameIntervals = False
+2646.2564 	WARNING 	Stopping key buffers but this could be dangerous ifother keyboards rely on the same.
