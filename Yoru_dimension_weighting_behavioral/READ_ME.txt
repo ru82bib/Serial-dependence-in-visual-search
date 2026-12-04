@@ -1,5 +1,5 @@
 YORU DIMENSION WEIGHTING — BEHAVIORAL
-Revision: 2026-12-03-arrow-speed-110-behavioral
+Revision: 2026-12-04-default-1920x1200-behavioral
 
 RUN THE EXPERIMENT
 
@@ -24,7 +24,7 @@ the TRIANGLE." with the assigned outline and a bar rotation illustration
 before the first practice trial.
 
 The Coder dialog exposes screen choice and monitor dimensions. The lab defaults
-match WP1: fullscreen 1024 × 768, screen index 0, monitor width 52.2 cm and
+are fullscreen 1920 × 1200, screen index 0, monitor width 52.2 cm and
 viewing distance 60 cm. Screen index 0 selects the first display. The launchers
 measure refresh and save both the display geometry and effective refresh in the
 trial plan.
@@ -38,7 +38,8 @@ its distractor type, and its first trial shows the distractor. The eight
 108-trial main blocks then alternate SD and DD, with seven breaks between
 them. Odd IDs
 start with SD, and even IDs start with DD. Each main block has 54 present
-and 54 absent distractors. There are 890 trials in total.
+and 54 absent distractors. There are 890 trials in total. Each break shows
+the number of main blocks completed, and the final screen confirms 8 of 8.
 
 Participants find their assigned target shape in an array of 8 items and
 reproduce its bar angle with the Left and Right arrow keys. Left turns the
@@ -49,7 +50,7 @@ green shape is the distractor. In DD, the distractor is a red circle.
 
 Each trial uses a 500–800 ms scheduled fixation, a 800 ms search display
 and a 200 ms blank, followed by reproduction. The response deadline is
-3 seconds from the first display flip of the reproduction bar. The bar starts
+4 seconds from the first display flip of the reproduction bar. The bar starts
 at least 20° from the target, with either direction of adjustment equally
 likely. Space confirms the last displayed angle. Timeouts show “too slow” for
 500 ms. In practice, responses with axial error greater than 50° show

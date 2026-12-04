@@ -22,7 +22,7 @@ class SimulatedWindow:
     def __init__(self, hz=120):
         self.refresh = hz
         self.monitorFramePeriod = 1 / 60
-        self.size = self.frameBufferSize = (1024, 768)
+        self.size = self.frameBufferSize = (1920, 1200)
         self._isFullScr = True
         self.screen = 0
         self.monitor = Mock(name='monitor')
@@ -101,8 +101,8 @@ class ControllerTests(unittest.TestCase):
                                    TextStim=SimulatedStimulus),
         )
         units = SimpleNamespace(
-            deg2pix=lambda angle, monitor: angle * 20.545,
-            pix2deg=lambda pixels, monitor: pixels / 20.545,
+            deg2pix=lambda angle, monitor: angle * 38.521875,
+            pix2deg=lambda pixels, monitor: pixels / 38.521875,
         )
         stack.enter_context(patch.dict(sys.modules, {
             'psychopy': self.psychopy, 'psychopy.hardware': SimpleNamespace(keyboard=Mock()),
@@ -221,7 +221,7 @@ class ControllerTests(unittest.TestCase):
         draw_response.assert_called_once_with()
         self.assertAlmostEqual(self.window.monitorFramePeriod, 1 / 120)
         self.assertAlmostEqual(self.window.refreshThreshold, 1.2 / 120)
-        self.assertAlmostEqual(controller.textures['visible_bar_stroke_px'], 2.8763)
+        self.assertAlmostEqual(controller.textures['visible_bar_stroke_px'], 5.3930625)
         stages, completed = Counter(), Counter()
         practice_starts, main_starts, break_trials = [], [], []
         practice_presence = Counter()
@@ -230,6 +230,9 @@ class ControllerTests(unittest.TestCase):
             stages[controller.stage] += 1
             if controller.stage == 'practice_instructions':
                 self.assertIn('Color practice.', controller.message.text)
+            if controller.stage == 'break':
+                completed_block = controller.trial['block'] - 1
+                self.assertIn(f'Block {completed_block} of 8 complete.', controller.message.text)
             for _ in range(800):
                 if (index % 11 != 0 and controller.stage == 'response'
                         and 'response_onset' in controller.times):
@@ -264,7 +267,7 @@ class ControllerTests(unittest.TestCase):
             if row['break_before_trial']:
                 break_trials.append(row['trial_number'])
             self.assertAlmostEqual(row['search_duration_actual'], 0.8)
-            self.assertEqual(row['response_limit_seconds'], 3.0)
+            self.assertEqual(row['response_limit_seconds'], 4.0)
             self.assertAlmostEqual(row['blank_duration_actual'], .2)
             self.assertEqual(row['lag1_valid'], row['planned_lag1_valid'])
             self.assertEqual(row['lag1_distractor_difference'], row['planned_lag1_distractor_difference'])
@@ -292,6 +295,8 @@ class ControllerTests(unittest.TestCase):
         })
         self.assertEqual(main_starts, list(zip(range(27, 890, 108), ('SD', 'DD') * 4)))
         self.assertEqual(break_trials, list(range(135, 890, 108)))
+        controller.start_end()
+        self.assertIn('Block 8 of 8 complete.', controller.message.text)
         self.assertEqual(controller.completed_trials, 890)
 
     def test_spatial_quotas_and_distances_are_realized(self):
@@ -419,7 +424,7 @@ class ControllerTests(unittest.TestCase):
         self.assertAlmostEqual(controller.response_angle, (original + 55) % 180)
 
     def test_held_space_requires_fresh_press_and_deadline_uses_event_time(self):
-        for press_rt, valid in ((2.0, True), (2.999, True), (3.0, False), (3.001, False)):
+        for press_rt, valid in ((3.0, True), (3.999, True), (4.0, False), (4.001, False)):
             with self.subTest(press_rt=press_rt):
                 controller = self.controller()
                 self.window.key_event(True)
@@ -431,7 +436,7 @@ class ControllerTests(unittest.TestCase):
                 self.window.now = onset + press_rt
                 self.window.key_event(True)
                 self.window.key_event(False)
-                self.window.now = onset + 3.01
+                self.window.now = onset + 4.01
                 controller.trial_frame()
                 self.assertEqual(controller.response_valid, valid)
                 self.assertEqual(controller.response_timed_out, not valid)
@@ -478,7 +483,7 @@ class LauncherTests(unittest.TestCase):
             stem = Path(psychopy.data.ExperimentHandler.call_args.kwargs['dataFileName'])
             self.assertEqual(stem.parent, Path(output) / 'data_behavioral')
         self.assertNotIn('eye_tracker', dialog.call_args.args[0])
-        self.assertEqual(psychopy.visual.Window.call_args.kwargs['size'], (1024, 768))
+        self.assertEqual(psychopy.visual.Window.call_args.kwargs['size'], (1920, 1200))
         monitor.setWidth.assert_called_once_with(52.2)
         monitor.setDistance.assert_called_once_with(60.0)
         experiment.nextEntry.assert_called_once()

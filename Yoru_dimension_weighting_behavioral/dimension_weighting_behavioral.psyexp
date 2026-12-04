@@ -25,7 +25,7 @@
     <Param val="False" valType="bool" updates="None" name="Show mouse" />
     <Param val="deg" valType="str" updates="None" name="Units" />
     <Param val="" valType="str" updates="None" name="Use version" />
-    <Param val="[1024, 768]" valType="list" updates="None" name="Window size (pixels)" />
+    <Param val="[1920, 1200]" valType="list" updates="None" name="Window size (pixels)" />
     <Param val="none" valType="str" updates="None" name="backgroundFit" />
     <Param val="" valType="str" updates="None" name="backgroundImg" />
     <Param val="avg" valType="str" updates="None" name="blendMode" />
