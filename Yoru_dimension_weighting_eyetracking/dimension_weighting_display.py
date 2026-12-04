@@ -3,7 +3,7 @@
 import math
 
 LAB_MONITOR = 'testMonitor'
-LAB_SIZE_PX = (1024, 768)
+LAB_SIZE_PX = (1920, 1200)
 LAB_WIDTH_CM = 52.2
 LAB_DISTANCE_CM = 60.0
 

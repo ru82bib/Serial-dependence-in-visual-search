@@ -1,5 +1,5 @@
 MAIN PARAMETERS - PRACTICE, KEYBOARD RESPONSE AND PNG STIMULI
-Revision: 2026-12-03-arrow-speed-110-eyelink
+Revision: 2026-12-04-default-1920x1200-eyelink
 
 Main trials                   864 (8 blocks x 108)
 Practice trials               26 upfront: 16 in the starting context, 10 in the other
@@ -25,7 +25,7 @@ EyeLink fixation control      Main only, then 200 ms continuous gaze within 3 de
 Search / blank                800 ms / 200 ms
 Reproduction                  Left/Right arrow keys to rotate; Space to confirm
 Response-bar length           1.35 deg (item bars 0.9 deg); both use the same stroke width
-Response deadline             3000 ms from response-bar onset
+Response deadline             4000 ms from response-bar onset
 Timeout feedback              Red "too slow" for 500 ms, then next trial
 Practice error feedback       Red "wrong" for 500 ms when axial error exceeds 50 deg
 PNG stimuli                   Bars and all outlines use calibrated PNG textures
@@ -34,7 +34,7 @@ Initial response orientation  Random start at least 20 degrees from the target (
 Breaks                        Seven; after each 108 completed trials except the last block
 Accuracy feedback in main     None; timeout feedback remains active
 Eye tracking                  Select dummy or EyeLink 1000, right eye at 500 Hz
-Lab display                   Fullscreen 1024 x 768, 52.2 cm width, 60 cm viewing distance
+Lab display                   Fullscreen 1920 x 1200, 52.2 cm width, 60 cm viewing distance
 Display geometry              Ring radius 5.0 deg; outline height 2.0 deg; bars 0.9 deg
 Stimulus colors               PsychoPy rgb background [0,0,0], green [-.2,.7,-.2], red [1,-1,-1]
 
@@ -188,7 +188,7 @@ candidates, and pairs compared.
 TIMING, RESPONSE AND APPEARANCE
 
 Random 500-800 ms fixation -> EyeLink gaze hold when applicable -> 800 ms
-search -> 200 ms blank -> central reproduction with a 3000-ms response
+search -> 200 ms blank -> central reproduction with a 4000-ms response
 limit. The limit starts at the response bar's first display flip. Pyglet
 timestamps a fresh Space press when it dispatches the event. Dispatch
 timestamps at or after the deadline are rejected. A
@@ -225,7 +225,7 @@ Only practice trials receive accuracy feedback. For a confirmed response:
 If error exceeds 50 degrees, red "wrong" appears for 500 ms. Exactly 50 degrees
 is allowed. Smaller errors receive no correctness message. A timeout receives
 only "too slow", not "wrong". Main trials have no accuracy feedback; their
-3000-ms deadline and "too slow" message remain active.
+4000-ms deadline and "too slow" message remain active.
 
 INSTRUCTION TEXT
 
@@ -251,7 +251,7 @@ Each visible outline is 2.0 degrees tall in the default upright display,
 including the stroke. The 0.9-degree search bar fits at every bar angle.
 Ring radius is 5.0 deg and adjacent centers are 3.8268 deg apart.
 All search outlines and internal/response bars share a stroke capped at
-0.14 degrees and 8 pixels. The angular cap gives approximately 2.88 pixels at
+0.14 degrees and 8 pixels. The angular cap gives approximately 5.39 pixels at
 the default lab geometry and leaves clearance between adjacent shapes.
 White bars/fixation use RGB [1,1,1]. The measured refresh updates both the flip
 prediction and dropped-frame threshold. The trial plan saves the requested
@@ -294,7 +294,8 @@ EDF messages use tracker time at message receipt. Inspect the acquisition
 report after a lab run for EDF, eye samples and experiment messages.
 
 Break message:
-feel free to take a break at this point. continue by pressing space bar
+Block N of 8 complete. Take a break. Press Space to continue.
+The completion screen confirms block 8 of 8.
 
 SAVED DATA AND OFFLINE INSPECTION
 
@@ -360,7 +361,7 @@ A full 890-trial controller simulation checks both practice blocks, the
 practice-to-main transition, seven main-block breaks, 856 main within-block
 histories, bar orientations, keyboard rotation,
 PNG sizing, confirmed responses, timeouts and feedback. Focused checks exercise
-Space presses immediately before, exactly at and after the 3000-ms deadline, the
+Space presses immediately before, exactly at and after the 4000-ms deadline, the
 50-degree practice boundary, timeout history, and tap/hold rotation.
 PNG checks verify visible bar lengths/strokes on three monitor profiles and
 circle continuity at 3,600 angular samples.

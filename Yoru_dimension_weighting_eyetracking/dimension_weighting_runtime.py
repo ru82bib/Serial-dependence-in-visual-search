@@ -31,7 +31,8 @@ else:
 TRIALS_PER_BLOCK = 108
 BLOCKS_PER_CONTEXT = 4
 PRESENT_PER_BLOCK = 54
-TOTAL_TRIALS = 2 * BLOCKS_PER_CONTEXT * TRIALS_PER_BLOCK
+TOTAL_BLOCKS = 2 * BLOCKS_PER_CONTEXT
+TOTAL_TRIALS = TOTAL_BLOCKS * TRIALS_PER_BLOCK
 PRACTICE_TRIALS_PER_BLOCK = (16, 10)
 PRACTICE_BLOCKS = len(PRACTICE_TRIALS_PER_BLOCK)
 TOTAL_PRACTICE_TRIALS = sum(PRACTICE_TRIALS_PER_BLOCK)
@@ -45,7 +46,7 @@ ROTATE_ITEM_OUTLINES = False
 OUTLINE_ROTATION_STEP_DEG = 5
 OUTLINE_ROTATIONS = tuple(range(0, 360, OUTLINE_ROTATION_STEP_DEG))
 N_ITEMS = 8
-EXPERIMENT_REVISION = '2026-12-03-arrow-speed-110-eyelink'
+EXPERIMENT_REVISION = '2026-12-04-default-1920x1200-eyelink'
 # The PDF specifies qualitative limits; these are explicit implementation defaults.
 MAX_SEQUENCE_ATTEMPTS = 10000  # Per context; never silently relax acceptance.
 SEQUENCE_CRITERIA = {
@@ -69,7 +70,7 @@ FIXATION_MIN_SECONDS = 0.5
 FIXATION_MAX_SECONDS = 0.8
 SEARCH_SECONDS = 0.8
 BLANK_SECONDS = 0.2
-RESPONSE_LIMIT_SECONDS = 3.0
+RESPONSE_LIMIT_SECONDS = 4.0
 RESPONSE_START_MIN_SEPARATION_DEG = 20.0
 FEEDBACK_SECONDS = 0.5
 PRACTICE_ERROR_LIMIT_DEG = 50.0
@@ -93,10 +94,8 @@ BACKGROUND_RGB = (0.0, 0.0, 0.0)
 GREEN_RGB = (-0.2, 0.7, -0.2)
 RED_RGB = (1.0, -1.0, -1.0)
 BAR_RGB = (1.0, 1.0, 1.0)
-BREAK_TEXT = (
-    'feel free to take a break at this point. '
-    'continue by pressing space bar'
-)
+BLOCK_PROGRESS_TEXT = 'Block {completed} of {total} complete.'
+BREAK_TEXT = '\n\nTake a break. Press Space to continue.'
 INSTRUCTIONS = (
     'Find your target and remember the angle of the bar inside it. '
     'Use the Left and Right arrow keys to turn the response bar. '
@@ -660,7 +659,8 @@ class ExperimentController:
         if self.tracker:
             self.tracker.send('RUN_COMPLETE')
             self.tracker.stop_recording()
-        self._message_start('The experiment is complete. Thank you.\n\nPress the space bar to finish.')
+        progress = BLOCK_PROGRESS_TEXT.format(completed=TOTAL_BLOCKS, total=TOTAL_BLOCKS)
+        self._message_start(progress + '\n\nThe experiment is complete. Thank you.\n\nPress Space to finish.')
 
     def end_frame(self):
         return self._message_frame()
@@ -708,7 +708,10 @@ class ExperimentController:
                 self._message_start(self.practice_instructions[context] + START_CUE)
             else:
                 self.stage = 'break'
-                self._message_start(BREAK_TEXT)
+                progress = BLOCK_PROGRESS_TEXT.format(
+                    completed=self.trial['block'] - 1, total=TOTAL_BLOCKS
+                )
+                self._message_start(progress + BREAK_TEXT)
         else:
             self._start_phase('fixation')
 
