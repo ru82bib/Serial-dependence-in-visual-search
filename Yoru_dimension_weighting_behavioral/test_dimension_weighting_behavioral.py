@@ -22,7 +22,7 @@ class SimulatedWindow:
     def __init__(self, hz=120):
         self.refresh = hz
         self.monitorFramePeriod = 1 / 60
-        self.size = self.frameBufferSize = (1920, 1200)
+        self.size = self.frameBufferSize = (1680, 1050)
         self._isFullScr = True
         self.screen = 0
         self.monitor = Mock(name='monitor')
@@ -101,8 +101,8 @@ class ControllerTests(unittest.TestCase):
                                    TextStim=SimulatedStimulus),
         )
         units = SimpleNamespace(
-            deg2pix=lambda angle, monitor: angle * 38.521875,
-            pix2deg=lambda pixels, monitor: pixels / 38.521875,
+            deg2pix=lambda angle, monitor: angle * 37.138436,
+            pix2deg=lambda pixels, monitor: pixels / 37.138436,
         )
         stack.enter_context(patch.dict(sys.modules, {
             'psychopy': self.psychopy, 'psychopy.hardware': SimpleNamespace(keyboard=Mock()),
@@ -221,7 +221,7 @@ class ControllerTests(unittest.TestCase):
         draw_response.assert_called_once_with()
         self.assertAlmostEqual(self.window.monitorFramePeriod, 1 / 120)
         self.assertAlmostEqual(self.window.refreshThreshold, 1.2 / 120)
-        self.assertAlmostEqual(controller.textures['visible_bar_stroke_px'], 5.3930625)
+        self.assertAlmostEqual(controller.textures['visible_bar_stroke_px'], 5.19938104)
         stages, completed = Counter(), Counter()
         practice_starts, main_starts, break_trials = [], [], []
         practice_presence = Counter()
@@ -483,8 +483,8 @@ class LauncherTests(unittest.TestCase):
             stem = Path(psychopy.data.ExperimentHandler.call_args.kwargs['dataFileName'])
             self.assertEqual(stem.parent, Path(output) / 'data_behavioral')
         self.assertNotIn('eye_tracker', dialog.call_args.args[0])
-        self.assertEqual(psychopy.visual.Window.call_args.kwargs['size'], (1920, 1200))
-        monitor.setWidth.assert_called_once_with(52.2)
+        self.assertEqual(psychopy.visual.Window.call_args.kwargs['size'], (1680, 1050))
+        monitor.setWidth.assert_called_once_with(47.376)
         monitor.setDistance.assert_called_once_with(60.0)
         experiment.nextEntry.assert_called_once()
         experiment.saveAsWideText.assert_called_once_with(str(stem) + '.csv', delim='auto')

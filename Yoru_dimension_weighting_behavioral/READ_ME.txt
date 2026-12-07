@@ -1,5 +1,5 @@
 YORU DIMENSION WEIGHTING — BEHAVIORAL
-Revision: 2026-12-04-default-1920x1200-behavioral
+Revision: 2026-12-07-samsung-s22e450bw-behavioral
 
 RUN THE EXPERIMENT
 
@@ -24,8 +24,8 @@ the TRIANGLE." with the assigned outline and a bar rotation illustration
 before the first practice trial.
 
 The Coder dialog exposes screen choice and monitor dimensions. The lab defaults
-are fullscreen 1920 × 1200, screen index 0, monitor width 52.2 cm and
-viewing distance 60 cm. Screen index 0 selects the first display. The launchers
+are for the Samsung S22E450BW: fullscreen 1680 × 1050, screen index 0,
+active panel width 47.376 cm and viewing distance 60 cm. Screen index 0 selects the first display. The launchers
 measure refresh and save both the display geometry and effective refresh in the
 trial plan.
 

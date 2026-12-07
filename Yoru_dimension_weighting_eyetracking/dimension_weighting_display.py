@@ -3,8 +3,9 @@
 import math
 
 LAB_MONITOR = 'testMonitor'
-LAB_SIZE_PX = (1920, 1200)
-LAB_WIDTH_CM = 52.2
+# Samsung S22E450BW native mode and active panel width (excluding bezel).
+LAB_SIZE_PX = (1680, 1050)
+LAB_WIDTH_CM = 47.376
 LAB_DISTANCE_CM = 60.0
 
 

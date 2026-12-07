@@ -1,7 +1,7 @@
 {
   "participant": "001",
   "seed": 123,
-  "experiment_revision": "2026-12-04-default-1920x1200-behavioral",
+  "experiment_revision": "2026-12-07-samsung-s22e450bw-behavioral",
   "initial_response_min_separation_deg": 20.0,
   "outline_height_deg": 2.0,
   "rotate_item_outlines": false,

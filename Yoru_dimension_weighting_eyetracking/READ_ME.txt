@@ -1,5 +1,5 @@
 MAIN PARAMETERS - PRACTICE, KEYBOARD RESPONSE AND PNG STIMULI
-Revision: 2026-12-04-default-1920x1200-eyelink
+Revision: 2026-12-07-samsung-s22e450bw-eyelink
 
 Main trials                   864 (8 blocks x 108)
 Practice trials               26 upfront: 16 in the starting context, 10 in the other
@@ -34,7 +34,7 @@ Initial response orientation  Random start at least 20 degrees from the target (
 Breaks                        Seven; after each 108 completed trials except the last block
 Accuracy feedback in main     None; timeout feedback remains active
 Eye tracking                  Select dummy or EyeLink 1000, right eye at 500 Hz
-Lab display                   Fullscreen 1920 x 1200, 52.2 cm width, 60 cm viewing distance
+Lab display                   Samsung S22E450BW, fullscreen 1680 x 1050, 47.376 cm active width, 60 cm viewing distance
 Display geometry              Ring radius 5.0 deg; outline height 2.0 deg; bars 0.9 deg
 Stimulus colors               PsychoPy rgb background [0,0,0], green [-.2,.7,-.2], red [1,-1,-1]
 
@@ -251,7 +251,7 @@ Each visible outline is 2.0 degrees tall in the default upright display,
 including the stroke. The 0.9-degree search bar fits at every bar angle.
 Ring radius is 5.0 deg and adjacent centers are 3.8268 deg apart.
 All search outlines and internal/response bars share a stroke capped at
-0.14 degrees and 8 pixels. The angular cap gives approximately 5.39 pixels at
+0.14 degrees and 8 pixels. The angular cap gives approximately 5.20 pixels at
 the default lab geometry and leaves clearance between adjacent shapes.
 White bars/fixation use RGB [1,1,1]. The measured refresh updates both the flip
 prediction and dropped-frame threshold. The trial plan saves the requested

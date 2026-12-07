@@ -38,7 +38,7 @@ ROTATE_ITEM_OUTLINES = False
 OUTLINE_ROTATION_STEP_DEG = 5
 OUTLINE_ROTATIONS = tuple(range(0, 360, OUTLINE_ROTATION_STEP_DEG))
 N_ITEMS = 8
-EXPERIMENT_REVISION = '2026-12-04-default-1920x1200-behavioral'
+EXPERIMENT_REVISION = '2026-12-07-samsung-s22e450bw-behavioral'
 # The PDF specifies qualitative limits; these are explicit implementation defaults.
 MAX_SEQUENCE_ATTEMPTS = 10000  # Per context; never silently relax acceptance.
 SEQUENCE_CRITERIA = {

@@ -20,7 +20,7 @@ class SimulatedWindow:
     def __init__(self, hz=120):
         self.refresh = hz
         self.monitorFramePeriod = 1 / 60
-        self.size = self.frameBufferSize = (1920, 1200)
+        self.size = self.frameBufferSize = (1680, 1050)
         self._isFullScr = True
         self.screen = 0
         self.monitor = Mock(name='monitor')
@@ -99,8 +99,8 @@ class ControllerTests(unittest.TestCase):
                                    TextStim=SimulatedStimulus),
         )
         units = SimpleNamespace(
-            deg2pix=lambda angle, monitor: angle * 38.521875,
-            pix2deg=lambda pixels, monitor: pixels / 38.521875,
+            deg2pix=lambda angle, monitor: angle * 37.138436,
+            pix2deg=lambda pixels, monitor: pixels / 37.138436,
         )
         stack.enter_context(patch.dict(sys.modules, {
             'psychopy': self.psychopy, 'psychopy.hardware': SimpleNamespace(keyboard=Mock()),
@@ -225,7 +225,7 @@ class ControllerTests(unittest.TestCase):
         draw_response.assert_called_once_with()
         self.assertAlmostEqual(self.window.monitorFramePeriod, 1 / 120)
         self.assertAlmostEqual(self.window.refreshThreshold, 1.2 / 120)
-        self.assertAlmostEqual(controller.textures['visible_bar_stroke_px'], 5.3930625)
+        self.assertAlmostEqual(controller.textures['visible_bar_stroke_px'], 5.19938104)
         stages, completed = Counter(), Counter()
         practice_starts, main_starts, break_trials = [], [], []
         practice_presence = Counter()
@@ -397,7 +397,7 @@ class ControllerTests(unittest.TestCase):
                 self.controller(eye_tracker='eyelink')
             self.assertEqual(self.controller().display['refresh_source'], 'window_estimate')
         controller = self.controller(eye_tracker='eyelink')
-        self.assertEqual(controller.display['calibrated_screen_size_px'], (1920, 1200))
+        self.assertEqual(controller.display['calibrated_screen_size_px'], (1680, 1050))
         self.assertEqual(controller.display['refresh_source'], 'measured')
         with (
             patch.object(self.window, 'size', (1024, 768)),
