@@ -1,0 +1,28 @@
+{
+  "[latex]": {
+    "editor.wordWrap": "on"
+  },
+  "latex-workshop.latex.search.rootFiles.include": [
+    "**/LaTeX_manuscript/latex/main.tex",
+    "LaTeX_manuscript/latex/main.tex"
+  ],
+  "latex-workshop.latex.outDir": "%DIR%/../output/pdf",
+  "latex-workshop.latex.auxDir": "%DIR%/../output/build",
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.view.pdf.viewer": "tab",
+  "latex-workshop.synctex.afterBuild.enabled": true,
+  "latex-workshop.view.pdf.internal.synctex.keybinding": "double-click",
+  "latex-workshop.latex.tools": [
+    {
+      "name": "build-manuscript",
+      "command": "/bin/bash",
+      "args": ["%DIR%/../build.sh"]
+    }
+  ],
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "Build APA manuscript",
+      "tools": ["build-manuscript"]
+    }
+  ]
+}

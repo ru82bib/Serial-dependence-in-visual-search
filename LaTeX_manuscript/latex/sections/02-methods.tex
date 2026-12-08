@@ -1,0 +1,36 @@
+% !TeX root = ../main.tex
+\section{Method}
+\label{sec:method}
+
+\subsection{Participants}
+
+[Add the planned and final sample sizes, sample-size rationale, recruitment and eligibility criteria, demographic summary, compensation, and ethics and consent details.]
+
+\subsection{Apparatus and Stimuli}
+
+The task was implemented in PsychoPy \parencite{peirce2019}. The default lab setup uses a Samsung S22E450BW monitor in full-screen mode at \(1680 \times 1050\) pixels, with an active width of 47.376~cm and a viewing distance of 60~cm. The program measures the refresh rate at startup. An EyeLink 1000 Desktop records the right eye at 500~Hz in eye-tracking mode.
+
+The search display contains eight evenly spaced items on an imaginary ring with a radius of \(5^\circ\) of visual angle. Each item consists of an upright outline surrounding a white bar. Outlines are \(2^\circ\) tall, and search bars are \(0.9^\circ\) long. The central response bar is \(1.35^\circ\) long. The outlines and bars share a stroke width capped at the smaller of \(0.14^\circ\) and 8 pixels. PsychoPy RGB values are \((0,0,0)\) for the background, \((-0.2,0.7,-0.2)\) for green, \((1,-1,-1)\) for red, and \((1,1,1)\) for white. Search-bar orientations range from \(0^\circ\) to \(175^\circ\) in \(5^\circ\) steps.
+
+\subsection{Design and Trial Sequences}
+
+Distractor context (SD or DD) and distractor presence (present or absent) vary within participants. Participants search for a green diamond or triangle among green circles. The assigned target shape stays fixed throughout the session. In SD blocks, a distractor is the other green polygon. In DD blocks, it is a red circle. On absent trials, the remaining seven items are ordinary green circles. Each of the eight main blocks contains 108 trials, with 54 present and 54 absent trials. SD and DD alternate across blocks. Numeric participant IDs cycle through the four combinations of target shape and starting context. Each context accounts for 432 trials, giving 864 main trials in total.
+
+Before the session, the program shuffles separate orientation pools for each context. Each of the 36 target angles appears six times on present trials and six times on absent trials per context. Each distractor angle appears six times on present trials per context. The program screens trial sequences for balanced orientation differences and presence transitions, comparable distributions across contexts, and low association among orientation predictors. The screen also checks previous-present/current-absent trials and present-to-present trials. Within each context, each location contains 27 targets on present trials, 27 targets on absent trials, and 27 salient distractors. On present trials, the target and the distractor occupy distinct locations. The program balances their distances within the current trial and the distance from the previous distractor to the current target. The accepted trial plan, seed, and screening checks are saved for each session.
+
+\subsection{Procedure and Eye Tracking}
+
+Participants first complete 16 practice trials in their starting context and 10 in the other context. The first trial of each practice block shows the distractor. In eye-tracking mode, nine-point calibration takes place after both practice blocks, before main trials begin. Participants may take breaks between main blocks.
+
+Each trial begins with a central fixation cross for a randomly sampled 500--800~ms, rounded to the display refresh. On main eye-tracking trials, the cross then remains visible until gaze has stayed within \(3^\circ\) of the center for 200~ms. Missing or out-of-range gaze restarts this hold. If the hold is not met within 15~s, the operator can recalibrate and retry the trial. Practice and dummy-mode trials use the timed fixation only. The search array appears for 800~ms, followed by a blank screen for 200~ms.
+
+Participants use the left and right arrow keys to rotate a central bar to match the remembered target orientation. The initial angle is randomized and is at least \(20^\circ\) from the target in axial distance. A tap rotates the bar by \(1^\circ\). Holding a key for 180~ms starts rotation at \(110^\circ\) per second. A fresh Space press confirms the displayed angle within 4~s of response-bar onset. Timeouts trigger 500~ms of feedback in both practice and main trials. During practice, confirmed responses with absolute error greater than \(50^\circ\) also receive 500~ms of feedback. The program links gaze recordings and display-event markers to trial numbers.
+
+\subsection{Measures and Planned Comparisons}
+\label{sec:measures}
+
+The main behavioral outcome is signed orientation error. Let \(r_n\) be the confirmed report and \(t_n\) the target orientation on trial \(n\). With all angles expressed in degrees, define the axial wrapping function as \(w(x)=(x+90)\bmod 180-90\), which maps angles to \([-90,90)\). Signed error is \(w(r_n-t_n)\). The lag-1 target predictor is \(w(t_{n-1}-t_n)\). When the preceding trial contains a distractor with orientation \(d_{n-1}\), the lag-1 distractor predictor is \(w(d_{n-1}-t_n)\). A shift in the same direction as a small signed prior-minus-current difference indicates attraction. A shift in the opposite direction indicates repulsion.
+
+History is defined only for consecutive trials within a main block. A timed-out trial can provide stimulus history for the next trial, although it yields no confirmed report or signed error of its own. The planned comparison estimates previous-target and previous-distractor effects jointly and compares the distractor effect directly between SD and DD. Current distractor presence and orientation can influence the report on the same trial. The planned check on current distractor-absent trials isolates the lagged comparison from a salient distractor in the current array.
+
+Planned gaze measures include the destination of the first saccade after array onset, latency to first target fixation, and time spent looking at the distractor during search. Adjustment onset and confirmation times are measured from response-bar onset and include processes after the search display. [Specify gaze event and item-region rules, exclusions, and model details before analysis.]
