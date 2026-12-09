@@ -1,0 +1,49 @@
+circleFun <- function(center = c(0,0), r = 2, npoints = 100){
+  t <- seq(0,2*pi,length.out = npoints)
+  x <- center[1] + r * cos(t)
+  y <- center[2] + r * sin(t)
+  return(data.frame(x = x, y = y))
+}
+
+readData <- function(file) {
+  dat <- read.csv(file)
+  if(!("int14_2.started" %in% colnames(dat))) {
+    dat$int14_2.started <- NA
+    dat$"int14_2.stopped" <- NA
+  }
+  if(!("per15_2.started" %in% colnames(dat))) {
+    dat$per15_2.started <- NA
+    dat$per15_2.stopped <- NA
+  }
+  if(!("response_pract.keys" %in% colnames(dat))) {
+    dat$response_pract.keys <- NA
+    dat$response_pract.corr <- NA
+    dat$response_pract.rt <- NA  
+  }
+  return(dat)
+}
+
+fix_pattern <- function(tar_fix) {
+  if (1 %in% tar_fix && 2 %in% tar_fix) {
+    tar1_fix <- which(tar_fix==1)
+    tar2_fix <- which(tar_fix==2)
+    first_tar_fixed <- ifelse(min(min(tar1_fix),min(tar2_fix)) %in% tar1_fix,1,2)
+    if(first_tar_fixed == 1) {
+      if(max(tar1_fix)>min(tar2_fix)) {
+        return("Refixation")
+      } else {
+        return("Both fix.")
+      }
+    } else {
+      if(max(tar2_fix)>min(tar1_fix)) {
+        return("Refixation")
+      } else {
+        return("Both fix.")
+      }
+    }
+  } else if (1 %in% tar_fix || 2 %in% tar_fix) {
+    return("Single tar. fix.")
+  } else {
+    return("No fix.")
+  }
+}
